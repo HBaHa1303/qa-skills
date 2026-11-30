@@ -1,0 +1,3 @@
+interface:
+  display_name: "QA Interrogate Spec"
+  short_description: "Interrogate specs across 10 failure modes into testable criteria"
