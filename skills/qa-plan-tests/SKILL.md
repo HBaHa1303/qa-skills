@@ -63,7 +63,7 @@ Apply the tier and mocking rules in [references/layer-allocation-matrix.md](refe
    - `Spec Ambiguity` zones or `Implicit Business Rule` probing
    - Legacy or undocumented UI flows
    - Complex multi-step UX, state-recovery, or `Concurrency Defect` zones
-2. **Omit charters for straightforward CRUD:** Do not generate charters for simple, well-specified CRUD flows; note their omission explicitly in Section 4.
+2. **Reserve charters for ambiguity and complexity:** Allocate straightforward, well-specified CRUD flows straight to scripted layers and log their exclusion briefly in Section 4.
 3. **Defect handoff cue:** Bind each charter's debrief prompt to capture a deterministic `Repro` and hand off discoveries to `qa-investigate-defect` if available (or standard local `Repro` capture inline).
 
 **Completion criterion:** Every high-uncertainty or complex UX/concurrency zone has a concrete 7-field `EXP-<AREA>-NNN` charter, and straightforward CRUD carries no charter bloat.

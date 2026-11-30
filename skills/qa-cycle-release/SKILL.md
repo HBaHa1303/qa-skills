@@ -1,6 +1,6 @@
 ---
 name: qa-cycle-release
-description: Orchestrates release-readiness QA across release diff forensics, coverage adequacy auditing, repo-wide and diff-touched open Defect scanning, critical-gap checkpoints, and the 2-step Draft-then-Confirm Release Gate.
+description: Orchestrates an end-to-end release-readiness QA cycle across diff forensics, coverage auditing, open-defect scanning, and the release gate.
 disable-model-invocation: true
 ---
 

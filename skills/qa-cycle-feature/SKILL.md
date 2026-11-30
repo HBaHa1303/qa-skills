@@ -1,6 +1,6 @@
 ---
 name: qa-cycle-feature
-description: Orchestrates end-to-end feature QA across requirement interrogation, diff or codebase forensics, test-layer planning, and formal test-case design using automatic input routing, context-light stage checkpoints, pause-and-confirm gates, and inline fallbacks.
+description: Orchestrates an end-to-end feature QA cycle across spec interrogation, code or diff forensics, test planning, and test case design.
 disable-model-invocation: true
 ---
 
