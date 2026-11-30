@@ -1,0 +1,3 @@
+interface:
+  display_name: "QA Investigate Defect"
+  short_description: "Read-only defect root-cause diagnosis, flaky isolation, and deterministic repro"
