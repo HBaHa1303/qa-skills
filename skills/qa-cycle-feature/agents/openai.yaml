@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Cycle Feature"
+  short_description: "End-to-end feature QA orchestrator across specs, code, plans, and tests"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Cycle Release"
+  short_description: "End-to-end release QA orchestrator across diff audit, coverage, open defects, and release gate"
+policy:
+  allow_implicit_invocation: false

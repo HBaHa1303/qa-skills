@@ -1,0 +1,7 @@
+{
+  "total": {
+    "lines": { "total": 55, "covered": 53, "skipped": 0, "pct": 96.36 },
+    "statements": { "total": 58, "covered": 55, "skipped": 0, "pct": 94.83 },
+    "branches": { "total": 14, "covered": 11, "skipped": 0, "pct": 78.57 }
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "QA Audit Codebase"
+  short_description: "Read-only 4-surface codebase forensics and risk dossier"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup QA Skills"
+  short_description: "Guided repository setup for qa-skills adapters and context"
+policy:
+  allow_implicit_invocation: false

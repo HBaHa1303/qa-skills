@@ -1,0 +1,3 @@
+interface:
+  display_name: "QA Audit Coverage"
+  short_description: "Dual-axis test coverage adequacy and false-confidence audit"
