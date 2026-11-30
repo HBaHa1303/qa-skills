@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Release Gate"
+  short_description: "Evidence-backed Go/Conditional-Go/No-Go release gate with 7-field waiver governance"
+policy:
+  allow_implicit_invocation: false
