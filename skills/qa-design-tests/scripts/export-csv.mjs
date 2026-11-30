@@ -79,8 +79,14 @@ export function serializeRfc4180Csv(rows, { bom = true } = {}) {
   return bom ? `\uFEFF${withTrailingNewline}` : withTrailingNewline;
 }
 
-function stripInlineMarkdownCode(value) {
-  return value.trim().replace(/^`+|`+$/g, '').trim();
+function extractBulletValue(value) {
+  const trimmed = value.trim();
+  const backtickMatch = /^`([^`]+)`/.exec(trimmed);
+  const cleaned = backtickMatch
+    ? backtickMatch[1].trim()
+    : trimmed.replace(/\s*\(e\.g\.,[\s\S]*$/i, '').trim();
+  if (!cleaned || isPlaceholderValue(cleaned)) return null;
+  return cleaned;
 }
 
 function isPlaceholderValue(value) {
@@ -105,19 +111,20 @@ export function loadExportConfig(configPath) {
   const readBulletValue = (labelRe) => {
     const match = content.match(labelRe);
     if (!match) return null;
-    const cleaned = stripInlineMarkdownCode(match[1]);
-    if (!cleaned || isPlaceholderValue(cleaned)) return null;
-    return cleaned;
+    return extractBulletValue(match[1]);
   };
 
   const suitesDir = readBulletValue(
-    /^\s*-\s+\*\*Working Source of Truth[^*]*\*\*:?\s*(.+)$/im
+    /^\s*-\s+\*\*(?:Working Source of Truth[^*]*|Default Suites Dir:?)\*\*:?\s*(.+)$/im
   );
   if (suitesDir) defaults.suitesDir = suitesDir;
 
-  const exportsDir = readBulletValue(/^\s*-\s+\*\*CSV Export Directory:?\*\*:?\s*(.+)$/im);
+  const exportsDir = readBulletValue(
+    /^\s*-\s+\*\*(?:CSV Export Directory:?|Default Exports Dir:?)\*\*:?\s*(.+)$/im
+  );
   if (exportsDir) defaults.exportsDir = exportsDir;
 
+  let explicitMultiRowPreset = false;
   const presetVal = readBulletValue(/^\s*-\s+\*\*Default CSV Preset:?\*\*:?\s*(.+)$/im);
   if (presetVal) {
     if (/sheets/i.test(presetVal)) {
@@ -125,6 +132,7 @@ export function loadExportConfig(configPath) {
     } else if (/multi-row|separate\s+steps/i.test(presetVal)) {
       defaults.preset = 'testrail';
       defaults.separateSteps = true;
+      explicitMultiRowPreset = true;
     } else if (/testrail/i.test(presetVal)) {
       defaults.preset = 'testrail';
       defaults.separateSteps = false;
@@ -132,10 +140,11 @@ export function loadExportConfig(configPath) {
   }
 
   const modeVal = readBulletValue(/^\s*-\s+\*\*TestRail Template Mode:?\*\*:?\s*(.+)$/im);
-  if (modeVal) {
-    if (/multi-row|separate\s+steps/i.test(modeVal)) {
+  if (modeVal && !explicitMultiRowPreset) {
+    const activeMode = modeVal.replace(/\([^)]*\)/g, ' ').trim();
+    if (/multi-row|separate\s+steps/i.test(activeMode)) {
       defaults.separateSteps = true;
-    } else if (/single-row|text/i.test(modeVal)) {
+    } else if (/single-row|text/i.test(activeMode)) {
       defaults.separateSteps = false;
     }
   }
@@ -163,6 +172,59 @@ function normalizeFieldKey(rawKey) {
   return rawKey.trim().replace(/:$/, '').trim().toLowerCase();
 }
 
+function parseSteps(rawLines, card, fileLabel, errors) {
+  const steps = [];
+  for (const entry of rawLines) {
+    const trimmed = entry.text.trim();
+    if (!trimmed) continue;
+    const stepMatch = /^(\d+)[.)]\s+([\s\S]+)$/.exec(trimmed);
+    if (stepMatch) {
+      const body = stepMatch[2].trim();
+      const arrowMatch = /^([\s\S]+?)\s+->\s+(.+)$/.exec(body);
+      if (arrowMatch) {
+        steps.push({
+          number: Number(stepMatch[1]),
+          text: arrowMatch[1].trim(),
+          expected: arrowMatch[2].trim(),
+          line: entry.line,
+        });
+      } else {
+        steps.push({
+          number: Number(stepMatch[1]),
+          text: body,
+          expected: null,
+          line: entry.line,
+        });
+      }
+    } else if (/^[-*]\s+/.test(trimmed)) {
+      errors.push(
+        `${fileLabel}:${card.fieldLines.steps ?? card.line}: Steps must be numbered (found unnumbered item "${trimmed}")`
+      );
+    } else if (steps.length > 0) {
+      const prev = steps[steps.length - 1];
+      if (prev.expected !== null) {
+        prev.expected = `${prev.expected}\n${trimmed}`;
+      } else {
+        const leadingArrowMatch = /^->\s+(.+)$/.exec(trimmed);
+        const inlineArrowMatch = /^([\s\S]+?)\s+->\s+(.+)$/.exec(trimmed);
+        if (leadingArrowMatch) {
+          prev.expected = leadingArrowMatch[1].trim();
+        } else if (inlineArrowMatch) {
+          prev.text = `${prev.text}\n${inlineArrowMatch[1].trim()}`;
+          prev.expected = inlineArrowMatch[2].trim();
+        } else {
+          prev.text = `${prev.text}\n${trimmed}`;
+        }
+      }
+    } else {
+      errors.push(
+        `${fileLabel}:${entry.line}: Steps must start with a numbered step (e.g. "1. ...")`
+      );
+    }
+  }
+  return steps;
+}
+
 function finalizeCardBlock(card, blockKey, rawLines, errors, fileLabel) {
   if (!blockKey) return;
 
@@ -185,43 +247,7 @@ function finalizeCardBlock(card, blockKey, rawLines, errors, fileLabel) {
   }
 
   if (blockKey === 'steps') {
-    const steps = [];
-    for (const entry of rawLines) {
-      const trimmed = entry.text.trim();
-      if (!trimmed) continue;
-      const stepMatch = /^(\d+)[.)]\s+([\s\S]+)$/.exec(trimmed);
-      if (stepMatch) {
-        const body = stepMatch[2].trim();
-        const arrowMatch = /^([\s\S]+?)\s+->\s+(.+)$/.exec(body);
-        if (arrowMatch) {
-          steps.push({
-            number: Number(stepMatch[1]),
-            text: arrowMatch[1].trim(),
-            expected: arrowMatch[2].trim(),
-            line: entry.line,
-          });
-        } else {
-          steps.push({
-            number: Number(stepMatch[1]),
-            text: body,
-            expected: null,
-            line: entry.line,
-          });
-        }
-      } else if (/^[-*]\s+/.test(trimmed)) {
-        errors.push(
-          `${fileLabel}:${card.fieldLines.steps ?? card.line}: Steps must be numbered (found unnumbered item "${trimmed}")`
-        );
-      } else if (steps.length > 0) {
-        const prev = steps[steps.length - 1];
-        prev.text = `${prev.text}\n${trimmed}`;
-      } else {
-        errors.push(
-          `${fileLabel}:${entry.line}: Steps must start with a numbered step (e.g. "1. ...")`
-        );
-      }
-    }
-    card.steps = steps;
+    card.steps = parseSteps(rawLines, card, fileLabel, errors);
   }
 }
 

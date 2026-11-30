@@ -7,7 +7,7 @@ slug: <kebab-case-slug>
 date: <YYYY-MM-DD>
 artifact_language: <en|vi>
 confidence: <high|medium|partial>
-upstream_refs: [<paths or "none — standalone">]
+upstream_refs: []
 skipped_stages: [<stage: reason or empty>]
 ---
 

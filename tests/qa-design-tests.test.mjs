@@ -14,21 +14,23 @@ function readSkillFile(relPath) {
   return fs.readFileSync(path.join(SKILL_DIR, relPath), 'utf8');
 }
 
-test('qa-design-tests passes validate-skills with 0 errors and only expected missing evals/ warning', () => {
+test('qa-design-tests passes validate-skills --strict with 0 errors and 0 warnings', () => {
   assert.ok(fs.existsSync(SKILL_DIR), 'skills/qa-design-tests directory must exist');
-  const res = spawnSync(process.execPath, [VALIDATOR_PATH], {
+  const res = spawnSync(process.execPath, [VALIDATOR_PATH, '--strict'], {
     cwd: REPO_ROOT,
     encoding: 'utf8',
   });
   const output = res.stdout + res.stderr;
   assert.equal(res.status, 0, output);
+  assert.match(output, /Errors:\s*0,\s*Warnings:\s*0/);
 
   const skillLines = output
     .split(/\r?\n/)
     .filter((line) => line.includes('skills/qa-design-tests'));
-  assert.ok(
-    skillLines.every((line) => line.includes('Missing evals/ coverage mapping')),
-    `Expected no non-eval warnings or errors for qa-design-tests, got:\n${skillLines.join('\n')}`
+  assert.deepEqual(
+    skillLines,
+    [],
+    `Expected no warnings or errors for qa-design-tests, got:\n${skillLines.join('\n')}`
   );
 });
 

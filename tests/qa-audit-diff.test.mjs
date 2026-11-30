@@ -14,7 +14,7 @@ function readSkillFile(relPath) {
   return fs.readFileSync(path.join(SKILL_DIR, relPath), 'utf8');
 }
 
-test('qa-audit-diff skill files exist and pass validate-skills with zero errors and no prose warnings', () => {
+test('qa-audit-diff skill files exist and pass validate-skills --strict with 0 errors and 0 warnings', () => {
   for (const relPath of [
     'SKILL.md',
     'agents/openai.yaml',
@@ -25,19 +25,18 @@ test('qa-audit-diff skill files exist and pass validate-skills with zero errors 
     assert.ok(fs.existsSync(fullPath), `Expected ${relPath} to exist`);
   }
 
-  const res = spawnSync(process.execPath, [VALIDATOR_PATH], {
+  const res = spawnSync(process.execPath, [VALIDATOR_PATH, '--strict'], {
     cwd: REPO_ROOT,
     encoding: 'utf8',
   });
-  assert.equal(res.status, 0, res.stdout + res.stderr);
+  const output = res.stdout + res.stderr;
+  assert.equal(res.status, 0, output);
+  assert.match(output, /Errors:\s*0,\s*Warnings:\s*0/);
 
-  const qaAuditDiffLines = (res.stdout + res.stderr)
+  const qaAuditDiffLines = output
     .split(/\r?\n/)
     .filter((line) => line.includes('skills/qa-audit-diff'));
-  const unexpectedLines = qaAuditDiffLines.filter(
-    (line) => !line.includes('Missing evals/ coverage mapping for "qa-audit-diff"')
-  );
-  assert.deepEqual(unexpectedLines, [], `Unexpected validator output:\n${unexpectedLines.join('\n')}`);
+  assert.deepEqual(qaAuditDiffLines, [], `Unexpected validator output:\n${qaAuditDiffLines.join('\n')}`);
 });
 
 test('qa-audit-diff SKILL.md and openai.yaml enforce model-invocable portability and size budgets', () => {

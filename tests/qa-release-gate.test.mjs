@@ -14,7 +14,7 @@ function readSkillFile(relPath) {
   return fs.readFileSync(path.join(SKILL_DIR, relPath), 'utf8');
 }
 
-test('qa-release-gate skill files exist and pass validate-skills with zero errors and no prose warnings', () => {
+test('qa-release-gate skill files exist and pass validate-skills --strict with 0 errors and 0 warnings', () => {
   for (const relPath of [
     'SKILL.md',
     'agents/openai.yaml',
@@ -25,22 +25,21 @@ test('qa-release-gate skill files exist and pass validate-skills with zero error
     assert.ok(fs.existsSync(fullPath), `Expected ${relPath} to exist`);
   }
 
-  const res = spawnSync(process.execPath, [VALIDATOR_PATH], {
+  const res = spawnSync(process.execPath, [VALIDATOR_PATH, '--strict'], {
     cwd: REPO_ROOT,
     encoding: 'utf8',
   });
-  assert.equal(res.status, 0, res.stdout + res.stderr);
+  const output = res.stdout + res.stderr;
+  assert.equal(res.status, 0, output);
+  assert.match(output, /Errors:\s*0,\s*Warnings:\s*0/);
 
-  const skillLines = (res.stdout + res.stderr)
+  const skillLines = output
     .split(/\r?\n/)
     .filter((line) => line.includes('skills/qa-release-gate'));
-  const unexpectedLines = skillLines.filter(
-    (line) => !line.includes('Missing evals/ coverage mapping for "qa-release-gate"')
-  );
   assert.deepEqual(
-    unexpectedLines,
+    skillLines,
     [],
-    `Unexpected validator output for qa-release-gate:\n${unexpectedLines.join('\n')}`
+    `Unexpected validator output for qa-release-gate:\n${skillLines.join('\n')}`
   );
 });
 

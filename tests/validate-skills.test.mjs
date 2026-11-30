@@ -207,6 +207,15 @@ test('frontmatter and YAML errors exit 1 with [ERROR]', async (t) => {
       expectPattern: /yaml|tab/i,
     },
     {
+      label: 'malformed YAML block scalar with space-then-tab indentation',
+      files: () =>
+        makeValidSkillFiles('qa-yaml-block-tab', {
+          skillMd:
+            '---\nname: qa-yaml-block-tab\ndescription: |\n  Audits things.\n  \tWith tab.\n---\n\n# Body\n',
+        }),
+      expectPattern: /block scalar|tab/i,
+    },
+    {
       label: 'unsupported YAML flow syntax',
       files: () =>
         makeValidSkillFiles('qa-yaml-flow', {
@@ -532,6 +541,15 @@ ${paddingLines}
           },
         }),
       expectPattern: /CLAUDE_SKILL_DIR/,
+    },
+    {
+      label: 'banned wildcard token ${CLAUDE_CUSTOM_VAR} fails',
+      files: () =>
+        makeValidSkillFiles('qa-banned-claude-custom', {
+          skillMd:
+            '---\nname: qa-banned-claude-custom\ndescription: Audits modules.\n---\n\nUse `${CLAUDE_CUSTOM_VAR}` path.\n',
+        }),
+      expectPattern: /CLAUDE_CUSTOM_VAR/,
     },
     {
       label: 'banned token $ARGUMENTS fails',
