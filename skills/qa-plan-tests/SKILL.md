@@ -1,0 +1,92 @@
+---
+name: qa-plan-tests
+description: Plans risk-based test strategies across test layers and 10 failure-mode classes with environment safety guardrails and selective exploratory charters. Use when allocating test layers, planning QA coverage for features or changes, or preparing test strategy handoffs for formal test case design.
+---
+
+# QA Plan Tests
+
+Allocate requirements and `Failure Mode`s across test layers with `Environment Safety Tier` guardrails, selective Exploratory Testing Charters, and a structured `Scripted TC` handoff for `qa-design-tests`.
+
+## Language, Output & Terminology Rules
+
+- **Conversational language:** Respond in the user's prompt language (**English or Vietnamese**).
+- **Written plan language:** Follow `Artifact language` from `docs/qa/context.md` if set; otherwise match the user's prompt language. Keep YAML keys, `GLOSSARY.md` terms, `Failure Mode` classes, `Environment Safety Tier` values, `Design Action` codes, and `EXP-<AREA>-NNN` IDs in English.
+- **Delivery mode:** Output chat-first by default; save to `.qa/reports/<slug>-plan.md` when running inside an orchestrator workflow or when requested.
+
+---
+
+## Step 1 — Ingest Inputs, Mode & Environment Safety Guardrails
+
+1. **Determine execution mode:**
+   - **Grey/White-box:** Source code, diffs, DB schemas, or `qa-audit-diff` / `qa-audit-codebase` dossiers are available.
+   - **Black-box:** Only specs, tickets, OpenAPI/endpoint contracts, or live UI descriptions are available.
+2. **Read `docs/qa/context.md` (silent zero-config fallback):**
+   - Extract `Environment Safety Tier` (`safe-to-mutate`, `shared-caution`, `read-only`), auth role pointers, seed/cleanup constraints, non-idempotent external side effects, and `Artifact language`.
+   - When `docs/qa/context.md` is absent or omits a tier, default **`Environment Safety Tier`** to **`shared-caution`** without blocking.
+3. **Enforce the No Raw Secrets Rule:** Record only role names and credential pointer locations (`ENV_VAR`, `.env.test` key, vault path). Never echo or write raw passwords, tokens, keys, or session cookies.
+4. **Inline fallback when upstream Pillar 1/2 outputs are absent:** Extract requirements and acceptance criteria directly from the supplied artifact, scan against the 10 `Failure Mode`s, and verify each requirement has an observable `Test Oracle`.
+5. **Handle oracle-less requirements:** Flag any requirement lacking a clear `Test Oracle` as `Needs Clarification (Spec Ambiguity)` (recommending `qa-interrogate-spec` if installed, or direct user clarification) rather than inventing assumptions, while continuing to plan all unambiguous items.
+
+**Completion criterion:** Execution mode, `Environment Safety Tier` (default `shared-caution`), credential pointers, unambiguous requirements, and any `Needs Clarification (Spec Ambiguity)` flags are established.
+
+---
+
+## Step 2 — Allocate Risk x `Failure Mode` Across Test Layers
+
+Load [references/layer-allocation-matrix.md](references/layer-allocation-matrix.md) before assigning layers.
+
+1. For each requirement and active `Failure Mode` across the 10 `GLOSSARY.md` classes, assign **1 Primary Layer + optional Secondary Layer(s)** from `Unit`, `Integration`, `API/Contract`, `E2E/UI`, and `Manual Exploratory`.
+2. **Prevent redundant `E2E/UI` bloat:** Push input permutations, boundary checks, and state-guard verification down to `Unit`, `Integration`, or `API/Contract`; reserve `E2E/UI` for critical user journeys, browser state, and cross-layer wiring.
+3. **Enforce Black-box mode split:** When operating in **Black-box mode**, separate **QA-Executable Layers** (`API/Contract` if endpoint/contract exists, `E2E/UI`, `Manual Exploratory`) from **Dev-Handoff Recommendations** (`Unit`, `Integration` assigned as `Automated-Only (Dev)` for engineering rather than QA execution).
+
+**Completion criterion:** Every requirement and prioritized `Failure Mode` has 1 Primary Layer, justified Secondary Layer(s) only where `Defense-in-Depth` requires a distinct boundary, and clean Black-box separation when applicable.
+
+---
+
+## Step 3 — Enforce `Environment Safety Tier` & Mocking Boundary Plan
+
+Apply the tier and mocking rules in [references/layer-allocation-matrix.md](references/layer-allocation-matrix.md):
+
+1. **Apply `Environment Safety Tier` guardrails:**
+   - `safe-to-mutate`: Full seed/reset scripts, destructive negative tests, and concurrency probes permitted.
+   - `shared-caution` *(default)*: Require isolated test accounts/prefixes and explicit cleanup steps; prohibit destructive/bulk seeds or cross-tenant interference; sandbox or mock non-idempotent external side effects.
+   - `read-only`: Permit passive read/smoke observation only; gate all mutating, destructive, or concurrency checks as `Blocked — requires safe-to-mutate/sandbox env` (`Out of Scope / Blocked`).
+2. **Enforce the Mocking Boundary Rule (`False-Confidence Test` guard):** Mock only external third-party non-idempotent side effects (payments, emails/SMS, webhooks). Preserve real persistence, schema constraints, and authz boundaries across `Integration`, `API/Contract`, and `E2E/UI`.
+
+**Completion criterion:** Data/seed strategy, cleanup steps, tier-gated blocks, and explicit mocking boundaries are locked for every planned layer.
+
+---
+
+## Step 4 — Generate Selective Exploratory Testing Charters (`EXP-<AREA>-NNN`)
+
+1. Author 7-field charters (`Charter ID`, `Target & Failure Modes`, `Environment & Role`, `Timebox`, `Mission`, `Heuristics / Probes`, `Oracle Signals & Debrief Prompt`) **selectively** for:
+   - `Spec Ambiguity` zones or `Implicit Business Rule` probing
+   - Legacy or undocumented UI flows
+   - Complex multi-step UX, state-recovery, or `Concurrency Defect` zones
+2. **Omit charters for straightforward CRUD:** Do not generate charters for simple, well-specified CRUD flows; note their omission explicitly in Section 4.
+3. **Defect handoff cue:** Bind each charter's debrief prompt to capture a deterministic `Repro` and hand off discoveries to `qa-investigate-defect` if available (or standard local `Repro` capture inline).
+
+**Completion criterion:** Every high-uncertainty or complex UX/concurrency zone has a concrete 7-field `EXP-<AREA>-NNN` charter, and straightforward CRUD carries no charter bloat.
+
+---
+
+## Step 5 — Produce 6-Section Strategy Report & Section 6 Handoff
+
+Load [templates/test-plan-report.md](templates/test-plan-report.md) when formatting the output or saving `.qa/reports/<slug>-plan.md`.
+
+1. **Render all 6 sections in order:**
+   - `` `1. Scope & Inputs Summary` ``
+   - `` `2. Environment Safety & Data/Mocking Plan` ``
+   - `` `3. Risk-Based Test Strategy & Layer Matrix` ``
+   - `` `4. Exploratory Testing Charters` ``
+   - `` `5. Exit / Readiness Notes & Open Risks` ``
+   - `` `6. Handoff Block for qa-design-tests` ``
+2. **Label every Section 6 entry with one `Design Action`:**
+   - `Scripted TC`: Passed to `qa-design-tests` for formal `TC-<AREA>-NNN` authoring.
+   - `Automated-Only (Dev)`: Dev-owned `Unit` / `Integration` checks (excluded from `qa-design-tests` unless explicitly requested).
+   - `Exploratory Charter`: Covered by an `EXP-<AREA>-NNN` charter in Section 4.
+   - `Out of Scope / Blocked`: Excluded by boundary or gated by `read-only` tier / unresolved `Spec Ambiguity`.
+3. **Hand off ONLY `Scripted TC` items:** Populate Section 6B exclusively with `Scripted TC` rows carrying `Requirement Ref`, prioritized `Failure Mode`s, target layer, `Priority` target, recommended design techniques, environment/role preconditions, and `Artifact language`. If `qa-design-tests` is available, pass this filtered payload; otherwise present it ready for standalone test design.
+4. **Checkpoint persistence (when saving `.qa/reports/<slug>-plan.md`):** Include the standardized checkpoint YAML frontmatter (`skill: qa-plan-tests`, `stage: plan`) and a compact `## Handoff Summary` (`<= 25` lines) immediately after frontmatter.
+
+**Completion criterion:** All 6 sections are complete, `Design Action` labels are exhaustive, Section 6B passes only `Scripted TC` items, and saved `.qa/reports/<slug>-plan.md` conforms to the checkpoint schema.
