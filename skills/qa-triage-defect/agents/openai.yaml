@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Triage Defect"
+  short_description: "Log bug, file defect, triage severity/priority, sync tracker, and retest/STR fixes"
+policy:
+  allow_implicit_invocation: false
