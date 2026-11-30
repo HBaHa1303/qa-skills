@@ -91,7 +91,7 @@ Load [references/report-template.md](references/report-template.md) before forma
 
 1. **Chat-first delivery:** Present the complete 5-section spec interrogation report in chat (`1. Context & Mode`, `2. Spec Ambiguity & Open Questions`, `3. Testable Acceptance Criteria & Multi-Layer Test Oracles`, `4. 10-Class Failure Mode Checklist`, `5. Handoff Notes`).
 2. **Checkpoint persistence (`.qa/reports/<slug>-spec-interrogation.md`):** When executed inside an orchestrator (`qa-cycle-feature`) or explicitly requested by the user, write the file using a kebab-case `<slug>` (`^[a-z0-9-]+$`) with:
-   - Standardized checkpoint YAML frontmatter (`skill`, `stage: spec-interrogation`, `status`, `mode`, `target`, `slug`, `date`, `artifact_language`, `confidence`, `upstream_refs`, `skipped_stages`).
+   - Standardized checkpoint YAML frontmatter (`skill`, `stage: spec-interrogation`, `status`, `target`, `slug`, `date`, `artifact_language`, `confidence`, `upstream_refs`, `skipped_stages`).
    - Compact `## Handoff Summary` (`<= 25` lines) immediately after frontmatter.
    - All 5 canonical report sections, with zero raw secrets.
 3. **Neutral handoff guidance:** Point to `qa-audit-codebase` (when `Deep Codebase Forensics Recommended`), `qa-audit-diff` (when a PR/diff is present), or `qa-plan-tests` (when ready for test-layer planning) if installed; otherwise advise mapping `AC-*`, `RISK-*`, and `ASM-*` directly to test layers and `TC-*` suites.

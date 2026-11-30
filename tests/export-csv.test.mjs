@@ -5,10 +5,19 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseRfc4180Csv } from './helpers/csv.mjs';
+import { loadExportConfig } from '../skills/qa-design-tests/scripts/export-csv.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const EXPORT_SCRIPT = path.join(REPO_ROOT, 'skills', 'qa-design-tests', 'scripts', 'export-csv.mjs');
+const TEMPLATE_EXPORT_CONFIG = path.join(
+  REPO_ROOT,
+  'skills',
+  'setup-qa-skills',
+  'templates',
+  'test-export.md'
+);
 
 function makeTempWorkspace() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'qa-export-csv-'));
@@ -19,60 +28,6 @@ function runExporter(args, cwd = REPO_ROOT) {
     cwd,
     encoding: 'utf8',
   });
-}
-
-/**
- * Minimal RFC 4180 CSV parser for black-box test verification of generated CSV bytes.
- */
-function parseRfc4180Csv(rawText) {
-  const text = rawText.startsWith('\uFEFF') ? rawText.slice(1) : rawText;
-  const rows = [];
-  let row = [];
-  let field = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i += 1;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        field += ch;
-      }
-      continue;
-    }
-
-    if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ',') {
-      row.push(field);
-      field = '';
-    } else if (ch === '\r' && text[i + 1] === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-      i += 1;
-    } else if (ch === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else {
-      field += ch;
-    }
-  }
-
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows;
 }
 
 const VALID_SUITE_MD = `# Checkout Auth Suite
@@ -472,6 +427,96 @@ test('--preset all writes both testrail and sheets CSVs and rejects ambiguous --
     assert.equal(okRes.status, 0, okRes.stderr);
     assert.ok(fs.existsSync(path.join(outDir, 'suite-testrail.csv')));
     assert.ok(fs.existsSync(path.join(outDir, 'suite-sheets.csv')));
+  } finally {
+    fs.rmSync(ws, { recursive: true, force: true });
+  }
+});
+
+test('loadExportConfig parses setup-qa-skills template cleanly without mangled paths', () => {
+  const cfg = loadExportConfig(TEMPLATE_EXPORT_CONFIG);
+  assert.equal(cfg.suitesDir, '.qa/suites/');
+  assert.equal(cfg.exportsDir, '.qa/exports/');
+  assert.equal(cfg.preset, 'testrail');
+  assert.equal(cfg.separateSteps, false);
+});
+
+test('loadExportConfig preserves TestRail Multi-Row preset and ignores parenthetical mode help text', () => {
+  const ws = makeTempWorkspace();
+  try {
+    const cfgMultiPath = path.join(ws, 'multi.md');
+    fs.writeFileSync(
+      cfgMultiPath,
+      [
+        '# Test Suite & Export Contract',
+        '- **Default Suites Dir:** `.qa/custom-suites/` (e.g., `.qa/custom-suites/<slug>.md`)',
+        '- **Default Exports Dir:** `.qa/custom-exports/` (e.g., `.qa/custom-exports/<slug>.csv`)',
+        '- **Default CSV Preset:** `TestRail Multi-Row`',
+        '- **TestRail Template Mode:** Single-Row (Text) (optional multi-row / Separate Steps toggle)',
+      ].join('\n'),
+      'utf8'
+    );
+    const multiCfg = loadExportConfig(cfgMultiPath);
+    assert.equal(multiCfg.suitesDir, '.qa/custom-suites/');
+    assert.equal(multiCfg.exportsDir, '.qa/custom-exports/');
+    assert.equal(multiCfg.preset, 'testrail');
+    assert.equal(multiCfg.separateSteps, true);
+
+    const cfgSingleHelpPath = path.join(ws, 'single-help.md');
+    fs.writeFileSync(
+      cfgSingleHelpPath,
+      [
+        '# Test Suite & Export Contract',
+        '- **Default CSV Preset:** `TestRail`',
+        '- **TestRail Template Mode:** `Single-Row (optional multi-row / Separate Steps toggle)`',
+      ].join('\n'),
+      'utf8'
+    );
+    const singleCfg = loadExportConfig(cfgSingleHelpPath);
+    assert.equal(singleCfg.preset, 'testrail');
+    assert.equal(singleCfg.separateSteps, false);
+  } finally {
+    fs.rmSync(ws, { recursive: true, force: true });
+  }
+});
+
+test('exports TestRail Multi-Row CSV honoring -> override on a wrapped step continuation line', () => {
+  const ws = makeTempWorkspace();
+  try {
+    const suitePath = path.join(ws, 'multiline-arrow.md');
+    const outPath = path.join(ws, 'multiline-arrow.csv');
+    fs.writeFileSync(
+      suitePath,
+      [
+        '# Multiline Step Suite',
+        '## Section: Validation',
+        '### TC-VAL-001: Reject oversized payload',
+        '- **Priority**: P1',
+        '- **Type**: Boundary',
+        '- **Requirement Ref**: AC-4.1',
+        '- **Automation Candidate**: Yes',
+        '- **Preconditions**: Authenticated client.',
+        '- **Steps**:',
+        '  1. Submit long payload',
+        '     -> Returns 400 validation error',
+        '  2. Verify no record persisted',
+        '- **Expected Result**:',
+        '  - [DB/State] Zero rows inserted',
+      ].join('\n'),
+      'utf8'
+    );
+
+    const res = runExporter(
+      ['--input', suitePath, '--output', outPath, '--preset', 'testrail', '--separate-steps'],
+      ws
+    );
+    assert.equal(res.status, 0, res.stderr);
+
+    const rows = parseRfc4180Csv(fs.readFileSync(outPath, 'utf8'));
+    assert.equal(rows.length, 3);
+    assert.equal(rows[1][6], 'Submit long payload');
+    assert.equal(rows[1][7], 'Returns 400 validation error');
+    assert.equal(rows[2][6], 'Verify no record persisted');
+    assert.equal(rows[2][7], '[DB/State] Zero rows inserted');
   } finally {
     fs.rmSync(ws, { recursive: true, force: true });
   }

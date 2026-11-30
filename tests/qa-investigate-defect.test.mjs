@@ -13,7 +13,7 @@ const OPENAI_YAML_PATH = path.join(SKILL_DIR, 'agents', 'openai.yaml');
 const REF_PROTOCOLS_PATH = path.join(SKILL_DIR, 'references', 'investigation-protocols.md');
 const VALIDATOR_PATH = path.join(REPO_ROOT, 'scripts', 'validate-skills.mjs');
 
-test('qa-investigate-defect skill files exist and pass validate-skills.mjs with zero errors and only evals warning', () => {
+test('qa-investigate-defect skill files exist and pass validate-skills.mjs --strict with 0 errors and 0 warnings', () => {
   assert.ok(fs.existsSync(SKILL_MD_PATH), 'skills/qa-investigate-defect/SKILL.md must exist');
   assert.ok(fs.existsSync(OPENAI_YAML_PATH), 'skills/qa-investigate-defect/agents/openai.yaml must exist');
   assert.ok(
@@ -21,17 +21,20 @@ test('qa-investigate-defect skill files exist and pass validate-skills.mjs with 
     'skills/qa-investigate-defect/references/investigation-protocols.md must exist'
   );
 
-  const res = spawnSync(process.execPath, [VALIDATOR_PATH], {
+  const res = spawnSync(process.execPath, [VALIDATOR_PATH, '--strict'], {
     cwd: REPO_ROOT,
     encoding: 'utf8',
   });
-  assert.equal(res.status, 0, `validate-skills failed:\n${res.stdout}\n${res.stderr}`);
+  const output = res.stdout + res.stderr;
+  assert.equal(res.status, 0, `validate-skills failed:\n${output}`);
+  assert.match(output, /Errors:\s*0,\s*Warnings:\s*0/);
 
-  const skillLines = (res.stdout + res.stderr)
+  const skillLines = output
     .split(/\r?\n/)
     .filter((line) => line.includes('skills/qa-investigate-defect'));
-  assert.ok(
-    skillLines.every((line) => line.includes('Missing evals/ coverage mapping')),
+  assert.deepEqual(
+    skillLines,
+    [],
     `Unexpected warnings/errors for qa-investigate-defect:\n${skillLines.join('\n')}`
   );
 });

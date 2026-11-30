@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseRfc4180Csv } from './helpers/csv.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -60,57 +61,6 @@ function assertStandardRubricStructure(rubricText, scenarioId, targetSkills) {
 
   const plantedRows = rubricText.match(/^\|\s*`PR-\d{2}`\s*\|/gm) ?? [];
   assert.ok(plantedRows.length >= 5, `RUBRIC.md for ${scenarioId} must list >= 5 planted PR-* items`);
-}
-
-function parseRfc4180Csv(rawText) {
-  const text = rawText.startsWith('\uFEFF') ? rawText.slice(1) : rawText;
-  const rows = [];
-  let row = [];
-  let field = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i += 1;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        field += ch;
-      }
-      continue;
-    }
-
-    if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ',') {
-      row.push(field);
-      field = '';
-    } else if (ch === '\r' && text[i + 1] === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-      i += 1;
-    } else if (ch === '\n') {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else {
-      field += ch;
-    }
-  }
-
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows;
 }
 
 test('T1-01 messy-codebase fixture models undocumented legacy code, planted risks, grounded rubric citations, traps, and bilingual prompt', () => {

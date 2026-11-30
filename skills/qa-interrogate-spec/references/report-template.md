@@ -28,7 +28,6 @@ Include this YAML frontmatter and `## Handoff Summary` (`<= 25` lines) at the to
 skill: qa-interrogate-spec
 stage: spec-interrogation
 status: completed # completed | blocked
-mode: spec-only # spec-only | code-assisted
 target: "<ticket/PRD/UI ref>"
 slug: "<kebab-case-slug>"
 date: YYYY-MM-DD

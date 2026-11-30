@@ -16,7 +16,6 @@ When persisting to `.qa/reports/<slug>-codebase-dossier.md` (inside an orchestra
 ---
 skill: qa-audit-codebase
 stage: codebase-dossier
-mode: codebase-forensics
 status: <completed|blocked>
 target: <module/folder/system ref>
 slug: <kebab-case-slug>
@@ -46,6 +45,7 @@ Present this structure in chat-first responses (omitting checkpoint frontmatter 
 ```markdown
 ## 1. Module Scope & Confidence
 
+- **Mode:** `codebase-forensics`
 - **Audited Paths:** `<path/to/module-a, path/to/module-b>` (`<N>` source files inspected)
 - **Entry-Point Count:** `<M>` reachable entry points across HTTP/UI/CLI/Webhook/Cron/Queue
 - **Overall Confidence:** `<high | medium | partial>` — `<1-sentence justification based on Opaque surfaces or dynamic dispatch>`

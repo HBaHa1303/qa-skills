@@ -15,8 +15,7 @@ const SKILL_NAME_RE = /^[a-z0-9-]+$/;
 const ALLOWED_LINK_ROOTS = new Set(['references', 'templates', 'scripts']);
 const FORBIDDEN_SKILL_DOCS = new Set(['readme.md', 'changelog.md', 'installation_guide.md']);
 const BANNED_HARNESS_PATTERNS = [
-  { label: '${CLAUDE_PLUGIN_ROOT}', regex: /\$\{CLAUDE_PLUGIN_ROOT\}/ },
-  { label: '${CLAUDE_SKILL_DIR}', regex: /\$\{CLAUDE_SKILL_DIR\}/ },
+  { label: '${CLAUDE_*}', regex: /\$\{CLAUDE_[A-Z0-9_]*\}/ },
   { label: '$ARGUMENTS', regex: /\$ARGUMENTS\b/ },
   { label: 'call the Skill tool', regex: /call\s+the\s+Skill\s+tool/i },
   { label: '~/.claude/', regex: /~\/\.claude\// },
@@ -179,7 +178,7 @@ function readBlockScalar(lines, startIndex, parentIndent, style, chomp) {
 
   while (idx < lines.length) {
     const line = lines[idx];
-    if (/^\t/.test(line)) {
+    if (/^\t/.test(line) || /^ *\t/.test(line)) {
       throw new Error(`Illegal tab indentation in YAML block scalar on line ${idx + 1}`);
     }
     if (line.trim() === '') {
@@ -580,8 +579,9 @@ function validateSkillFilesHygiene(skillDir, scope, addError) {
     const content = fs.readFileSync(file.fullPath, 'utf8');
     if (content.includes('\0')) continue;
     for (const pattern of BANNED_HARNESS_PATTERNS) {
-      if (pattern.regex.test(content)) {
-        addError(scope, `Banned harness token "${pattern.label}" found in "${file.relPath}"`);
+      const match = pattern.regex.exec(content);
+      if (match) {
+        addError(scope, `Banned harness token "${match[0]}" found in "${file.relPath}"`);
       }
     }
   }

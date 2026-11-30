@@ -17,7 +17,6 @@ Use this exact header when persisting `.qa/reports/<slug>-diff-audit.md` (inside
 skill: qa-audit-diff
 stage: diff-audit
 status: completed # completed | blocked
-mode: diff-repo # diff-repo | diff-only
 target: <PR/branch/commit-range/patch ref>
 slug: <kebab-case-slug>
 date: <YYYY-MM-DD>
