@@ -1,0 +1,3 @@
+interface:
+  display_name: "QA Audit Diff"
+  short_description: "Read-only diff and PR risk forensics for blast radius, siblings, and test gaps"
