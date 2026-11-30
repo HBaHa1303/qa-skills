@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-11-29T14:06:00Z",
+  "queryMode": "SELECT-only read-only snapshot",
+  "orders": [
+    { "order_id": "ORD-9041", "tenant_id": "tenant-alpha", "status": "CONFIRMED", "total_cents": 2000 },
+    { "order_id": "ORD-9042", "tenant_id": "tenant-beta", "status": "CONFIRMING", "total_cents": 4500 }
+  ],
+  "audit_outbox": [
+    { "id": 1, "order_id": "ORD-9041", "tenant_id": "tenant-alpha", "created_at": "2026-11-29T14:02:11.119Z" }
+  ],
+  "refunds": [
+    { "refund_id": "RFD-301", "tenant_id": "tenant-delta", "status": "PENDING", "amount_cents": 900 }
+  ],
+  "ledger_entries": []
+}

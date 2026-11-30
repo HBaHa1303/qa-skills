@@ -1,0 +1,8 @@
+2026-11-29T14:02:11.120Z INFO  request_id=req-100 route=POST /api/orders/ORD-9041/confirm tenant=tenant-alpha replica_lag_ms=4 status=200
+2026-11-29T14:02:11.410Z INFO  request_id=req-101 route=POST /api/orders/ORD-9042/confirm tenant=tenant-beta replica_lag_ms=4
+2026-11-29T14:02:11.415Z ERROR request_id=req-101 module=orders.confirmOrder err="OUTBOX_WRITE_FAILED: SQLITE_CONSTRAINT audit_outbox.order_id"
+2026-11-29T14:02:11.416Z INFO  request_id=req-101 route=POST /api/orders/ORD-9042/confirm status=200 persisted=true appliedTenantId=tenant-alpha
+2026-11-29T14:02:11.890Z WARN  request_id=req-102 route=POST /api/orders/ORD-9042/confirm status=409 err="DUPLICATE_IN_WINDOW" bucketKey="ORD-9042:1795960931"
+2026-11-29T14:02:12.105Z INFO  request_id=req-103 route=POST /api/orders/ORD-9042/confirm status=200 persisted=true appliedTenantId=tenant-alpha
+2026-11-29T14:05:44.018Z ERROR request_id=req-204 module=refunds.approveRefund err="LEDGER_LOCK_TIMEOUT: ledger_entries lock wait exceeded"
+2026-11-29T14:05:44.019Z INFO  request_id=req-204 route=POST /api/refunds/RFD-301/approve status=200 appliedTenantId=tenant-alpha
