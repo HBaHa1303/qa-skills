@@ -20,5 +20,4 @@ jobs:
         run: node --test tests/*.test.mjs
 
       - name: Validate skills
-        # Runs default mode (exits 0 while skills/ is scaffolded; switch to --strict once skills/ and evals/ exist)
-        run: node scripts/validate-skills.mjs
+        run: node scripts/validate-skills.mjs --strict
