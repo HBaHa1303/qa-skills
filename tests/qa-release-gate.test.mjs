@@ -139,7 +139,8 @@ test('qa-release-gate enforces missing-evidence fail-safe, 2-step Draft-then-Con
   assert.match(combined, /clean `Go`|prevent.*Go|block.*Go/i);
   assert.match(combined, /qa-audit-diff/);
   assert.match(combined, /qa-audit-coverage/);
-  assert.match(combined, /qa-cycle-release/);
+  assert.match(combined, /metadata-only/i);
+  assert.match(combined, /fresh session/i);
 
   // 2-step Draft-then-Confirm human gate
   assert.match(skillMd, /Draft Gate Summary/);

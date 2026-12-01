@@ -10,7 +10,7 @@
 
 ## 1. Checkpoint YAML Frontmatter & Handoff Summary
 
-Use this exact header when persisting `.qa/reports/<slug>-coverage-audit.md` (inside an orchestrator workflow such as `qa-cycle-release` or when explicitly requested by the user). Keep `## Handoff Summary` strictly **`<= 25` lines** so downstream stages can resume context-light.
+Use this exact header when persisting `.qa/reports/<slug>-coverage-audit.md` (when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested by the user). Keep `## Handoff Summary` strictly **`<= 25` lines** so downstream sessions can resume context-light.
 
 ```markdown
 ---
@@ -32,7 +32,7 @@ skipped_stages: [<optional stage: reason>]
 - **Key Counts / Verdict:** Covered-Adequate: <n>, Weak-False-Confidence: <n>, Partial: <n>, Uncovered: <n>, Designed (Manual-Only): <n>; High-Risk Failure Mode Gaps: <n>
 - **Confirmed IDs:** <GAP-01, GAP-02, FC-01, ... or None>
 - **Open Assumptions / Blockers:** <Inferred rules needing sign-off, missing test suites, or None>
-- **Next Recommended Stage:** <qa-design-tests (fill gaps/harden tests) | qa-release-gate (via orchestrator or user)>
+- **Next Recommended Stage:** <qa-design-tests (fill gaps/harden tests) | qa-release-gate (fresh session)>
 ```
 
 ---

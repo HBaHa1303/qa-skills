@@ -10,7 +10,7 @@ Synthetic, self-contained evaluation fixtures for the 5 Tier-1 `Dry-Run Scenario
 | `T1-02` | `evals/fixtures/t1-02-spec-only-prd/` | `qa-interrogate-spec` | Ambiguous/contradictory mini-PRD with zero repo code and zero `docs/qa/`, surfacing `Spec Ambiguity` & multi-layer `Test Oracle`s | `#29` |
 | `T1-03` | `evals/fixtures/t1-03-bva-state-export/` | `qa-design-tests` | Hardened `Testable Acceptance Criterion`s + multi-state lifecycle + numeric/date boundaries -> 10-field `.qa/suites/` + TestRail & Sheets CSV exports | `#29` |
 | `T1-04` | `evals/fixtures/t1-04-flaky-silent-repro/` | `qa-investigate-defect` | Timing/shared-state `Flaky Behavior`, HTTP-200 swallowed-error `Silent Failure`, and sibling endpoint `Defect` with read-only `Repro` | `#30` |
-| `T1-05` | `evals/fixtures/t1-05-false-confidence-gate/` | `qa-audit-coverage` + `qa-release-gate` / `qa-cycle-release` | Green tests with over-mocked persistence/auth (`False-Confidence Test`), uncovered AC, and open `S1-Blocker` -> `No-Go` `Release Gate` | `#30` |
+| `T1-05` | `evals/fixtures/t1-05-false-confidence-gate/` | `qa-audit-coverage` + `qa-release-gate` | Green tests with over-mocked persistence/auth (`False-Confidence Test`), uncovered AC, and open `S1-Blocker` -> `No-Go` `Release Gate` | `#30` |
 
 ## Contributor Rules
 

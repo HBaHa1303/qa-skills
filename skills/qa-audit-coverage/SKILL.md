@@ -9,7 +9,7 @@ Audit automated test suites and manual `.qa/suites/` Markdown cases strictly rea
 
 ## Guardrails, Language & Boundaries
 
-- **Strictly read-only on source code and tests:** Inspect application code, automated test files, test fixtures, and `.qa/suites/*.md` read-only; leave all source code, tests, schemas, and existing suite files untouched. Persist output solely to `.qa/reports/<slug>-coverage-audit.md` when running inside an orchestrator or explicitly requested by the user.
+- **Strictly read-only on source code and tests:** Inspect application code, automated test files, test fixtures, and `.qa/suites/*.md` read-only; leave all source code, tests, schemas, and existing suite files untouched. Persist output solely to `.qa/reports/<slug>-coverage-audit.md` when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested by the user.
 - **No Raw Secrets Rule:** Never read `.env` secret files or echo literal credentials, tokens, passwords, or keys found in test fixtures—mask any discovered literal as `<REDACTED>` and cite only `file:line` and variable name.
 - **Zero-config context load:** Read `GLOSSARY.md`, `docs/qa/context.md`, and `docs/qa/test-export.md` if present to align domain terms, system pointers, and `Artifact language`; fall back silently to `.qa/` defaults when absent.
 - **Bilingual policy:** Keep `SKILL.md` schema keys, report headings, `GAP-*` / `FC-*` IDs, `Failure Mode` names, adequacy statuses (`Covered-Adequate`, `Weak-False-Confidence`, `Partial`, `Uncovered`, `Designed (Manual-Only)`), verdict values (`Adequate`, `Needs Hardening`, `Inadequate`), and `P0`–`P3` tiers in **English**. Adapt conversational output to the user's prompt language (**English or Vietnamese**), and honor `Artifact language` in `docs/qa/context.md` when writing `.qa/reports/<slug>-coverage-audit.md`.
@@ -91,6 +91,6 @@ Follow [references/report-template.md](references/report-template.md) to deliver
 4. **`False-Confidence Test` Findings (`FC-*`) & Concrete Fix Recommendations**.
 5. **Prioritized Gap List (`P0`–`P3`, `GAP-*`)** — note neutrally that if `qa-design-tests` is installed, it can generate missing or hardened test cases (`qa-release-gate` consumes this audit during release gating).
 
-Persist to `.qa/reports/<slug>-coverage-audit.md` (including checkpoint YAML frontmatter and `<= 25`-line `## Handoff Summary`) **only** when running inside an orchestrator or explicitly requested by the user.
+Persist to `.qa/reports/<slug>-coverage-audit.md` (including checkpoint YAML frontmatter and `<= 25`-line `## Handoff Summary`) **only** when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested by the user.
 
 **Completion criterion:** All 5 report parts are complete, all source and test files remain untouched, no raw secrets appear, and `.qa/reports/<slug>-coverage-audit.md` includes valid checkpoint frontmatter plus `<= 25`-line `## Handoff Summary` if persisted.

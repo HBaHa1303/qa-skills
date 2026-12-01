@@ -17,7 +17,7 @@ Perform read-only static forensics on existing, legacy, or undocumented modules 
 
 ## Guardrails & Language Policy
 
-- **Strictly Read-Only on Target Code:** Inspect source code, schemas, and docs read-only. Leave application code, migrations, config, tests, and runtime databases untouched. Write only `.qa/reports/<slug>-codebase-dossier.md` when running inside an orchestrator or explicitly requested.
+- **Strictly Read-Only on Target Code:** Inspect source code, schemas, and docs read-only. Leave application code, migrations, config, tests, and runtime databases untouched. Write only `.qa/reports/<slug>-codebase-dossier.md` when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested.
 - **No Raw Secrets Rule:** Inspect `.env.example` or config key names only. Never read `.env`, vaults, private keys, or credential dumps, and never print raw tokens, passwords, or connection strings.
 - **Bilingual Policy:** Keep `SKILL.md` vocabulary, `GLOSSARY.md` terms, dossier headings, traceability IDs (`RULE-*`, `STATE-*`, `SIDE-*`, `RISK-*`, `BLIND-*`), confidence tags, and `Severity` cues (`S1-Blocker`–`S4-Minor`) in English. Adapt conversational replies to the user's prompt language (English or Vietnamese). Persisted dossiers honor `Artifact language` in `docs/qa/context.md` when set, otherwise matching the prompt language.
 
@@ -29,7 +29,7 @@ Perform read-only static forensics on existing, legacy, or undocumented modules 
 2. **Lightweight reconnaissance:** Map top-level directories, router/entry manifests, and domain boundaries, counting source files without deep-reading implementation bodies.
 3. **Scoping Gate:** Whenever the target area exceeds **`20` source files** or spans **multiple independent domains** without an already locked module:
    - **Interactive runs (default):** Pause after reconnaissance, present 2–4 candidate modules/flows using the Scoping Gate layout in [references/report-template.md](references/report-template.md), and ask the user to lock **1–2 target modules**. Record unchosen areas for `Deferred Modules`. If saving a checkpoint while paused, set `status: blocked`.
-   - **Orchestrator / auto-scoped runs:** Auto-lock onto the 1–2 modules directly touched by the named feature or spec, record remaining domains under `Deferred Modules` and `Blind Spots & Verification Needs`, and proceed.
+   - **Targeted / auto-scoped runs:** When the named feature or spec already identifies specific target modules, auto-lock onto those 1–2 modules, record remaining domains under `Deferred Modules` and `Blind Spots & Verification Needs`, and proceed.
 
 **Completion criterion:** Context sources checked, source count and domain count evaluated, and 1–2 target modules locked before deep code inspection.
 
@@ -86,6 +86,6 @@ Load [references/report-template.md](references/report-template.md) for the exac
 5. `` `10-Class Failure Mode Risk Map` `` — prioritized `RISK-*` findings with `Severity` cues (`S1-Blocker`–`S4-Minor`), `file:line`, confidence tags, and failure scenarios.
 6. `` `Blind Spots & Verification Needs` `` — explicit `BLIND-*` ledger of `Opaque` surfaces, dynamic dispatch, external DB/SaaS rules, runtime flags, and deferred modules so unverified behavior is never stated as confirmed fact, plus handoff cues for `qa-interrogate-spec` and `qa-plan-tests`.
 
-Present the dossier in chat first. When executed inside an orchestrator or explicitly requested, write `.qa/reports/<slug>-codebase-dossier.md` starting with the standardized YAML frontmatter and a `## Handoff Summary` (`<= 25` lines) for context-light session resume.
+Present the dossier in chat first. When chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested, write `.qa/reports/<slug>-codebase-dossier.md` starting with the standardized YAML frontmatter and a `## Handoff Summary` (`<= 25` lines) for context-light session resume.
 
 **Completion criterion:** All 6 sections populated, every unverified surface isolated in `Blind Spots & Verification Needs`, zero raw secrets exposed, and checkpoint file written with `<= 25`-line `## Handoff Summary` when persistence is requested.

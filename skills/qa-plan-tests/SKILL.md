@@ -11,7 +11,7 @@ Allocate requirements and `Failure Mode`s across test layers with `Environment S
 
 - **Conversational language:** Respond in the user's prompt language (**English or Vietnamese**).
 - **Written plan language:** Follow `Artifact language` from `docs/qa/context.md` if set; otherwise match the user's prompt language. Keep YAML keys, `GLOSSARY.md` terms, `Failure Mode` classes, `Environment Safety Tier` values, `Design Action` codes, and `EXP-<AREA>-NNN` IDs in English.
-- **Delivery mode:** Output chat-first by default; save to `.qa/reports/<slug>-plan.md` when running inside an orchestrator workflow or when requested.
+- **Delivery mode:** Output chat-first by default; save to `.qa/reports/<slug>-plan.md` when chaining `.qa/reports/<slug>-*` checkpoints or when requested.
 
 ---
 
