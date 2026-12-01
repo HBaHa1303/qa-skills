@@ -84,7 +84,7 @@ skipped_stages: [<stage: reason>]
    - **`docs/qa/bug-tracker.md` present:** Use configured read/search operations (inheriting base CLI from `docs/agents/issue-tracker.md` in `reference-first` mode) and QA label mappings.
    - **`docs/qa/bug-tracker.md` absent, `docs/agents/issue-tracker.md` present:** Run read-only queries using `docs/agents/issue-tracker.md`.
    - **Neither present or external CLI/MCP unavailable/unauthenticated:** Scan `.qa/bugs/BUG-*.md` locally; if an external tracker was configured but unreachable, mark external tracker coverage `Unverified` and set `confidence: partial`.
-2. **Query two mandatory open-`Defect` cohorts:**
+2. **Query two mandatory open-`Defect` cohorts (metadata-only first):** Fetch `ID`, `title`, labels/`Severity`/`Priority`, state, touched module/file, and `URL`—omit full record bodies and comment threads unless zooming into an `S1-Blocker` / `P0-Immediate` candidate:
    - **Cohort A — Repo-wide high-severity/priority:** All open `S1-Blocker` / `S2-Critical`, `P0-Immediate` / `P1-High`, or blocker-labeled `Defect`s anywhere in the repository.
    - **Cohort B — Diff-touched modules:** All open `Defect`s (all `Severity`/`Priority` levels) touching files, endpoints, tables, or modules changed in `.qa/reports/<slug>-diff-audit.md` (mark Cohort B `Unverified (no diff-audit)` if `diff-audit` was skipped). Also note any `wontfix` residual risks in changed areas.
 3. **Emit `.qa/reports/<slug>-defect-scan.md`:**

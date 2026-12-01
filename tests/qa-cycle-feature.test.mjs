@@ -106,6 +106,8 @@ test('qa-cycle-feature enforces context-light checkpoint frontmatter and <= 25-l
   assert.match(skillMd, /## Handoff Summary/);
   assert.match(skillMd, /<=\s*25/);
   assert.match(skillMd, /resume/i);
+  assert.match(skillMd, /subagent/i);
+  assert.match(skillMd, /fresh session/i);
 });
 
 test('qa-cycle-feature defines Checkpoint-and-Confirm loop, batch assumptions opt-in, and conditional CSV export', () => {

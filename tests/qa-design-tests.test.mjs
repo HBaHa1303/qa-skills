@@ -109,4 +109,6 @@ test('qa-design-tests template and SKILL.md enforce 10-field schema, ID stabilit
   assert.match(skillMd, /TestRail Single-Row/i);
   assert.match(skillMd, /TestRail Multi-Row/i);
   assert.match(skillMd, /Google Sheets CSV/i);
+  assert.match(skillMd, /summary-first/i);
+  assert.match(skillMd, /index-first/i);
 });
