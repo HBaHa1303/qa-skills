@@ -141,6 +141,9 @@ test('qa-cycle-release enforces context-light checkpoint frontmatter and <= 25-l
   assert.match(skillMd, /## Handoff Summary/);
   assert.match(skillMd, /<=\s*25/);
   assert.match(skillMd, /resume/i);
+  assert.match(skillMd, /subagent/i);
+  assert.match(skillMd, /metadata-only/i);
+  assert.match(skillMd, /fresh session/i);
 });
 
 test('references/inline-fallbacks.md has TOC if > 100 lines and covers all release stages and schemas', () => {

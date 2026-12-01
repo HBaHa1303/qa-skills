@@ -24,8 +24,9 @@ Coordinate end-to-end release-readiness QA across release diff forensics, covera
    - Check `.qa/reports/<slug>-diff-audit.md`, `.qa/reports/<slug>-coverage-audit.md`, `.qa/reports/<slug>-defect-scan.md`, and `.qa/reports/<slug>-release-gate.md`.
    - If any prior checkpoints exist for `<slug>`, read **only** their YAML frontmatter and `## Handoff Summary` (`<= 25` lines) — never load full prior report bodies unless the user explicitly asks to zoom into a specific report.
    - Present the discovered state (`stage`, `status`, `confidence`, `skipped_stages`, open blockers) and ask whether to **resume** from the next incomplete stage or **re-run** a prior stage.
-3. **Tool-agnostic delegation & inline fallback rule:**
+3. **Tool-agnostic delegation & smart-zone isolation:**
    - For each sibling stage (`qa-audit-diff`, `qa-audit-coverage`, `qa-release-gate`), if `qa-<name>` is available in the active skill set (or under `.agents/skills/qa-<name>/SKILL.md`), apply its full workflow and persist its checkpoint artifact; otherwise load [references/inline-fallbacks.md](references/inline-fallbacks.md) for the minimal stage checklist producing identical artifact schemas.
+   - When the host harness supports subagents or delegated workers, run heavy read-only forensics (`qa-audit-diff`, `qa-audit-coverage`) in isolated subagents that persist `.qa/reports/<slug>-<stage>.md` and return only the artifact path plus its `<= 25`-line `## Handoff Summary` to the orchestrator window. Stage 4 (`qa-release-gate`) reads upstream `## Handoff Summary` blocks first and zooms selectively.
 4. **Standardized checkpoint header (`.qa/reports/<slug>-<stage>.md`):** Every executed stage report opens with this YAML frontmatter immediately followed by a `<= 25`-line `## Handoff Summary` (`Key Counts / Verdict`, `Confirmed IDs`, `Open Assumptions / Blockers`, `Next Recommended Stage`):
 
 ```yaml
@@ -73,7 +74,7 @@ Execute both Stage 2 checks (passing `.qa/reports/<slug>-diff-audit.md` in `upst
      1. `docs/qa/bug-tracker.md` (standalone or reference-first inheriting `docs/agents/issue-tracker.md`).
      2. `docs/agents/issue-tracker.md` (read-only lookup when `docs/qa/bug-tracker.md` is absent).
      3. `.qa/bugs/` (`BUG-*.md` fallback when no tracker is configured, or offline fallback when external CLI/MCP is unavailable/unauthenticated—marking unavailable external tracker queries `Unverified` with `partial` confidence).
-   - Query **two mandatory cohorts** read-only:
+   - Query **two mandatory cohorts** read-only using **metadata-only fields** (`ID`, `title`, labels/`Severity`/`Priority`, state, touched module/file, `URL`)—omit full descriptions and comment threads unless zooming into an `S1-Blocker` / `P0-Immediate` candidate:
      - **Repo-wide high-severity cohort:** All open `S1-Blocker` / `S2-Critical`, `P0-Immediate` / `P1-High`, or blocker-labeled `Defect`s across the entire repository.
      - **Diff-touched module cohort:** All open `Defect`s (any `Severity`/`Priority`) touching modules, endpoints, tables, or files changed in the release diff (plus any `wontfix` residual risks in those modules).
    - Persist `.qa/reports/<slug>-defect-scan.md` with checkpoint frontmatter (`skill: qa-cycle-release`, `stage: defect-scan`) and `<= 25`-line `## Handoff Summary`.
@@ -96,7 +97,7 @@ Execute both Stage 2 checks (passing `.qa/reports/<slug>-diff-audit.md` in `upst
      - Any `P0` `Uncovered` or `Weak-False-Confidence` gap in `.qa/reports/<slug>-coverage-audit.md`, **or**
      - Any open `S1-Blocker` or `P0-Immediate` `Defect` in `.qa/reports/<slug>-defect-scan.md` (or `S1-Blocker` finding in `.qa/reports/<slug>-diff-audit.md`).
    - If any critical gap exists, **pause 1 beat**, present the critical gaps concisely in the user's language, and ask whether to:
-     - **Stop and remediate first:** Run `qa-design-tests` (to design/harden missing `P0` tests) or `qa-investigate-defect` / `qa-triage-defect` (to investigate, fix, or re-triage open `Defect`s), **or**
+     - **Stop and remediate first:** Run `qa-design-tests` (to design/harden missing `P0` tests) or `qa-investigate-defect` / `qa-triage-defect` (to investigate, fix, or re-triage open `Defect`s), **or** pause and resume `qa-release-gate` later in a fresh session via `<slug>` (all Stage 1–2 checkpoints are already saved on disk), **or**
      - **Proceed into `qa-release-gate`:** Explicitly warn that `qa-release-gate` enforces **`No-Go`** for unresolved `S1-Blocker` / `P0-Immediate` `Defect`s or `Inadequate` `P0` coverage, and requires complete 7-field **`Waiver`s** for any eligible `S2-Critical` / `S3-Major` / `Needs Hardening` / non-critical `Unverified` items.
 2. **Stage 4 — `Release Gate` (`qa-release-gate` → `.qa/reports/<slug>-release-gate.md`):**
    - Pass all completed `.qa/reports/<slug>-*.md` paths in `upstream_refs` and preserve `skipped_stages` (keeping any skipped diff-audit or unavailable tracker surface tagged `Unverified` to block a clean `Go`).

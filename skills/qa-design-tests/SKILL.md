@@ -20,7 +20,8 @@ Transform `qa-plan-tests` handoffs or standalone specs and risk dossiers into pa
 
 ## Step 1 — Ingest Plan Handoff or Run Standalone Lightweight Triage
 
-1. **Consume `qa-plan-tests` Section 6B when present:**
+1. **Consume `qa-plan-tests` Section 6B when present (summary-first):**
+   - Read the plan's YAML frontmatter, `## Handoff Summary`, and `Section 6B` first, zooming into earlier plan sections or upstream `.qa/reports/<slug>-*.md` dossiers only when a precondition or `Test Oracle` requires clarification.
    - Import only items labeled `Scripted TC` (`Requirement Ref`, prioritized `Failure Mode`s, target layer, `Priority` target, recommended techniques, environment/role preconditions, and `Artifact language`).
    - Keep `Automated-Only (Dev)`, `Exploratory Charter`, and `Out of Scope / Blocked` items out of `.qa/suites/<slug>.md` unless the user explicitly asks to script them.
 2. **Execute standalone lightweight triage when `qa-plan-tests` output is absent:**
@@ -59,8 +60,9 @@ Load [templates/test-suite.md](templates/test-suite.md) and write or update `.qa
    - Format every case under `### TC-<AREA>-NNN: <Title>` with all 10 canonical fields:
      `id`, `title`, `section`, `priority` (`P0`–`P3`), `type` (`Functional` | `Boundary` | `Negative` | `State` | `Auth/Authz` | `Regression` | `Smoke`), `preconditions`, numbered `steps`, multi-layer `expected_result`, `automation_candidate` (`Yes` | `No` | `Existing`), and `requirement_ref`.
    - Use `>` or `/` for UI navigation breadcrumbs inside `Steps`, reserving ` -> ` exclusively for optional TestRail `Separate Steps` per-step expected overrides (`1. <action> -> <step expected>`).
-2. **Enforce append-safe ID stability on existing suites:**
-   - Scan `.qa/suites/<slug>.md` first; preserve existing `TC-<AREA>-NNN` IDs when updating scenarios in place.
+2. **Enforce append-safe ID stability on existing suites (index-first scan):**
+   - Scan only `## Section:` and `### TC-<AREA>-NNN` / `### [Deprecated] TC-<AREA>-NNN` headings in `.qa/suites/<slug>.md` first to collect active IDs and `max + 1` per `<AREA>`, reading full card bodies only for scenarios being updated or deprecated.
+   - Preserve existing `TC-<AREA>-NNN` IDs when updating scenarios in place.
    - Prefix obsolete cases with `[Deprecated]` (`### [Deprecated] TC-<AREA>-NNN: <Title>`) rather than deleting and reusing their IDs.
    - Assign `max + 1` per `<AREA>` to newly added scenarios.
 

@@ -159,4 +159,9 @@ test('qa-audit-coverage covers all #24 & #11 acceptance criteria, 6 heuristics, 
       `references/report-template.md must include "${templateToken}"`
     );
   }
+
+  // Large-suite smart-zone triage and summary-first upstream intake
+  assert.match(skillMd, />\s*15`?\s+automated test files/i);
+  assert.match(skillMd, /summary-first/i);
+  assert.match(skillMd, /skipping\s+`?### \[Deprecated\] TC-\*`?\s+bodies/i);
 });

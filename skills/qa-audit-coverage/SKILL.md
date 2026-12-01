@@ -21,12 +21,14 @@ Audit automated test suites and manual `.qa/suites/` Markdown cases strictly rea
 
 1. **Resolve audit target & upstream artifacts:**
    - Identify the target feature, PR/diff, release, or module and derive a kebab-case `<slug>` (`^[a-z0-9-]+$`).
-   - Load `Testable Acceptance Criterion`s from supplied specs/tickets or upstream `.qa/reports/<slug>-spec-interrogation.md` and `.qa/reports/<slug>-plan.md` when available.
+   - Load `Testable Acceptance Criterion`s from supplied specs/tickets or read **summary-first** (`## Handoff Summary` + `AC-*` / `RISK-*` tables) from upstream `.qa/reports/<slug>-spec-interrogation.md` and `.qa/reports/<slug>-plan.md` when available, zooming into full bodies only on demand.
    - **Spec-less fallback:** When no formal specification exists, derive `[Inferred Rule]` items from code entry points, validators, state guards, persistence boundaries, or upstream `.qa/reports/<slug>-codebase-dossier.md` / `.qa/reports/<slug>-diff-audit.md`, tagging ambiguous rules as `Spec Ambiguity`.
    - Assign each criterion or inferred rule a Risk Tier (`P0`–`P3`) based on `Blast Radius` and business/security criticality (`P0` for auth, billing, permissions, migrations, and core data integrity).
-2. **Collect dual-source test evidence (line-coverage tooling optional):**
-   - **Automated suites:** Locate unit, integration, API/contract, and E2E/UI tests covering the target (or inspect user-supplied test snippets).
-   - **Manual suites:** Scan `.qa/suites/*.md` (and paths in `docs/qa/test-export.md` if configured), excluding `### [Deprecated] TC-*` entries from active coverage credit.
+2. **Collect dual-source test evidence with risk-tiered triage (line-coverage tooling optional):**
+   - **Index-first inventory:** List automated test filenames and scan `.qa/suites/*.md` headings (`### TC-*`, skipping `### [Deprecated] TC-*` bodies completely) before reading test implementations.
+   - **Large-suite triage (`> 15` automated test files or multi-domain target):** Inspect `P0`/`P1` and high-risk `Failure Mode` suites (`Auth & Permission Leak`, `Migration & Compatibility Defect`, `Concurrency Defect`, `Broken State Transition`, `Silent Failure`) in full; surface-scan `P2`/`P3` test files or lock 1–2 priority modules (logging deferred `P2`/`P3` areas explicitly in `GAP-*` notes rather than overloading context).
+   - **Automated suites:** Locate unit, integration, API/contract, and E2E/UI tests covering the locked target (or inspect user-supplied test snippets).
+   - **Manual suites:** Inspect active `.qa/suites/*.md` cases (and paths in `docs/qa/test-export.md` if configured), excluding `### [Deprecated] TC-*` entries from active coverage credit.
    - **Coverage reports optional:** Operate fully via semantic code-to-test tracing when no line-coverage tool exists. If a coverage report (`lcov.info`, `coverage-summary.json`, etc.) is present or supplied, treat `% line/branch coverage` strictly as an optional **secondary** signal—never as proof of adequacy.
 
 **Completion criterion:** Target `<slug>`, prioritized `Testable Acceptance Criterion`s / `[Inferred Rule]` list, and full inventory of mapped automated tests and active `.qa/suites/*.md` cases are established.

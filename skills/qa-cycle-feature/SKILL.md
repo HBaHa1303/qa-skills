@@ -41,6 +41,7 @@ Coordinate an end-to-end feature QA cycle across Pillars 1–3 with automatic in
 Run each routed stage in order, passing prior checkpoint paths in `upstream_refs` and keeping every report aligned with the standardized checkpoint contract:
 
 - **Tool-agnostic delegation rule:** For each stage (`qa-interrogate-spec`, `qa-audit-diff`, `qa-audit-codebase`, `qa-plan-tests`, `qa-design-tests`), if `qa-<name>` is available in the active skill set (or under `.agents/skills/qa-<name>/SKILL.md`), apply its full workflow and persist its checkpoint artifact; otherwise load [references/inline-fallbacks.md](references/inline-fallbacks.md) for the minimal stage checklist producing identical artifact schemas.
+- **Smart-zone context isolation:** When the host harness supports subagents or delegated workers, run heavy read-only forensics (`qa-audit-diff`, `qa-audit-codebase`) in an isolated subagent that writes `.qa/reports/<slug>-<stage>.md` and returns only the artifact path plus its `<= 25`-line `## Handoff Summary`. Keep downstream stage intake summary-first: pass `upstream_refs` and load only prior YAML frontmatter, `## Handoff Summary`, and the targeted handoff table (`AC-*` or `Section 6B`) unless zooming is explicitly needed.
 - **No empty stub files:** Never write placeholder or empty `.qa/reports/<slug>-<stage>.md` files for auto-skipped stages. Instead, record skipped stages in `skipped_stages` (for example, `skipped_stages: [spec-interrogation: code/PR-only input]`) and note them in `## Handoff Summary` on the first executed stage report, carrying `skipped_stages` forward across downstream reports.
 - **Standardized checkpoint header (`.qa/reports/<slug>-<stage>.md`):** Every stage report opens with this YAML frontmatter immediately followed by a `<= 25`-line `## Handoff Summary` (`Key Counts / Verdict`, `Confirmed IDs`, `Open Assumptions / Blockers`, `Next Recommended Stage`):
 
@@ -80,10 +81,10 @@ skipped_stages: [<stage: reason>]
    - Ask the user to select one action:
      - **`Continue`** to `<next stage>`
      - **`Adjust`** / revise this stage (resolve open questions, narrow modules, or override routing)
-     - **`Stop`** here (resume later using `<slug>`)
+     - **`Stop`** here (resume later in a fresh session using `<slug>` to keep context lean)
    - Pause immediately if a stage sets `status: blocked` and requires user input before continuing.
 2. **Upfront Batch Opt-In (`"run full cycle with assumptions"`):**
-   - When explicitly requested upfront, execute all routed stages end-to-end without inter-stage pauses:
+   - When explicitly requested upfront, execute all routed stages end-to-end without inter-stage pauses (isolating heavy Pillar 2 code/diff reads in a subagent when supported):
      - Run `qa-interrogate-spec` in Batch Mode, tagging unresolved ambiguities `[ASSUMPTION - NEEDS SIGN-OFF]` (`ASM-*`).
      - Carry all `[ASSUMPTION - NEEDS SIGN-OFF]`, `Unverified-in-Spec`, and `Opaque` / `BLIND-*` items forward via `## Handoff Summary` and `upstream_refs`.
      - Halt early only if `status: blocked` leaves no inferable target.
