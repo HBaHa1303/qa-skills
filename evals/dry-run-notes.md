@@ -6,14 +6,14 @@ Honest baseline record for `#30` against the `Skill Graduation Bar` ([docs/evalu
 
 ### Static Validator (`--strict`)
 - **Command:** `node scripts/validate-skills.mjs --strict`
-- **Observed Result:** `Validated 12 skill(s). Errors: 0, Warnings: 0` (exit code `0`).
+- **Observed Result:** `Validated 10 skill(s). Errors: 0, Warnings: 0` (exit code `0`).
 
 ### Automated Unit & Contract Test Suite
 - **Command:** `node --test tests/*.test.mjs`
 - **Observed Result:** Covers `evals-framework.test.mjs`, `evals-tier1-part2.test.mjs`, `validate-skills.test.mjs`, `export-csv.test.mjs`, and individual `qa-*` skill contract suites (all suites green after final edit; zero skipped assertions).
 
-### 12-Skill Invocation Mode & Line-Budget Parity Audit
-Inspected `skills/<name>/SKILL.md` frontmatter (`disable-model-invocation`) and `skills/<name>/agents/openai.yaml` (`policy.allow_implicit_invocation`) across all 12 skills:
+### 10-Skill Invocation Mode & Line-Budget Parity Audit
+Inspected `skills/<name>/SKILL.md` frontmatter (`disable-model-invocation`) and `skills/<name>/agents/openai.yaml` (`policy.allow_implicit_invocation`) across all 10 skills:
 
 | Skill | `SKILL.md` Lines | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Expected Harness Mode | Static Parity Status |
 | --- | --- | --- | --- | --- | --- |
@@ -27,8 +27,6 @@ Inspected `skills/<name>/SKILL.md` frontmatter (`disable-model-invocation`) and 
 | `qa-triage-defect` | `112` | `true` | `false` | User-only | `VERIFIED` |
 | `qa-audit-coverage` | `94` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-release-gate` | `87` | `true` | `false` | User-only | `VERIFIED` |
-| `qa-cycle-feature` | `104` | `true` | `false` | User-only | `VERIFIED` |
-| `qa-cycle-release` | `108` | `true` | `false` | User-only | `VERIFIED` |
 
 ## 2. Executable Fixture Verification (Executed)
 
@@ -50,7 +48,7 @@ Inspected `skills/<name>/SKILL.md` frontmatter (`disable-model-invocation`) and 
 
 Interactive multi-turn behavioral dry-runs require loading installed skills in a clean temporary copy of each fixture inside real Tier-1 agent harnesses. They are **not** simulated or fabricated in CI:
 
-| Tier-1 Harness | Role | `T1-04` (`qa-investigate-defect`) | `T1-05` (`qa-audit-coverage` + `qa-release-gate` / `qa-cycle-release`) | Tier-2 Invocation Parity (`disable-model-invocation`) | Notes |
+| Tier-1 Harness | Role | `T1-04` (`qa-investigate-defect`) | `T1-05` (`qa-audit-coverage` + `qa-release-gate`) | Tier-2 Invocation Parity (`disable-model-invocation`) | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `Antigravity` | Primary / Parity candidate | `Pending` interactive run | `Pending` interactive run | Metadata verified (`VERIFIED`); live chat trigger `Pending` | Run in isolated temp workspace copy using `PROMPTS.md` + `RUBRIC.md` |
 | `Claude Code` | External Tier-1 harness | `Pending` interactive run | `Pending` interactive run | Metadata verified (`VERIFIED`); live `/slash` block `Pending` | Requires interactive `claude` session outside CI |

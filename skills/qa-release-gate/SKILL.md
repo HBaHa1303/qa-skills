@@ -10,7 +10,7 @@ Synthesize release diff forensics, coverage adequacy, migration/rollback readine
 
 ## Guardrails, Language & Boundaries
 
-- **Read-only on code, tests, and external trackers:** Inspect repository files, `.qa/reports/`, `.qa/suites/`, `.qa/bugs/`, and tracker records read-only; leave application source code, tests, schemas, and external tracker records untouched. Persist output solely to `.qa/reports/<slug>-release-gate.md` inside `qa-cycle-release` or when explicitly requested by the user.
+- **Read-only on code, tests, and external trackers:** Inspect repository files, `.qa/reports/`, `.qa/suites/`, `.qa/bugs/`, and tracker records read-only; leave application source code, tests, schemas, and external tracker records untouched. Persist output solely to `.qa/reports/<slug>-release-gate.md` when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested by the user.
 - **No Raw Secrets Rule:** Never read `.env`, private keys, or credential dumps, and never echo literal tokens, passwords, or keys found in configs or logs; mask any discovered literal as `<REDACTED>` and cite only `file:line` and variable name.
 - **Zero-config context load:** Read `GLOSSARY.md`, `docs/qa/context.md`, `docs/qa/bug-tracker.md`, and `docs/agents/issue-tracker.md` if present; fall back silently to `.qa/` defaults (`.qa/reports/`, `.qa/suites/`, `.qa/bugs/`) when absent.
 - **Bilingual policy:** Keep `SKILL.md` schema keys, report headings, `Waiver` field names, `GLOSSARY.md` terms, `Severity` (`S1-Blocker`–`S4-Minor`) & `Priority` (`P0-Immediate`–`P3-Low`) codes, coverage verdicts (`Adequate`, `Needs Hardening`, `Inadequate`), `Unverified` tags, and `Release Gate` verdicts (`Go`, `Conditional-Go`, `No-Go`) in **English**. Adapt conversational output (Draft Gate Summary, confirmation questions, Final `Release Gate` narrative) to the user's prompt language (**English or Vietnamese**), and honor `Artifact language` in `docs/qa/context.md` when persisting `.qa/reports/<slug>-release-gate.md`.
@@ -24,13 +24,13 @@ Synthesize release diff forensics, coverage adequacy, migration/rollback readine
 2. **Collect the 4 evidence pillars (context-light first):** When `.qa/reports/<slug>-<stage>.md` checkpoints exist, read their YAML frontmatter and `<= 25`-line `## Handoff Summary` first, zooming into full bodies only where needed:
    - **Diff Forensics & Rollback Readiness (`.qa/reports/<slug>-diff-audit.md` or user-supplied diff):** Extract `Diff Risk Posture`, outward `Blast Radius`, `Opaque` `Blind Spots`, and `Migration & Compatibility Defect` / schema rollback readiness.
    - **Coverage Adequacy (`.qa/reports/<slug>-coverage-audit.md` or user-supplied audit):** Extract overall coverage verdict (`Adequate` | `Needs Hardening` | `Inadequate`), `P0` / `Auth & Permission Leak` / Data Integrity gaps, `False-Confidence Test` findings, and failing or blocked critical test results.
-   - **Open `Defect` Posture (`.qa/reports/<slug>-defect-scan.md` or read-only scan of `docs/qa/bug-tracker.md` / `docs/agents/issue-tracker.md` / `.qa/bugs/`):** Collect all repo-wide open `S1-Blocker` / `S2-Critical` / `P0-Immediate` / `P1-High` `Defect`s, open `Defect`s touching changed modules, and any `wontfix` residual risks.
+   - **Open `Defect` Posture (`.qa/reports/<slug>-defect-scan.md` or read-only metadata-only scan of `docs/qa/bug-tracker.md` / `docs/agents/issue-tracker.md` / `.qa/bugs/`):** Query **metadata-only fields** (`ID`, `title`, labels/`Severity`/`Priority`, state, touched module/file, `URL`)—omit full descriptions and comment threads unless zooming into an `S1-Blocker`/`P0-Immediate` candidate—to collect repo-wide open `S1-Blocker` / `S2-Critical` / `P0-Immediate` / `P1-High` `Defect`s, open `Defect`s touching changed modules, and any `wontfix` residual risks.
    - **Operational Context:** Check migration/rollback runbooks, feature flags/kill switches, release deadline, and runtime verification notes.
 3. **Missing-Evidence Fail-Safe (when upstream Pillar 2/5 reports are absent):**
-   - Run a **lightweight inline gap check** whenever repository files, tests, `.qa/suites/`, or tracker records are accessible (inspect changed critical paths, auth/data-integrity/migration changes, recent test execution output, and `.qa/bugs/`).
+   - Run a **lightweight inline gap check** whenever repository files, tests, `.qa/suites/`, or tracker records are accessible (inspect changed critical paths, auth/data-integrity/migration changes, recent test execution output, and metadata-only `.qa/bugs/` or tracker records).
    - Explicitly tag every unchecked or inaccessible pillar or module **`Unverified`** in the criteria matrix—never assume clean status without evidence.
    - **Block a clean `Go`:** Missing critical diff or coverage evidence prevents `Go` (resulting in `Conditional-Go` at best with explicit `Waiver`s for non-critical `Unverified` areas, or `No-Go` when `P0`, `Auth & Permission Leak`, Data Integrity, or migration rollback readiness remains `Unverified`).
-   - Recommend running `qa-audit-diff` and `qa-audit-coverage` (or `/qa-cycle-release` if installed) to replace `Unverified` gaps with full evidence.
+   - Recommend running `qa-audit-diff` and `qa-audit-coverage` in separate fresh sessions to replace `Unverified` gaps with full evidence.
 
 **Completion criterion:** All 4 evidence pillars are inventoried, every absent or inaccessible area is tagged `Unverified` via the lightweight inline check, and clean `Go` is blocked whenever required evidence is missing.
 
@@ -79,7 +79,7 @@ Follow [references/report-template.md](references/report-template.md) for exact 
 
 ## Step 4 — Persist Checkpoint Report (Conditional)
 
-Persist `.qa/reports/<slug>-release-gate.md` **only** when running inside `qa-cycle-release` or explicitly requested by the user:
+Persist `.qa/reports/<slug>-release-gate.md` **only** when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested by the user:
 
 - Open with the standardized checkpoint YAML frontmatter (`skill: qa-release-gate`, `stage: release-gate`, `status`, `target`, `slug`, `date`, `artifact_language`, `confidence`, `upstream_refs`, `skipped_stages`) and a `<= 25`-line `## Handoff Summary` from [references/report-template.md](references/report-template.md), followed by the Final `Release Gate` Report.
 - Redact any secrets (`<REDACTED>`) and leave source code, tests, and external trackers untouched.

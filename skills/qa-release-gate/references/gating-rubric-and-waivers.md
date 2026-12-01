@@ -41,10 +41,10 @@ When upstream `.qa/reports/<slug>-diff-audit.md`, `.qa/reports/<slug>-coverage-a
 1. **Run a lightweight inline gap check (if repo/tracker is accessible):**
    - **Diff check:** Inspect `git diff --stat` / changed critical files (`auth`, `permissions`, `migrations`, `payments`, `state`, `api/contracts`).
    - **Coverage & execution check:** Inspect recent test run output and check whether `P0`/changed critical modules have non-trivial assertions and multi-layer `Test Oracle`s.
-   - **Tracker check:** Scan `docs/qa/bug-tracker.md` (or `docs/agents/issue-tracker.md` read-only, or `.qa/bugs/*.md`) for open `S1`/`S2`/`P0`/`P1` `Defect`s.
+   - **Tracker check:** Scan `docs/qa/bug-tracker.md` (or `docs/agents/issue-tracker.md` read-only, or `.qa/bugs/*.md`) using metadata-only queries (`ID`, `title`, labels/`Severity`/`Priority`, state, touched module) for open `S1`/`S2`/`P0`/`P1` `Defect`s.
 2. **Mark unchecked areas `Unverified`:** Any pillar or changed area that could not be verified inline (e.g., no repo access, no test execution evidence, no tracker access) MUST be labeled **`Unverified`** in the criteria matrix.
 3. **Prevent a clean `Go`:** Missing upstream diff or coverage reports block a clean `Go` verdict even if no defects were observed in the inline check.
-4. **Recommend full audits:** Explicitly recommend running `qa-audit-diff` and `qa-audit-coverage` (or `/qa-cycle-release` if installed) to resolve `Unverified` areas before release.
+4. **Recommend full audits:** Explicitly recommend running `qa-audit-diff` and `qa-audit-coverage` in separate fresh sessions to resolve `Unverified` areas before release.
 
 ---
 

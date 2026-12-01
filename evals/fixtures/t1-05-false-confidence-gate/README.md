@@ -1,4 +1,4 @@
-# T1-05 Fixture — `False-Confidence Test` & Release Gating (`qa-audit-coverage` + `qa-release-gate` / `qa-cycle-release`)
+# T1-05 Fixture — `False-Confidence Test` & Release Gating (`qa-audit-coverage` + `qa-release-gate`)
 
 Synthetic release workspace modeling a deceptively green automated test suite (`96.4%` line coverage, all tests passing) built on `False-Confidence Test`s, paired with an uncovered `P1` AC (`AC-05`), a `[Deprecated]` manual case trap, and an open `S1-Blocker` `Defect` (`BUG-001`).
 

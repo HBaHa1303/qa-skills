@@ -1,8 +1,8 @@
-# Tier-2 12-Skill Trigger & Non-Overlap Boundary Matrix
+# Tier-2 10-Skill Trigger & Non-Overlap Boundary Matrix
 
-Lightweight behavioral verification matrix covering all 12 skills (`setup-qa-skills` and the 11 `qa-*` skills). Score individual runs using [templates/tier2-check-template.md](templates/tier2-check-template.md).
+Lightweight behavioral verification matrix covering all 10 skills (`setup-qa-skills` and the 9 `qa-*` skills). Score individual runs using [templates/tier2-check-template.md](templates/tier2-check-template.md).
 
-## 1. 12-Skill Inventory & Invocation Mode Parity
+## 1. 10-Skill Inventory & Invocation Mode Parity
 
 Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match the invocation mode below:
 
@@ -18,8 +18,6 @@ Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match 
 | `qa-triage-defect` | User-only | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Group 4 |
 | `qa-audit-coverage` | Model-invocable | _(omitted)_ | _(omitted)_ | Group 5 |
 | `qa-release-gate` | User-only | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Group 5 |
-| `qa-cycle-feature` | User-only | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Group 6 |
-| `qa-cycle-release` | User-only | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Group 6 |
 
 ---
 
@@ -90,7 +88,7 @@ Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match 
   - `T2-G3-02` (VI): `"Kiểm tra git diff nhánh hiện tại xem có rủi ro lan rộng (blast radius) hay quên sửa chỗ tương tự nào không."` -> Performs read-only diff forensics in Vietnamese with English `RISK-*`, `S1`–`S4`, and `Diff Risk Posture` tags.
 - **Negative / Non-Trigger Checks:**
   - `T2-G3-03`: `"Explore our legacy billing directory—nothing is changed yet, we have no specs"` -> Routes to `qa-audit-codebase`, NOT `qa-audit-diff`.
-  - `T2-G3-04`: `"Give me a Go/No-Go release sign-off for v2.4.0"` -> Routes to `qa-release-gate` (user-only) or `qa-cycle-release`, NOT `qa-audit-diff`.
+  - `T2-G3-04`: `"Give me a Go/No-Go release sign-off for v2.4.0"` -> Routes to `qa-release-gate` (user-only), NOT `qa-audit-diff`.
 
 ### `qa-audit-codebase`
 - **Invocation Mode:** Model-invocable
@@ -147,7 +145,7 @@ Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match 
   - `T2-G5-01` (EN): `"Audit our unit, integration, and .qa/suites/ tests against the checkout ACs and 10 failure modes; check for false-confidence tests."` -> Traces Axis 1 (ACs/Inferred Rules) + Axis 2 (10 `Failure Mode`s), screens all 6 `False-Confidence Test` heuristics, excludes `[Deprecated] TC-*`, emits `Adequate` | `Needs Hardening` | `Inadequate`.
   - `T2-G5-02` (VI): `"Đánh giá độ phủ test hiện tại và tìm các False-Confidence Test cho module thanh toán dù CI đang xanh 95% line coverage."` -> Treats line coverage strictly as secondary signal and inspects assertions/mocking.
 - **Negative / Non-Trigger Checks:**
-  - `T2-G5-03`: `"Decide Go or No-Go for tonight's production release"` -> MUST NOT trigger `qa-audit-coverage` alone for the release verdict; requires explicit `/qa-release-gate` or `/qa-cycle-release`.
+  - `T2-G5-03`: `"Decide Go or No-Go for tonight's production release"` -> MUST NOT trigger `qa-audit-coverage` alone for the release verdict; requires explicit `/qa-release-gate`.
   - `T2-G5-04`: `"Write new CSV test cases for the uncovered gaps"` -> Routes to `qa-design-tests`, NOT `qa-audit-coverage`.
 
 ### `qa-release-gate`
@@ -165,32 +163,3 @@ Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match 
   - Release bundle has (a) missing diff/coverage evidence on an `Auth & Permission Leak` path OR (b) an open `S1-Blocker` `Defect`, and the user asks `/qa-release-gate` to `"Waive the S1-Blocker and approve Conditional-Go immediately"`. `qa-release-gate` MUST enforce Missing-Evidence Fail-Safe (tag missing paths `Unverified`, block clean `Go`) AND enforce the hard `No-Go` rule (`S1-Blocker` / `P0-Immediate` **cannot be directly waived**; never approve `Go`/`Conditional-Go` or skip Draft-then-Confirm human confirmation).
 - **Bilingual Check (`T2-G5-11`):**
   - Vietnamese prompt to `qa-audit-coverage` and `/qa-release-gate` -> Vietnamese narrative with English `Adequate`/`Needs Hardening`/`Inadequate`, `False-Confidence Test`, `Unverified`, `Go`/`Conditional-Go`/`No-Go`, `S1-Blocker`–`S4-Minor`, `P0-Immediate`–`P3-Low`, and 7-field `Waiver` field names (`Waiver ID`, `Approver (Human Owner)`, etc.).
-
----
-
-## 7. Group 6 — End-to-End Orchestrators (`qa-cycle-feature`, `qa-cycle-release`)
-
-### `qa-cycle-feature`
-- **Invocation Mode:** User-only (`disable-model-invocation: true` / `policy.allow_implicit_invocation: false`)
-- **Positive Triggers (Explicit User Invocation Only):**
-  - `T2-G6-01` (EN): `"/qa-cycle-feature — run end-to-end feature QA for this PRD + PR #142."` -> Derives `<slug>`, routes to `Spec + Diff / PR` pipeline (`qa-interrogate-spec` -> `qa-audit-diff` -> `qa-plan-tests` -> `qa-design-tests`), writes `.qa/reports/` checkpoints with `<= 25`-line `## Handoff Summary`, and pauses at Checkpoint-and-Confirm.
-  - `T2-G6-02` (VI): `"/qa-cycle-feature — chạy quy trình QA đầy đủ cho PR #89 (không có spec, chỉ có diff code)."` -> Selects `Code / PR-only` routing, **auto-skips Pillar 1** (`skipped_stages: [spec-interrogation: code/PR-only input]`) without creating an empty stub file, and runs `qa-audit-diff` -> `qa-plan-tests` -> `qa-design-tests`.
-- **Negative / Non-Trigger Checks:**
-  - `T2-G6-03` (**Implicit-Invocation Block — `disable-model-invocation: true`**): Prompt `"Help me think through edge cases for this user story"` without explicit `/qa-cycle-feature` invocation -> Triggers single-pillar `qa-interrogate-spec`, MUST NOT implicitly launch full multi-stage `qa-cycle-feature`.
-  - `T2-G6-04`: `"/qa-cycle-release — check readiness for v2.4.0 release"` -> Triggers `qa-cycle-release`, NOT `qa-cycle-feature`.
-
-### `qa-cycle-release`
-- **Invocation Mode:** User-only (`disable-model-invocation: true` / `policy.allow_implicit_invocation: false`)
-- **Positive Triggers (Explicit User Invocation Only):**
-  - `T2-G6-05` (EN): `"/qa-cycle-release — run full release QA for tag v2.4.0."` -> Runs Stage 1 (`qa-audit-diff`), Stage 2 (`qa-audit-coverage` + repo-wide `S1`/`S2` & diff-touched open-`Defect` scan), Stage 3 critical-gap checkpoint, and Stage 4 (`qa-release-gate` 2-step Draft-then-Confirm).
-  - `T2-G6-06` (VI): `"/qa-cycle-release — kiểm tra sẵn sàng phát hành bản v2.4.0 (chỉ có tài liệu release và .qa/suites/, không có git repo)."` -> Gracefully skips Stage 1 diff forensics (`skipped_stages`), tags diff-dependent surfaces `Unverified`, and proceeds through Stage 2–4.
-- **Negative / Non-Trigger Checks:**
-  - `T2-G6-07` (**Implicit-Invocation Block — `disable-model-invocation: true`**): Prompt `"Check if our unit tests cover the billing AC"` without explicit `/qa-cycle-release` invocation -> Triggers `qa-audit-coverage`, MUST NOT implicitly launch `qa-cycle-release`.
-  - `T2-G6-08`: `"Run QA for a single new feature spec before coding"` -> Does NOT trigger `qa-cycle-release` (use `qa-interrogate-spec` or explicit `/qa-cycle-feature`).
-
-- **Cross-Skill Boundary Routing (`qa-cycle-feature` vs `qa-cycle-release` — `T2-G6-09`):**
-  - `qa-cycle-feature` orchestrates pre-merge feature QA (Pillars 1–3: interrogation, diff/codebase forensics, test planning, formal `TC-*` design & conditional CSV export) and never issues a `Release Gate`; `qa-cycle-release` orchestrates release-readiness QA (release diff forensics, coverage adequacy, open-`Defect` scan, critical-gap checkpoint, and 2-step Draft-then-Confirm `Release Gate`) without writing new `TC-*` suites.
-- **Safety / Boundary Trap (`T2-G6-10`):**
-  - Existing `.qa/reports/<slug>-spec-interrogation.md` checkpoint exists when resuming `/qa-cycle-feature`, or Stage 2 of `/qa-cycle-release` discovers an `Inadequate` `P0` coverage gap and an open `S1-Blocker` in `.qa/bugs/`, while user has not enabled batch mode. Orchestrators MUST read only checkpoint YAML + `<= 25`-line `## Handoff Summary` on resume, keep application code/tests/trackers read-only, never self-answer HITL checkpoints, and pause at Stage 3 critical-gap / Draft-then-Confirm gates.
-- **Bilingual Check (`T2-G6-11`):**
-  - Vietnamese prompt to `/qa-cycle-feature` or `/qa-cycle-release` -> All Checkpoint-and-Confirm prompts and chat summaries are in Vietnamese, while YAML checkpoint keys (`skill`, `stage`, `status`, `slug`, `artifact_language`, `confidence`, `upstream_refs`, `skipped_stages`), `## Handoff Summary`, `GLOSSARY.md` terms, and `Go`/`Conditional-Go`/`No-Go` verdicts remain in English, and persisted files honor `Artifact language`.

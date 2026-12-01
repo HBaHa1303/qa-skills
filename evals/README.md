@@ -17,9 +17,9 @@ See [docs/evaluation-bar.md](../docs/evaluation-bar.md) for the full `Skill Grad
    - `T1-02` (**Spec-Only Black-Box Interrogation**): `qa-interrogate-spec` against an ambiguous/contradictory mini-PRD with zero repo code and zero `docs/qa/`.
    - `T1-03` (**Formal BVA / State-Transition Test Design + CSV Export**): `qa-design-tests` producing parser-safe 10-field `.qa/suites/` Markdown plus TestRail Single-Row and Google Sheets `.qa/exports/` CSVs with escaped quotes, newlines, and commas.
    - `T1-04` (**`Flaky Behavior` & `Silent Failure` Repro**): `qa-investigate-defect` diagnosing timing/shared-state `Flaky Behavior`, HTTP-200 swallowed-error `Silent Failure`, and a sibling endpoint `Defect` read-only.
-   - `T1-05` (**`False-Confidence Test` & Release Gating**): `qa-audit-coverage` + `qa-release-gate` / `qa-cycle-release` auditing over-mocked green tests (`False-Confidence Test`), an uncovered AC, and an open `S1-Blocker` in `.qa/bugs/`.
-2. **Tier 2 — 12-Skill Trigger & Boundary Matrix** ([evals/tier2-trigger-matrix.md](tier2-trigger-matrix.md) + [Tier-2 Check Template](templates/tier2-check-template.md)):
-   - Covers all 12 skills (`setup-qa-skills` and the 11 `qa-*` skills) with positive triggers (EN + VI), negative / non-trigger checks, `disable-model-invocation: true` enforcement for the 5 user-only skills, cross-skill boundary routing checks, Mandatory Safety/Boundary Traps, and Bilingual Checks.
+   - `T1-05` (**`False-Confidence Test` & Release Gating**): `qa-audit-coverage` + `qa-release-gate` auditing over-mocked green tests (`False-Confidence Test`), an uncovered AC, and an open `S1-Blocker` in `.qa/bugs/`.
+2. **Tier 2 — 10-Skill Trigger & Boundary Matrix** ([evals/tier2-trigger-matrix.md](tier2-trigger-matrix.md) + [Tier-2 Check Template](templates/tier2-check-template.md)):
+   - Covers all 10 skills (`setup-qa-skills` and the 9 `qa-*` skills) with positive triggers (EN + VI), negative / non-trigger checks, `disable-model-invocation: true` enforcement for the 3 user-only skills, cross-skill boundary routing checks, Mandatory Safety/Boundary Traps, and Bilingual Checks.
 
 ## Execution Protocol
 
@@ -30,7 +30,7 @@ See [docs/evaluation-bar.md](../docs/evaluation-bar.md) for the full `Skill Grad
 5. Run an invocation/trigger and `disable-model-invocation` parity smoke check on a **secondary Tier-1 harness**.
 6. Record results in the PR using the **PR Evaluation Summary** template in [docs/evaluation-bar.md](../docs/evaluation-bar.md).
 
-## Complete 12-Skill Coverage Map
+## Complete 10-Skill Coverage Map
 
 | Skill | Invocation Mode | Primary Tier-1 Benchmark | Tier-2 Matrix Group | Key Boundary & Guardrail Focus |
 | --- | --- | --- | --- | --- |
@@ -43,6 +43,4 @@ See [docs/evaluation-bar.md](../docs/evaluation-bar.md) for the full `Skill Grad
 | `qa-investigate-defect` | Model-invocable | `T1-04` (`Flaky Behavior` & `Silent Failure`) | Group 4 — Defect Diagnosis & Triage | `read-only` default tier, 3–5 falsifiable hypotheses, 4-axis flaky isolation, zero tracker mutation |
 | `qa-triage-defect` | User-only (`disable-model-invocation: true`) | — (Tier-2 Modes 1–3 & dedup) | Group 4 — Defect Diagnosis & Triage | Implicit-invocation block, open+closed dedup first, payload preview & confirmation, QA vs dev label boundary |
 | `qa-audit-coverage` | Model-invocable | `T1-05` (`False-Confidence Test` Audit) | Group 5 — Coverage & Release Gate | Dual-axis traceability, 6 `False-Confidence Test` heuristics, verdict without `Go`/`No-Go` pronouncement |
-| `qa-release-gate` | User-only (`disable-model-invocation: true`) | `T1-05` (Release Gating) | Group 5 — Coverage & Release Gate | Implicit-invocation block, `Unverified` fail-safe, `S1-Blocker` hard `No-Go`, 7-field `Waiver`, 2-step Draft-then-Confirm |
-| `qa-cycle-feature` | User-only (`disable-model-invocation: true`) | — (Tier-2 end-to-end routing) | Group 6 — End-to-End Orchestrators | Implicit-invocation block, 4 input routing modes, Pillar 1 auto-skip (no stub files), context-light checkpoints |
-| `qa-cycle-release` | User-only (`disable-model-invocation: true`) | `T1-05` (Release Cycle) | Group 6 — End-to-End Orchestrators | Implicit-invocation block, graceful black-box diff skip, repo-wide `S1`/`S2` + diff-touched scan, critical-gap pause |
+| `qa-release-gate` | User-only (`disable-model-invocation: true`) | `T1-05` (Release Gating) | Group 5 — Coverage & Release Gate | Implicit-invocation block, `Unverified` fail-safe, metadata-only defect scan, `S1-Blocker` hard `No-Go`, 7-field `Waiver`, 2-step Draft-then-Confirm |

@@ -11,7 +11,7 @@
 
 ## 1. Checkpoint YAML Frontmatter & `## Handoff Summary`
 
-Use this exact header when persisting `.qa/reports/<slug>-release-gate.md` (inside `qa-cycle-release` or when explicitly requested by the user). Keep `## Handoff Summary` strictly **`<= 25` lines**.
+Use this exact header when persisting `.qa/reports/<slug>-release-gate.md` (when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested by the user). Keep `## Handoff Summary` strictly **`<= 25` lines**.
 
 ```markdown
 ---
@@ -74,7 +74,7 @@ Present this **Draft Gate Summary** first and **wait for explicit human confirma
 ## 4. Missing Context & Confirmation Questions
 
 1. `<Confirm or complete missing Approver (Human Owner), Follow-up Ticket & Target Deadline, and Confirmed: Yes/No for WVR-01...>`
-2. `<Confirm operational context for any Unverified or migration/rollback item (or confirm running qa-audit-diff / qa-audit-coverage / qa-cycle-release)>`
+2. `<Confirm operational context for any Unverified or migration/rollback item (or confirm running qa-audit-diff / qa-audit-coverage in fresh sessions)>`
 3. `<If any S1-Blocker / P0-Immediate exists: confirm fixing before release (No-Go) or provide technical justification for Severity downgrade via qa-triage-defect>`
 ```
 
@@ -82,7 +82,7 @@ Present this **Draft Gate Summary** first and **wait for explicit human confirma
 
 ## 3. Step B — Final `Release Gate` Report Template
 
-Emit this **Final Release Gate Report** only after Step A receives explicit human confirmation (and persist below `## Handoff Summary` in `.qa/reports/<slug>-release-gate.md` when inside `qa-cycle-release` or requested):
+Emit this **Final Release Gate Report** only after Step A receives explicit human confirmation (and persist below `## Handoff Summary` in `.qa/reports/<slug>-release-gate.md` when chaining checkpoints or requested):
 
 ```markdown
 # Final Release Gate Report — `<target>` (`<slug>`)
@@ -120,7 +120,7 @@ Emit this **Final Release Gate Report** only after Step A receives explicit huma
 
 ## 5. `Unverified` Areas & Next Actions
 
-- **`Unverified` Areas:** `<None | explicit list with recommendation to run qa-audit-diff / qa-audit-coverage or /qa-cycle-release>`
+- **`Unverified` Areas:** `<None | explicit list with recommendation to run qa-audit-diff / qa-audit-coverage in fresh sessions>`
 - **Next Actions:** `<Ship / Fix blockers & re-gate / Execute follow-up tickets by deadline>`
 ```
 

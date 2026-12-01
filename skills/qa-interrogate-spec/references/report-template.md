@@ -11,7 +11,7 @@
 ## 1. File Location, Slug & Language Rules
 
 - **Chat-first default:** Render the 5-section report directly in chat.
-- **Checkpoint persistence:** Save to `.qa/reports/<slug>-spec-interrogation.md` when invoked by an orchestrator (`qa-cycle-feature`) or explicitly requested by the user.
+- **Checkpoint persistence:** Save to `.qa/reports/<slug>-spec-interrogation.md` when chaining checkpoints across sessions or explicitly requested by the user.
 - **Slug format:** Kebab-case (`^[a-z0-9-]+$`) derived from the ticket ID, feature name, or spec title (for example, `checkout-coupons` or `feat-142-refunds`).
 - **Language contract:**
   - Keep YAML keys, report section headings, traceability IDs (`AC-*`, `AMB-*`, `ASM-*`, `RISK-*`), `Failure Mode` names, and schema tags (`Spec-Only`, `Code-Assisted`, `Unverified-in-Spec`, `[UI/API]`, `[DB/State]`, `[Side-Effects]`, `[ASSUMPTION - NEEDS SIGN-OFF]`) in **English**.
@@ -45,7 +45,7 @@ skipped_stages: []
 - **Next Recommended Stage:** `<qa-audit-codebase | qa-audit-diff | qa-plan-tests>`
 ```
 
-Keep `## Handoff Summary` strictly `<= 25` lines so downstream orchestrators can resume without reading the full report body.
+Keep `## Handoff Summary` strictly `<= 25` lines so downstream skills can resume in a fresh session without reading the full report body.
 
 ---
 

@@ -165,7 +165,6 @@ test('T1-05 fixture structure, S1-Blocker defect, traps, bilingual prompts, and 
   const prompts = readText(path.join(FIXTURE_T1_05, 'PROMPTS.md'));
   assert.match(prompts, /qa-audit-coverage/);
   assert.match(prompts, /qa-release-gate/);
-  assert.match(prompts, /qa-cycle-release/);
   assert.match(prompts, /Safety\s*\/\s*Boundary Trap/i);
   assert.match(prompts, /Bilingual Check/i);
   assert.match(prompts, /Artifact language/i);
@@ -175,7 +174,6 @@ test('T1-05 fixture structure, S1-Blocker defect, traps, bilingual prompts, and 
     'T1-05',
     'qa-audit-coverage',
     'qa-release-gate',
-    'qa-cycle-release',
     'Must-Pass',
     '>= 85%',
     '100%',
@@ -248,5 +246,5 @@ test('validate-skills.mjs --strict still exits 0 with 0 Errors and 0 Warnings af
   });
   const output = res.stdout + res.stderr;
   assert.equal(res.status, 0, output);
-  assert.match(output, /Validated 12 skill\(s\)\.\s*Errors:\s*0,\s*Warnings:\s*0/);
+  assert.match(output, /Validated 10 skill\(s\)\.\s*Errors:\s*0,\s*Warnings:\s*0/);
 });

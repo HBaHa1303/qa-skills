@@ -10,7 +10,7 @@
 
 ## 1. Checkpoint YAML Frontmatter & Handoff Summary
 
-When persisting to `.qa/reports/<slug>-codebase-dossier.md` (inside an orchestrator or on explicit user request), open the file with this standardized YAML frontmatter and a `## Handoff Summary` strictly `<= 25` lines so downstream stages can resume cleanly without loading the full dossier:
+When persisting to `.qa/reports/<slug>-codebase-dossier.md` (when chaining `.qa/reports/<slug>-*` checkpoints or on explicit user request), open the file with this standardized YAML frontmatter and a `## Handoff Summary` strictly `<= 25` lines so downstream sessions can resume cleanly without loading the full dossier:
 
 ```markdown
 ---

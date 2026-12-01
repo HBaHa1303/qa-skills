@@ -13,7 +13,7 @@ Proactively interrogate requirements, tickets, UI flows, and API contracts acros
 - **Out of boundary (hand off neutrally):** Pure code/PR review with no spec (`qa-audit-diff` or `qa-audit-codebase`), test-layer strategy (`qa-plan-tests`), or `TC-*` authoring (`qa-design-tests`).
 - **Conversational language:** Match the user's prompt language (**English or Vietnamese**) for all questions and explanations.
 - **Canonical schema & vocabulary:** Keep English headings, `GLOSSARY.md` terms, traceability IDs (`AC-*`, `AMB-*`, `ASM-*`, `RISK-*`), `Failure Mode` names, and tags (`Spec-Only`, `Code-Assisted`, `Unverified-in-Spec`, `[UI/API]`, `[DB/State]`, `[Side-Effects]`, `[ASSUMPTION - NEEDS SIGN-OFF]`). Persisted reports follow `Artifact language` in `docs/qa/context.md` when set, otherwise defaulting to the prompt language.
-- **Read-only & No Raw Secrets Rule:** Never modify application code, databases, or runtime state. Write only `.qa/reports/<slug>-spec-interrogation.md` when inside an orchestrator or explicitly requested. Never read `.env` files or print literal credentials, tokens, or secrets.
+- **Read-only & No Raw Secrets Rule:** Never modify application code, databases, or runtime state. Write only `.qa/reports/<slug>-spec-interrogation.md` when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested. Never read `.env` files or print literal credentials, tokens, or secrets.
 
 ---
 
@@ -61,7 +61,7 @@ Sweep the requirement across every item in the **10-Class `Failure Mode` Spec-Le
 ### Execution Modes
 
 - **Interactive Frontier Grilling (Default):** Present only unblocked questions at the current dependency frontier with numbered IDs (`Q1..Qn`) and a concrete recommended default prefixed with `➡️`. Wait for user answers to expand the next frontier round until ambiguities are resolved or the user explicitly freezes remaining items as `[ASSUMPTION]`.
-- **Batch / Pipeline Mode (Unattended orchestrator or explicit async audit):** Execute a single-pass 10-class sweep without blocking for interactive turns. Assign every `Spec Ambiguity` a concrete **Proposed Default** tagged `[ASSUMPTION - NEEDS SIGN-OFF]` so downstream planning never stalls.
+- **Batch / Pipeline Mode (Explicit unattended or async audit):** Execute a single-pass 10-class sweep without blocking for interactive turns. Assign every `Spec Ambiguity` a concrete **Proposed Default** tagged `[ASSUMPTION - NEEDS SIGN-OFF]` so downstream planning never stalls.
 
 **Completion criterion:** All 10 `Failure Mode` classes explicitly evaluated, with every open question tagged `Q1..Qn` + `➡️` default (Interactive) or `[ASSUMPTION - NEEDS SIGN-OFF]` (Batch), and code-dependent unknowns in `Spec-Only` marked `Unverified-in-Spec`.
 
@@ -90,7 +90,7 @@ Convert resolved behaviors and accepted/proposed defaults into structured tracea
 Load [references/report-template.md](references/report-template.md) before formatting the final output:
 
 1. **Chat-first delivery:** Present the complete 5-section spec interrogation report in chat (`1. Context & Mode`, `2. Spec Ambiguity & Open Questions`, `3. Testable Acceptance Criteria & Multi-Layer Test Oracles`, `4. 10-Class Failure Mode Checklist`, `5. Handoff Notes`).
-2. **Checkpoint persistence (`.qa/reports/<slug>-spec-interrogation.md`):** When executed inside an orchestrator (`qa-cycle-feature`) or explicitly requested by the user, write the file using a kebab-case `<slug>` (`^[a-z0-9-]+$`) with:
+2. **Checkpoint persistence (`.qa/reports/<slug>-spec-interrogation.md`):** When chaining `.qa/reports/<slug>-*` checkpoints across sessions or explicitly requested by the user, write the file using a kebab-case `<slug>` (`^[a-z0-9-]+$`) with:
    - Standardized checkpoint YAML frontmatter (`skill`, `stage: spec-interrogation`, `status`, `target`, `slug`, `date`, `artifact_language`, `confidence`, `upstream_refs`, `skipped_stages`).
    - Compact `## Handoff Summary` (`<= 25` lines) immediately after frontmatter.
    - All 5 canonical report sections, with zero raw secrets.

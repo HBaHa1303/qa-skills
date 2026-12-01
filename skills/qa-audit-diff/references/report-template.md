@@ -10,7 +10,7 @@
 
 ## 1. Checkpoint YAML Frontmatter & Handoff Summary
 
-Use this exact header when persisting `.qa/reports/<slug>-diff-audit.md` (inside an orchestrator or when explicitly requested). Keep `## Handoff Summary` strictly `<= 25` lines so downstream stages can resume context-light.
+Use this exact header when persisting `.qa/reports/<slug>-diff-audit.md` (when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested). Keep `## Handoff Summary` strictly `<= 25` lines so downstream sessions can resume context-light.
 
 ```markdown
 ---
