@@ -1,0 +1,3 @@
+interface:
+  display_name: "QA Execute Tests"
+  short_description: "Executes suites/charters, builds red repro loops, and hardens automated tests"

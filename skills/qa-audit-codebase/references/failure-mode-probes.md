@@ -5,6 +5,7 @@
 - [1. 4-Surface Search Cues (Stack-Agnostic)](#1-4-surface-search-cues-stack-agnostic)
 - [2. Fallback Strategies for Messy or Undocumented Codebases](#2-fallback-strategies-for-messy-or-undocumented-codebases)
 - [3. 10-Class Failure Mode Static Code Probes](#3-10-class-failure-mode-static-code-probes)
+- [4. Supplemental Scalability, Telemetry & UI/Browser Probes](#4-supplemental-scalability-telemetry--uibrowser-probes)
 
 ---
 
@@ -66,3 +67,13 @@ When folder names are misleading or architectural layers are mixed, start by gre
 | `Auth & Permission Leak` | Route missing auth middleware or marked public unexpectedly; query by `id` without `tenant_id`/`user_id` filter (IDOR); serializer returning internal/PII columns | `Confirmed-in-Code` | Add `Auth/Authz` cross-tenant and unauthenticated checks |
 | `Migration & Compatibility Defect` | Code assuming non-null column without default/backfill; deprecated column still written in one branch; mixed-version enum switch missing fallback | `Confirmed-in-Code` / `Inferred-from-Pattern` | Verify against legacy/dirty fixture rows and deploy-skew scenarios |
 | `Silent Failure` | Empty `catch {}`; catch returning HTTP 200 or fallback empty array; unawaited async persistence/webhook; swallowed worker failure without retry/DLQ | `Confirmed-in-Code` | Force dependency failure and verify explicit rejection / compensation / `[DB/State]` oracle |
+
+---
+
+## 4. Supplemental Scalability, Telemetry & UI/Browser Probes
+
+When auditing legacy modules, record these risks under the closest canonical `Failure Mode` (`Implicit Business Rule`, `Concurrency Defect`, `Silent Failure`, or `Boundary & Input Validation Defect`):
+
+- **Scalability & Lock Hotspots:** N+1 queries inside loops, unbounded batch/export queries loaded fully into memory, HTTP clients without timeouts, or long-running transactions holding row locks.
+- **Telemetry & Audit Blindness:** Async workers or fallback branches lacking structured logs, metrics, or dead-letter queue visibility, or loggers printing raw auth headers/PII.
+- **UI, Accessibility (a11y) & Browser State Coupling:** Frontend modules storing auth/workflow state solely in volatile client memory without URL/session recovery, missing submit-lock guards, or inaccessible non-semantic interactive controls lacking keyboard/ARIA support.

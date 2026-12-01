@@ -11,21 +11,28 @@ const VALIDATOR_PATH = path.join(REPO_ROOT, 'scripts', 'validate-skills.mjs');
 
 const EXPECTED_SKILLS = [
   'setup-qa-skills',
+  'qa-ask',
   'qa-interrogate-spec',
   'qa-audit-diff',
   'qa-audit-codebase',
   'qa-plan-tests',
   'qa-design-tests',
+  'qa-execute-tests',
   'qa-investigate-defect',
   'qa-triage-defect',
+  'qa-unblock',
   'qa-audit-coverage',
   'qa-release-gate',
+  'qa-retro',
 ];
 
 const USER_ONLY_SKILLS = [
   'setup-qa-skills',
+  'qa-ask',
   'qa-triage-defect',
+  'qa-unblock',
   'qa-release-gate',
+  'qa-retro',
 ];
 
 function readRepoFile(relPath) {
@@ -78,7 +85,7 @@ test('docs/evaluation-bar.md defines Skill Graduation Bar and keeps eval vocabul
   }
 });
 
-test('evals/ framework files exist and map all 10 skills', () => {
+test('evals/ framework files exist and map all 14 skills', () => {
   const requiredFiles = [
     'evals/README.md',
     'evals/templates/tier1-rubric-template.md',
@@ -150,7 +157,7 @@ test('evals/ framework files exist and map all 10 skills', () => {
   assert.match(fixturesReadme, /#29|#30|Tier-1|Tier 1/i);
 });
 
-test('evals/tier2-trigger-matrix.md covers all 10 skills, user-only enforcement, boundary pairs, traps, and bilingual checks', () => {
+test('evals/tier2-trigger-matrix.md covers all 14 skills, user-only enforcement, boundary pairs, traps, and bilingual checks', () => {
   const matrix = readRepoFile(path.join('evals', 'tier2-trigger-matrix.md'));
 
   for (const skill of EXPECTED_SKILLS) {
@@ -174,6 +181,8 @@ test('evals/tier2-trigger-matrix.md covers all 10 skills, user-only enforcement,
     ['qa-investigate-defect', 'qa-triage-defect'],
     ['qa-audit-coverage', 'qa-release-gate'],
     ['qa-plan-tests', 'qa-design-tests'],
+    ['qa-audit-coverage', 'qa-execute-tests'],
+    ['qa-investigate-defect', 'qa-execute-tests'],
   ];
   for (const [a, b] of boundaryPairs) {
     assert.ok(
@@ -207,12 +216,12 @@ test('CI workflow and package.json run validate-skills.mjs --strict', () => {
   );
 });
 
-test('validate-skills.mjs --strict exits 0 with 0 Errors and 0 Warnings across all 10 skills', () => {
+test('validate-skills.mjs --strict exits 0 with 0 Errors and 0 Warnings across all 14 skills', () => {
   const res = spawnSync(process.execPath, [VALIDATOR_PATH, '--strict'], {
     cwd: REPO_ROOT,
     encoding: 'utf8',
   });
   const output = res.stdout + res.stderr;
   assert.equal(res.status, 0, output);
-  assert.match(output, /Validated 10 skill\(s\)\.\s*Errors:\s*0,\s*Warnings:\s*0/);
+  assert.match(output, /Validated 14 skill\(s\)\.\s*Errors:\s*0,\s*Warnings:\s*0/);
 });

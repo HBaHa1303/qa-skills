@@ -15,6 +15,7 @@
   - [3.8 Auth & Permission Leak](#38-auth--permission-leak)
   - [3.9 Migration & Compatibility Defect](#39-migration--compatibility-defect)
   - [3.10 Silent Failure](#310-silent-failure)
+- [4. Supplemental Scalability, Observability & UI/a11y Spec Probes](#4-supplemental-scalability-observability--uia11y-spec-probes)
 
 ---
 
@@ -122,3 +123,13 @@ For every question `Q1..Qn`, include:
   - Are non-critical side effects (e.g., analytics) clearly separated from critical state changes so partial failures are never masked behind HTTP 200 or a misleading success toast?
 - **`Code-Assisted` Read-Only Cues:** Inspect `try/catch` blocks, `.catch()` handlers, and async worker failure paths in the named flow for empty catches or fallback-success returns.
 - **`Spec-Only` Unknown Template:** `AMB-*: Specify explicit failure signaling, retry, or compensation when <downstream step> fails so the caller never receives a false success response.`
+
+---
+
+## 4. Supplemental Scalability, Observability & UI/a11y Spec Probes
+
+Apply these supplemental lenses inside the 10 classes above whenever the spec involves lists/exports, background jobs, third-party calls, or user-facing UI:
+
+- **Performance & Resource Bounds (`Boundary & Input Validation Defect` / `Implicit Business Rule`):** Are max batch/export sizes, pagination caps, query timeouts, and rate limits defined?
+- **Observability & Telemetry (`Silent Failure` / `[Side-Effects]` `Test Oracle`):** Are failure metrics, dead-letter alerts, and correlation IDs specified for async failures—without logging PII or credentials?
+- **UI, Accessibility (a11y) & Browser State (`Boundary & Input Validation Defect` / `Concurrency Defect`):** Are keyboard-only flows, screen-reader validation errors, browser back/refresh mid-submit, multi-tab stale state, and Unicode/Vietnamese encoding covered?

@@ -7,6 +7,7 @@
 - [3. Multi-Layer Test Oracle Encoding](#3-multi-layer-test-oracle-encoding)
 - [4. Append-Safe ID Stability & Suite Maintenance](#4-append-safe-id-stability--suite-maintenance)
 - [5. Handoff & Standalone Triage Alignment](#5-handoff--standalone-triage-alignment)
+- [6. Supplemental Probes for UI/a11y, Performance Thresholds & Observability Oracles](#6-supplemental-probes-for-uia11y-performance-thresholds--observability-oracles)
 
 ---
 
@@ -71,3 +72,13 @@ Maintain deterministic `TC-<AREA>-NNN` identifiers across repeated runs on `.qa/
   1. Extract testable requirements and assign `Requirement Ref` tags.
   2. Identify active `Failure Mode`s and `Environment Safety Tier` (`docs/qa/context.md`, defaulting to `shared-caution`).
   3. Flag any oracle-less requirement as `Needs Clarification (Spec Ambiguity)` instead of guessing behavior, then design cases for all unambiguous requirements.
+
+---
+
+## 6. Supplemental Probes for UI/a11y, Performance Thresholds & Observability Oracles
+
+Include targeted `TC-*` scenarios when triggered by the requirement or risk profile (respecting `Anti-Bloat Cap`):
+
+- **UI, a11y & Browser State:** Keyboard-only completion (`Tab`/`Enter`/`Escape`), screen-reader validation/focus restoration, rapid double-submit button lock, browser refresh/back mid-workflow, and Unicode/Vietnamese UTF-8 round-trips.
+- **Performance & Resource Bounds:** Maximum supported page size / batch / export boundary (`max` and `max+1` rejection) and explicit timeout handling when a downstream service hangs.
+- **Observability & Audit `[Side-Effects]` Oracles:** Assert that critical failures emit structured error logs / correlation IDs / dead-letter entries without exposing raw tokens or PII.

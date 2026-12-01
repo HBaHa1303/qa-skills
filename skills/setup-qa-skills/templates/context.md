@@ -40,3 +40,4 @@ Mandatory **Environment Safety Tier** per entry:
 - **API / Contract Specs:** `<path/to/openapi.yaml | schema.graphql | undocumented — infer from code>`
 - **Database Schema / Migrations:** `<path/to/schema.sql or prisma/schema.prisma | undocumented — infer from code>`
 - **Test Runner / Existing Suites:** `<e.g., npm test / playwright.config.ts | none>`
+- **Observability / Logs & Telemetry:** `<e.g., logs/app.log, OpenTelemetry / Sentry / Datadog query pointer | none>`
