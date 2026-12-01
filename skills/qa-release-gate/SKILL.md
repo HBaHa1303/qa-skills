@@ -1,6 +1,6 @@
 ---
 name: qa-release-gate
-description: Synthesizes diff forensics, coverage adequacy, and open Defect evidence into a human-confirmed Go, Conditional-Go, or No-Go Release Gate decision with structured 7-field Waiver governance and a missing-evidence fail-safe.
+description: Synthesizes diff forensics, coverage adequacy, and open-defect posture into a human-confirmed Go, Conditional-Go, or No-Go release gate decision.
 disable-model-invocation: true
 ---
 

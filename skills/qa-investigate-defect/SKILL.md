@@ -1,6 +1,6 @@
 ---
 name: qa-investigate-defect
-description: Diagnoses observed failures, intermittent Flaky Behavior, and production or test deviations read-only across UI/HAR traces, logs, source code, and database state. Produces falsifiable root-cause hypotheses, 4-axis flaky isolation, a minimal deterministic Repro with multi-layer Test Oracle, and a Suspect Siblings sweep without editing code or mutating trackers.
+description: Diagnoses observed failures and intermittent Flaky Behavior read-only across UI/HAR traces, logs, source code, and database state to isolate root cause and build a minimal deterministic Repro without editing code or mutating trackers.
 ---
 
 # QA Investigate Defect

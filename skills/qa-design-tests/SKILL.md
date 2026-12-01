@@ -54,7 +54,7 @@ Load [references/test-design-techniques.md](references/test-design-techniques.md
 
 Load [templates/test-suite.md](templates/test-suite.md) and write or update `.qa/suites/<slug>.md`.
 
-1. **Use Structured Markdown Cards (never wide Markdown tables):**
+1. **Use Structured Markdown Cards:**
    - Begin the file with `## Suite Metadata` (`Suite Name`, `Source Refs`, `Technique Summary`, `Artifact Language`) followed by `## Section: <Section Name>`.
    - Format every case under `### TC-<AREA>-NNN: <Title>` with all 10 canonical fields:
      `id`, `title`, `section`, `priority` (`P0`–`P3`), `type` (`Functional` | `Boundary` | `Negative` | `State` | `Auth/Authz` | `Regression` | `Smoke`), `preconditions`, numbered `steps`, multi-layer `expected_result`, `automation_candidate` (`Yes` | `No` | `Existing`), and `requirement_ref`.

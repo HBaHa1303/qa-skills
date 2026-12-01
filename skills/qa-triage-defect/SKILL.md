@@ -1,6 +1,6 @@
 ---
 name: qa-triage-defect
-description: Triages, files, deduplicates, syncs, and verifies fixes for defects across configured bug trackers or local Markdown fallback; supports log bug, file defect, retest, and STR workflows.
+description: Triages, files, deduplicates, syncs, and verifies fixes for defects across configured bug trackers or local Markdown records.
 disable-model-invocation: true
 ---
 

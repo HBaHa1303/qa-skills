@@ -1,6 +1,6 @@
 ---
 name: qa-audit-codebase
-description: Audits undocumented, legacy, or messy codebase modules via read-only 4-surface forensics when no diff is targeted, reconstructing Implicit Business Rules, state transitions, cross-module side effects, and 10-class Failure Mode risks with file:line citations and evidence confidence tags.
+description: Audits existing or undocumented codebase modules read-only when no diff is targeted, reconstructing Implicit Business Rules, state transitions, cross-module side effects, and 10-class Failure Mode risks.
 ---
 
 # QA Audit Codebase

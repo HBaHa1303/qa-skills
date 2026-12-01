@@ -1,6 +1,6 @@
 ---
 name: qa-audit-coverage
-description: Audits automated test suites and manual .qa/suites/ test cases read-only against Testable Acceptance Criterions, inferred rules, and all 10 Failure Mode classes without requiring line-coverage tools, exposing False-Confidence Tests and issuing a coverage adequacy verdict.
+description: Audits automated test suites and .qa/suites/ cases read-only against acceptance criteria, inferred rules, and 10 Failure Mode classes without requiring line-coverage tools, exposing False-Confidence Tests and coverage gaps.
 ---
 
 # QA Audit Coverage

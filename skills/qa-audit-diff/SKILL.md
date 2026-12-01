@@ -1,6 +1,6 @@
 ---
 name: qa-audit-diff
-description: Performs read-only diff and PR risk forensics across pull requests, branch diffs, commit ranges, working-tree changes, or pasted patches to expose outward Blast Radius, missed sibling patterns, 10-class Failure Mode risks, and pre-merge test gaps.
+description: Audits pull requests, branch diffs, commit ranges, working-tree changes, or pasted patches read-only to expose outward Blast Radius, missed siblings, 10-class Failure Mode risks, and pre-merge test gaps.
 ---
 
 # QA Audit Diff
