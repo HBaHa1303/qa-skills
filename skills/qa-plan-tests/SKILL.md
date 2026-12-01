@@ -86,7 +86,7 @@ Load [templates/test-plan-report.md](templates/test-plan-report.md) when formatt
    - `Automated-Only (Dev)`: Dev-owned `Unit` / `Integration` checks (excluded from `qa-design-tests` unless explicitly requested).
    - `Exploratory Charter`: Covered by an `EXP-<AREA>-NNN` charter in Section 4.
    - `Out of Scope / Blocked`: Excluded by boundary or gated by `read-only` tier / unresolved `Spec Ambiguity`.
-3. **Hand off ONLY `Scripted TC` items:** Populate Section 6B exclusively with `Scripted TC` rows carrying `Requirement Ref`, prioritized `Failure Mode`s, target layer, `Priority` target, recommended design techniques, environment/role preconditions, and `Artifact language`. If `qa-design-tests` is available, pass this filtered payload; otherwise present it ready for standalone test design.
+3. **Hand off ONLY `Scripted TC` items:** Populate Section 6B exclusively with `Scripted TC` rows carrying `Requirement Ref`, prioritized `Failure Mode`s, target layer, `Priority` target, recommended design techniques, environment/role preconditions, and `Artifact language`. If `qa-design-tests` is available, pass this filtered payload; otherwise present it ready for standalone test design. Note `qa-execute-tests` (if installed) for executing `EXP-<AREA>-NNN` charters or automating tests.
 4. **Checkpoint persistence (when saving `.qa/reports/<slug>-plan.md`):** Include the standardized checkpoint YAML frontmatter (`skill: qa-plan-tests`, `stage: plan`) and a compact `## Handoff Summary` (`<= 25` lines) immediately after frontmatter.
 
 **Completion criterion:** All 6 sections are complete, `Design Action` labels are exhaustive, Section 6B passes only `Scripted TC` items, and saved `.qa/reports/<slug>-plan.md` conforms to the checkpoint schema.

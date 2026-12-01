@@ -246,5 +246,5 @@ test('validate-skills.mjs --strict still exits 0 with 0 Errors and 0 Warnings af
   });
   const output = res.stdout + res.stderr;
   assert.equal(res.status, 0, output);
-  assert.match(output, /Validated 10 skill\(s\)\.\s*Errors:\s*0,\s*Warnings:\s*0/);
+  assert.match(output, /Validated 14 skill\(s\)\.\s*Errors:\s*0,\s*Warnings:\s*0/);
 });

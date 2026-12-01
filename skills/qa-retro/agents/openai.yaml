@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Retro"
+  short_description: "Upgrades GLOSSARY, QA context, CI checks, and evals after sessions or escapes"
+policy:
+  allow_implicit_invocation: false

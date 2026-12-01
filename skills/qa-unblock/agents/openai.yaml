@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Unblock"
+  short_description: "Builds stakeholder unblock questionnaires and human setup checklists"
+policy:
+  allow_implicit_invocation: false

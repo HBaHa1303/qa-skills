@@ -6,27 +6,31 @@ Honest baseline record for `#30` against the `Skill Graduation Bar` ([docs/evalu
 
 ### Static Validator (`--strict`)
 - **Command:** `node scripts/validate-skills.mjs --strict`
-- **Observed Result:** `Validated 10 skill(s). Errors: 0, Warnings: 0` (exit code `0`).
+- **Observed Result:** `Validated 14 skill(s). Errors: 0, Warnings: 0` (exit code `0`).
 
 ### Automated Unit & Contract Test Suite
 - **Command:** `node --test tests/*.test.mjs`
-- **Observed Result:** Covers `evals-framework.test.mjs`, `evals-tier1-part2.test.mjs`, `validate-skills.test.mjs`, `export-csv.test.mjs`, and individual `qa-*` skill contract suites (all suites green after final edit; zero skipped assertions).
+- **Observed Result:** Covers `evals-framework.test.mjs`, `evals-tier1-part2.test.mjs`, `validate-skills.test.mjs`, `export-csv.test.mjs`, `qa-harness-extensions.test.mjs`, and individual `qa-*` skill contract suites (all suites green after final edit; zero skipped assertions).
 
-### 10-Skill Invocation Mode & Line-Budget Parity Audit
-Inspected `skills/<name>/SKILL.md` frontmatter (`disable-model-invocation`) and `skills/<name>/agents/openai.yaml` (`policy.allow_implicit_invocation`) across all 10 skills:
+### 14-Skill Invocation Mode & Line-Budget Parity Audit
+Inspected `skills/<name>/SKILL.md` frontmatter (`disable-model-invocation`) and `skills/<name>/agents/openai.yaml` (`policy.allow_implicit_invocation`) across all 14 skills:
 
 | Skill | `SKILL.md` Lines | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Expected Harness Mode | Static Parity Status |
 | --- | --- | --- | --- | --- | --- |
 | `setup-qa-skills` | `101` | `true` | `false` | User-only | `VERIFIED` |
+| `qa-ask` | `< 100` | `true` | `false` | User-only | `VERIFIED` |
 | `qa-interrogate-spec` | `99` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-audit-diff` | `96` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-audit-codebase` | `91` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-plan-tests` | `92` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-design-tests` | `88` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
+| `qa-execute-tests` | `< 100` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-investigate-defect` | `102` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-triage-defect` | `112` | `true` | `false` | User-only | `VERIFIED` |
+| `qa-unblock` | `< 100` | `true` | `false` | User-only | `VERIFIED` |
 | `qa-audit-coverage` | `94` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-release-gate` | `87` | `true` | `false` | User-only | `VERIFIED` |
+| `qa-retro` | `< 100` | `true` | `false` | User-only | `VERIFIED` |
 
 ## 2. Executable Fixture Verification (Executed)
 

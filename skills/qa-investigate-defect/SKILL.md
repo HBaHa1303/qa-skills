@@ -97,6 +97,6 @@ Present the investigation output using the canonical 5-block structure (template
 4. **Deterministic `Repro`** (with `Environment & Safety Tier`, `Preconditions`, `Minimal Steps / Executable Command`, multi-layer `Test Oracle`, and `Reproducibility`)
 5. **Root Cause, `Blast Radius` & Sibling-`Defect` Sweep** (`Suspect Siblings` list; or `Inconclusive / Blocked` unblock checklist)
 
-Keep output chat-first (persist to `.qa/reports/<slug>-investigation.md` only when requested). For tracker filing or triage, note neutrally: *"If `qa-triage-defect` is installed, hand off this report to file or triage the tracker record; otherwise share the report or save locally under `.qa/reports/` if requested."*
+Keep output chat-first (persist to `.qa/reports/<slug>-investigation.md` only when requested). Note neutrally: *"If `qa-execute-tests` is installed and `Environment Safety Tier` permits (`safe-to-mutate` or confirmed `shared-caution`), hand off the top hypothesis for a tight red `Repro` loop; if blocked by missing access/logs, run `qa-unblock`; if `qa-triage-defect` is installed, hand off this report to file or triage the tracker record."*
 
 **Completion criterion:** All 5 report blocks are complete, zero source or tracker files were mutated, zero raw secrets appear, and any missing evidence is surfaced transparently as `Inconclusive / Blocked`.

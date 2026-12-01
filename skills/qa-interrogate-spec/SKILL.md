@@ -94,6 +94,6 @@ Load [references/report-template.md](references/report-template.md) before forma
    - Standardized checkpoint YAML frontmatter (`skill`, `stage: spec-interrogation`, `status`, `target`, `slug`, `date`, `artifact_language`, `confidence`, `upstream_refs`, `skipped_stages`).
    - Compact `## Handoff Summary` (`<= 25` lines) immediately after frontmatter.
    - All 5 canonical report sections, with zero raw secrets.
-3. **Neutral handoff guidance:** Point to `qa-audit-codebase` (when `Deep Codebase Forensics Recommended`), `qa-audit-diff` (when a PR/diff is present), or `qa-plan-tests` (when ready for test-layer planning) if installed; otherwise advise mapping `AC-*`, `RISK-*`, and `ASM-*` directly to test layers and `TC-*` suites.
+3. **Neutral handoff guidance:** Point to `qa-audit-codebase` (when `Deep Codebase Forensics Recommended`), `qa-audit-diff` (when a PR/diff is present), `qa-plan-tests` (when ready for test-layer planning), or `qa-unblock` (when `AMB-*` / `Unverified-in-Spec` items need async PM/Dev clarification) if installed; otherwise advise mapping `AC-*`, `RISK-*`, and `ASM-*` directly to test layers and `TC-*` suites.
 
 **Completion criterion:** All 5 report sections (and checkpoint YAML frontmatter + `<= 25`-line `## Handoff Summary` when saving `.qa/reports/<slug>-spec-interrogation.md`) emitted cleanly with consistent IDs and zero raw secrets.

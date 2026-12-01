@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Ask"
+  short_description: "Routes QA tasks across qa-skills and phase boundaries"
+policy:
+  allow_implicit_invocation: false

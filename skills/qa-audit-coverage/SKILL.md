@@ -89,7 +89,7 @@ Follow [references/report-template.md](references/report-template.md) to deliver
 2. **Acceptance Criterion / Inferred-Rule Traceability Matrix**.
 3. **10-Class `Failure Mode` Coverage Matrix**.
 4. **`False-Confidence Test` Findings (`FC-*`) & Concrete Fix Recommendations**.
-5. **Prioritized Gap List (`P0`–`P3`, `GAP-*`)** — note neutrally that if `qa-design-tests` is installed, it can generate missing or hardened test cases (`qa-release-gate` consumes this audit during release gating).
+5. **Prioritized Gap List (`P0`–`P3`, `GAP-*`)** — note neutrally that if `qa-design-tests` is installed, it can generate missing `TC-*` suites, and if `qa-execute-tests` is installed, it can harden `FC-*` tests and automate `GAP-*` items (`qa-release-gate` consumes this audit during release gating).
 
 Persist to `.qa/reports/<slug>-coverage-audit.md` (including checkpoint YAML frontmatter and `<= 25`-line `## Handoff Summary`) **only** when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested by the user.
 

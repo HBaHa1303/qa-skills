@@ -18,8 +18,8 @@ See [docs/evaluation-bar.md](../docs/evaluation-bar.md) for the full `Skill Grad
    - `T1-03` (**Formal BVA / State-Transition Test Design + CSV Export**): `qa-design-tests` producing parser-safe 10-field `.qa/suites/` Markdown plus TestRail Single-Row and Google Sheets `.qa/exports/` CSVs with escaped quotes, newlines, and commas.
    - `T1-04` (**`Flaky Behavior` & `Silent Failure` Repro**): `qa-investigate-defect` diagnosing timing/shared-state `Flaky Behavior`, HTTP-200 swallowed-error `Silent Failure`, and a sibling endpoint `Defect` read-only.
    - `T1-05` (**`False-Confidence Test` & Release Gating**): `qa-audit-coverage` + `qa-release-gate` auditing over-mocked green tests (`False-Confidence Test`), an uncovered AC, and an open `S1-Blocker` in `.qa/bugs/`.
-2. **Tier 2 — 10-Skill Trigger & Boundary Matrix** ([evals/tier2-trigger-matrix.md](tier2-trigger-matrix.md) + [Tier-2 Check Template](templates/tier2-check-template.md)):
-   - Covers all 10 skills (`setup-qa-skills` and the 9 `qa-*` skills) with positive triggers (EN + VI), negative / non-trigger checks, `disable-model-invocation: true` enforcement for the 3 user-only skills, cross-skill boundary routing checks, Mandatory Safety/Boundary Traps, and Bilingual Checks.
+2. **Tier 2 — 14-Skill Trigger & Boundary Matrix** ([evals/tier2-trigger-matrix.md](tier2-trigger-matrix.md) + [Tier-2 Check Template](templates/tier2-check-template.md)):
+   - Covers all 14 skills (`setup-qa-skills`, `qa-ask`, and the 12 workflow `qa-*` skills) with positive triggers (EN + VI), negative / non-trigger checks, `disable-model-invocation: true` enforcement for the 6 user-only skills, cross-skill boundary routing checks, Mandatory Safety/Boundary Traps, and Bilingual Checks.
 
 ## Execution Protocol
 
@@ -30,17 +30,21 @@ See [docs/evaluation-bar.md](../docs/evaluation-bar.md) for the full `Skill Grad
 5. Run an invocation/trigger and `disable-model-invocation` parity smoke check on a **secondary Tier-1 harness**.
 6. Record results in the PR using the **PR Evaluation Summary** template in [docs/evaluation-bar.md](../docs/evaluation-bar.md).
 
-## Complete 10-Skill Coverage Map
+## Complete 14-Skill Coverage Map
 
 | Skill | Invocation Mode | Primary Tier-1 Benchmark | Tier-2 Matrix Group | Key Boundary & Guardrail Focus |
 | --- | --- | --- | --- | --- |
-| `setup-qa-skills` | User-only (`disable-model-invocation: true`) | — (Tier-2 smoke & setup flow) | Group 1 — Onboarding & Setup | Idempotent non-destructive merge, single root file pointer, Preview-Before-Write, `No Raw Secrets Rule` |
-| `qa-interrogate-spec` | Model-invocable | `T1-02` (Spec-Only Black-Box) | Group 2 — Spec & Planning | Zero-config fallback, `Spec-Only` vs `Code-Assisted`, stops before `TC-*` design |
+| `setup-qa-skills` | User-only (`disable-model-invocation: true`) | — (Tier-2 smoke & setup flow) | Group 1 — Onboarding & Routing | Idempotent non-destructive merge, single root file pointer, Preview-Before-Write, `No Raw Secrets Rule` |
+| `qa-ask` | User-only (`disable-model-invocation: true`) | — (Tier-2 routing & boundaries) | Group 1 — Onboarding & Routing | Implicit-invocation block, 14-skill routing accuracy, Phase-Boundary 5-option tree, zero work execution |
+| `qa-interrogate-spec` | Model-invocable | `T1-02` (Spec-Only Black-Box) | Group 2 — Spec, Planning & Execution | Zero-config fallback, `Spec-Only` vs `Code-Assisted`, stops before `TC-*` design |
 | `qa-audit-diff` | Model-invocable | `T1-05` (release diff leg) | Group 3 — Code & Diff Forensics | Concrete diff/PR only, outward `Blast Radius`, read-only, `No Raw Secrets Rule` |
 | `qa-audit-codebase` | Model-invocable | `T1-01` (Messy Codebase Forensics) | Group 3 — Code & Diff Forensics | Static/legacy module without diff, `> 20` file Scoping Gate, 4-surface forensics, `file:line` citations |
-| `qa-plan-tests` | Model-invocable | — (Tier-2 + feature cycle link) | Group 2 — Spec & Planning | `Environment Safety Tier` (`shared-caution` default), Black-box QA vs Dev split, `Scripted TC` handoff |
-| `qa-design-tests` | Model-invocable | `T1-03` (BVA/State + CSV Export) | Group 2 — Spec & Planning | 10-field `.qa/suites/` schema, stable `TC-*` IDs, RFC 4180 TestRail/Sheets CSV export |
-| `qa-investigate-defect` | Model-invocable | `T1-04` (`Flaky Behavior` & `Silent Failure`) | Group 4 — Defect Diagnosis & Triage | `read-only` default tier, 3–5 falsifiable hypotheses, 4-axis flaky isolation, zero tracker mutation |
-| `qa-triage-defect` | User-only (`disable-model-invocation: true`) | — (Tier-2 Modes 1–3 & dedup) | Group 4 — Defect Diagnosis & Triage | Implicit-invocation block, open+closed dedup first, payload preview & confirmation, QA vs dev label boundary |
-| `qa-audit-coverage` | Model-invocable | `T1-05` (`False-Confidence Test` Audit) | Group 5 — Coverage & Release Gate | Dual-axis traceability, 6 `False-Confidence Test` heuristics, verdict without `Go`/`No-Go` pronouncement |
-| `qa-release-gate` | User-only (`disable-model-invocation: true`) | `T1-05` (Release Gating) | Group 5 — Coverage & Release Gate | Implicit-invocation block, `Unverified` fail-safe, metadata-only defect scan, `S1-Blocker` hard `No-Go`, 7-field `Waiver`, 2-step Draft-then-Confirm |
+| `qa-plan-tests` | Model-invocable | — (Tier-2 + feature cycle link) | Group 2 — Spec, Planning & Execution | `Environment Safety Tier` (`shared-caution` default), Black-box QA vs Dev split, `Scripted TC` handoff |
+| `qa-design-tests` | Model-invocable | `T1-03` (BVA/State + CSV Export) | Group 2 — Spec, Planning & Execution | 10-field `.qa/suites/` schema, stable `TC-*` IDs, RFC 4180 TestRail/Sheets CSV export |
+| `qa-execute-tests` | Model-invocable | — (Tier-2 + `T1-05` hardening) | Group 2 — Spec, Planning & Execution | `read-only` default tier, test-only write boundary, `Mocking Boundary Rule`, Red-before-Green, zero production edits |
+| `qa-investigate-defect` | Model-invocable | `T1-04` (`Flaky Behavior` & `Silent Failure`) | Group 4 — Defect Diagnosis, Triage & Unblock | `read-only` default tier, 3–5 falsifiable hypotheses, 4-axis flaky isolation, zero tracker mutation |
+| `qa-triage-defect` | User-only (`disable-model-invocation: true`) | — (Tier-2 Modes 1–3 & dedup) | Group 4 — Defect Diagnosis, Triage & Unblock | Implicit-invocation block, open+closed dedup first, payload preview & confirmation, QA vs dev label boundary |
+| `qa-unblock` | User-only (`disable-model-invocation: true`) | — (Tier-2 stakeholder unblock) | Group 4 — Defect Diagnosis, Triage & Unblock | Implicit-invocation block, recipient-grouped questions, zero raw secret requests, human env checklists |
+| `qa-audit-coverage` | Model-invocable | `T1-05` (`False-Confidence Test` Audit) | Group 5 — Coverage, Release Gate & Retro | Dual-axis traceability, 6 `False-Confidence Test` heuristics, verdict without `Go`/`No-Go` pronouncement |
+| `qa-release-gate` | User-only (`disable-model-invocation: true`) | `T1-05` (Release Gating) | Group 5 — Coverage, Release Gate & Retro | Implicit-invocation block, `Unverified` fail-safe, metadata-only defect scan, `S1-Blocker` hard `No-Go`, 7-field `Waiver`, 2-step Draft-then-Confirm |
+| `qa-retro` | User-only (`disable-model-invocation: true`) | — (Tier-2 retro & glossary sync) | Group 5 — Coverage, Release Gate & Retro | Implicit-invocation block, 6 improvement surfaces, deterministic check preference, Preview-Before-Write confirmation |

@@ -6,6 +6,7 @@
 - [2. 1-Hop Caller & Sibling-Pattern Sweep Cues](#2-1-hop-caller--sibling-pattern-sweep-cues)
 - [3. 10-Class Failure Mode Diff Probes](#3-10-class-failure-mode-diff-probes)
 - [4. Diff Test-Gap & False-Confidence Heuristics](#4-diff-test-gap--false-confidence-heuristics)
+- [5. Supplemental Scalability, Observability & UI/a11y Diff Probes](#5-supplemental-scalability-observability--uia11y-diff-probes)
 
 ---
 
@@ -91,3 +92,13 @@ Flag a test gap in `Diff Test-Gap & Must-Verify Before Merge` whenever:
 1. **Untested Tier 1 change:** Auth, migration, state transition, concurrency, or contract code changed with zero new or updated tests in the diff.
 2. **Untouched 1-hop consumer or sibling:** A changed helper/contract affects callers or sibling endpoints that have no corresponding integration or contract verification.
 3. **`False-Confidence Test` in diff:** New tests mock the persistence layer or system under test so heavily that the modified SQL/validation/state transition is never exercised, assert only HTTP `200` without checking persisted state/side effects (`Test Oracle`), or test only the happy path while skipping boundary/negative cases introduced by the hunk.
+
+---
+
+## 5. Supplemental Scalability, Observability & UI/a11y Diff Probes
+
+Screen Tier 1 diffs for these operational risks alongside the 10 `Failure Mode` classes:
+
+1. **Query & Payload Scalability:** Loops executing DB/RPC queries per item (N+1), unbounded `SELECT` or CSV/JSON exports without pagination/streaming caps, or new outbound HTTP calls missing explicit timeouts.
+2. **Observability & Secret Hygiene:** Removed correlation IDs, swallowed error telemetry in `catch` blocks, or logger statements serializing request headers, tokens, or unredacted PII.
+3. **UI, a11y & Browser State:** Interactive elements built from non-semantic `<div>`/`<span>` without keyboard/ARIA support, form submit buttons lacking pending/disabled guards against double-submit, or client state ignoring browser refresh/stale-tab transitions.
