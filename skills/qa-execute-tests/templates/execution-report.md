@@ -15,15 +15,17 @@ skipped_stages: []
 ## Handoff Summary
 
 - **Mode & Tier:** `<Mode A/B/C>` on `<Environment Safety Tier>`
+- **Tracer-Bullet Slice:** `<Verified | Blocked | N/A (Mode C)> — <REQ-ID / TC-ID / path>`
 - **Execution Verdict:** `<Pass | Fail | Blocked>` (`<X>` passed, `<Y>` failed, `<Z>` blocked, `<H>` hardened)
 - **Hardened / Authored Tests:** `<TC-*/FC-*/GAP-* -> test file paths>`
 - **New Failures / `Repro`s:** `<summary + Defect handoff IDs>`
-- **Remaining Risks / Next Step:** `<qa-investigate-defect | qa-triage-defect | qa-release-gate>`
+- **Remaining Risks / Next Step:** `<qa-investigate-defect | (user-only: /qa-triage-defect) | (user-only: /qa-release-gate)>`
 
 ## 1. Execution Summary & Environment Safety Tier
 
 - **Target:** `<branch / build / URL>`
 - **Environment Safety Tier:** `<safe-to-mutate | shared-caution | read-only>`
+- **Tracer-Bullet Slice:** `<Verified | Blocked | N/A (Mode C)>`
 - **Commands Executed:** `<exact commands run>`
 
 | Metric | Count | Notes |
@@ -46,7 +48,7 @@ skipped_stages: []
 
 ## 4. Failures & Deterministic Repro Handoffs
 
-- **`[FAIL-01]`:** `<symptom>` | **Suspect `Failure Mode`:** `<class>` | **Minimal `Repro`:** `<command/steps with secrets [REDACTED]>` | **Next Action:** `<qa-investigate-defect / qa-triage-defect>`
+- **`[FAIL-01]`:** `<symptom>` | **Suspect `Failure Mode`:** `<class>` | **Minimal `Repro`:** `<command/steps with secrets <REDACTED>>` | **Next Action:** `<qa-investigate-defect / (user-only: /qa-triage-defect)>`
 
 ## 5. Cleanup, Remaining Gaps & Gate Readiness
 
