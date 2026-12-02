@@ -1,17 +1,17 @@
 ---
 name: qa-investigate-defect
-description: Diagnoses observed failures and intermittent Flaky Behavior read-only across UI/HAR traces, logs, source code, and database state to isolate root cause and build a minimal deterministic Repro without editing code or mutating trackers.
+description: Diagnoses observed failures and Flaky Behavior read-only across UI/HAR, logs, source code, and database state to isolate root cause and build a minimal Repro.
 ---
 
 # QA Investigate Defect
 
-Investigate observed failures and `Flaky Behavior` strictly read-only across UI/HAR, logs, repository source code, and persisted state, isolating root cause and producing a minimal deterministic `Repro` plus a `Blast Radius` / `Suspect Siblings` sweep.
+Investigate observed failures and `Flaky Behavior` strictly read-only across UI/HAR, logs, repository source code, and persisted state, isolating root cause and producing a minimal deterministic `Repro` plus a `Blast Radius` / `Suspect Siblings` sweep. Follow `docs/qa-harness-contract.md` (if present) for shared `Environment Safety Tier` defaults, `<REDACTED>` rules, and checkpoint conventions.
 
 ## Non-Negotiable Safety & Language Guardrails
 
 1. **100% Read-Only on Repository Source Code:** Keep all application and test files untouched. Never edit source files, commit temporary debug logs, or leave instrumentation behind.
 2. **Environment Safety Tier Default (`read-only`):** Load `docs/qa/context.md` if present. Whenever `docs/qa/context.md` is missing or the target environment's tier is unconfirmed, default `Environment Safety Tier` to `read-only`: execute only non-mutating checks (`SELECT` / `EXPLAIN`, log/HAR inspection, source reads, read-only CLI checks). Ask for **explicit human confirmation** before running any state-mutating probe, request replay, seed command, or multi-run harness on `safe-to-mutate` or `shared-caution` targets, and honor external side-effect blocks (payments, emails/SMS, webhooks).
-3. **No Raw Secrets Rule:** Never read raw `.env` secret values or paste tokens, passwords, session cookies, API keys, or sensitive PII into reports. Redact all credentials as `[REDACTED]` or `ENV_VAR` pointers.
+3. **No Raw Secrets Rule:** Never read raw `.env` secret values or paste tokens, passwords, session cookies, API keys, or sensitive PII into reports. Redact all credentials as `<REDACTED>` or `ENV_VAR` pointers.
 4. **External Defect Tracker Read-Only:** Reading existing tracker records via `docs/qa/bug-tracker.md` or `docs/agents/issue-tracker.md` for symptom context is allowed; never create, edit, comment on, label, or close external tracker records.
 5. **Language & Terminology:** Converse in the user's prompt language (**English or Vietnamese**). Write `Defect` investigation reports in `Artifact language` (`docs/qa/context.md`) if set, otherwise matching the user's prompt language, while keeping `GLOSSARY.md` canonical terms, `Failure Mode` names, status labels, and report headers in English.
 
@@ -24,20 +24,16 @@ Silently inspect available project context without blocking if unconfigured:
 - Check `docs/qa/bug-tracker.md` or `docs/agents/issue-tracker.md` only if an existing ticket reference was provided for read-only symptom lookup.
 - Check `GLOSSARY.md` and `docs/adr/` (or infer domain rules from code when absent).
 
-**Completion criterion:** Target `Environment Safety Tier` (defaulting to `read-only` if unconfirmed), `Artifact language`, and available evidence surfaces are established before touching any system or trace.
-
 ---
 
 ## Step 1 — Multi-Layer Symptom & Evidence Intake
 
-Collect baseline evidence across whichever of the 4 layers are accessible (read-only), and map the initial symptom to the 10-class `Failure Mode` taxonomy in [references/investigation-protocols.md](references/investigation-protocols.md) (load when classifying symptoms, redacting HAR/DB evidence, or checking the report template):
+Establish target `Environment Safety Tier` (defaulting to `read-only` if unconfirmed), `Artifact language`, and available evidence surfaces before touching any system or trace. Collect baseline evidence across whichever of the 4 layers are accessible (read-only), and map the initial symptom to the 10-class `Failure Mode` taxonomy in [references/investigation-protocols.md](references/investigation-protocols.md) (load when classifying symptoms, redacting HAR/DB evidence, or checking the report template):
 
 1. **UI / HTTP / HAR:** Failing action, route/method, status code, response body, console exceptions, correlation IDs (secrets redacted).
 2. **Logs & Telemetry:** Correlated API/worker/gateway log lines, stack frames, and UTC timestamps.
 3. **Source Code & Diffs (Read-Only):** Static call-path trace from entry point to persistence/side effects and recent `git log` / `git diff` on suspect modules.
 4. **Database & Queue State (`SELECT` / `EXPLAIN` only):** Persisted row states, constraints/triggers, outbox/dead-letter queues, and query plans.
-
-**Completion criterion:** Baseline evidence from all accessible layers is logged with secrets redacted and paired with an initial `Failure Mode` classification.
 
 ---
 
@@ -50,12 +46,10 @@ Test each hypothesis iteratively using the least invasive read-only check first,
 - **`Ruled Out`:** Observed evidence directly contradicts this mechanism.
 - **`Inconclusive`:** Available evidence neither proves nor disproves this mechanism.
 
-**Transparent Stop Rule (`Inconclusive / Blocked`):** Whenever required evidence is missing (e.g., unavailable logs, no DB read access, `read-only` tier prohibits a needed replay without human approval, or all testable hypotheses are `Ruled Out` / `Inconclusive`), **stop transparently as `Inconclusive / Blocked`** instead of guessing root cause. List:
+**Transparent Stop Rule (`Inconclusive / Blocked`):** Whenever required evidence is missing (e.g., unavailable logs, no DB read access, `read-only` tier requires human approval for a needed replay, or all testable hypotheses are `Ruled Out` / `Inconclusive`), **stop transparently as `Inconclusive / Blocked`** and list:
 1. Hypotheses `Ruled Out` (with contradicting evidence),
 2. Remaining `Inconclusive` hypotheses, and
 3. Exact missing evidence, access, or confirmed environment action needed to proceed.
-
-**Completion criterion:** Every proposed hypothesis (3–5 total) has an evidence-backed status (`Confirmed`, `Ruled Out`, or `Inconclusive`), and either one root cause is `Confirmed` or investigation stops explicitly as `Inconclusive / Blocked`.
 
 ---
 
@@ -70,8 +64,6 @@ Whenever pass/fail outcomes vary across ostensibly identical surface attempts, r
 
 Ask for explicit human confirmation before running multi-run loops or state-reset probes against `safe-to-mutate` or `shared-caution` environments. Record observed frequency as `Always (Deterministic)`, `Intermittent (Flaky — X/N runs)`, or `Blocked / Inconclusive`.
 
-**Completion criterion:** All 4 axes are evaluated against evidence and `Reproducibility` is classified explicitly with run counts when intermittent.
-
 ---
 
 ## Step 4 — Minimal Deterministic `Repro` & Read-Only `Blast Radius` Sweep
@@ -84,19 +76,15 @@ Ask for explicit human confirmation before running multi-run loops or state-rese
    - `Reproducibility` (`Always (Deterministic)` | `Intermittent (Flaky — X/N runs)` | `Blocked / Inconclusive`)
 2. **Read-Only `Blast Radius` & Sibling-`Defect` Sweep (`Suspect Siblings`):** Search callers, sibling endpoints, shared helpers, triggers, and downstream consumers for the same faulty pattern or missing guard. List every match as `Suspect Siblings` with file/symbol references and shared mechanism.
 
-**Completion criterion:** Minimal `Repro` carries a multi-layer `Test Oracle` and safety tier, and `Blast Radius` / `Suspect Siblings` are enumerated read-only.
-
 ---
 
 ## Step 5 — Emit the 5-Block Investigation Report
 
 Present the investigation output using the canonical 5-block structure (template in [references/investigation-protocols.md](references/investigation-protocols.md)):
 1. **Symptom & Failure-Mode Classification**
-2. **Multi-Layer Evidence Log** (all secrets `[REDACTED]`)
+2. **Multi-Layer Evidence Log** (all secrets `<REDACTED>`)
 3. **Hypothesis Table** (`#` | `Hypothesis` | `Verification Check` | `Evidence For / Against` | `Status`)
 4. **Deterministic `Repro`** (with `Environment & Safety Tier`, `Preconditions`, `Minimal Steps / Executable Command`, multi-layer `Test Oracle`, and `Reproducibility`)
 5. **Root Cause, `Blast Radius` & Sibling-`Defect` Sweep** (`Suspect Siblings` list; or `Inconclusive / Blocked` unblock checklist)
 
-Keep output chat-first (persist to `.qa/reports/<slug>-investigation.md` only when requested). Note neutrally: *"If `qa-execute-tests` is installed and `Environment Safety Tier` permits (`safe-to-mutate` or confirmed `shared-caution`), hand off the top hypothesis for a tight red `Repro` loop; if blocked by missing access/logs, run `qa-unblock`; if `qa-triage-defect` is installed, hand off this report to file or triage the tracker record."*
-
-**Completion criterion:** All 5 report blocks are complete, zero source or tracker files were mutated, zero raw secrets appear, and any missing evidence is surfaced transparently as `Inconclusive / Blocked`.
+Keep output chat-first (persist to `.qa/reports/<slug>-investigation.md` only when requested). Note neutrally: *"If `qa-execute-tests` is installed and `Environment Safety Tier` permits (`safe-to-mutate` or confirmed `shared-caution`), hand off the top hypothesis for a tight red `Repro` loop; if blocked by missing access/logs, invoke `qa-unblock` (user-only: /qa-unblock); if `qa-triage-defect` is installed, hand off this report to file or triage the tracker record (user-only: /qa-triage-defect)."*

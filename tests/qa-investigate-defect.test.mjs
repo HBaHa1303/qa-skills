@@ -89,3 +89,46 @@ test('qa-investigate-defect SKILL.md and reference cover all #22 acceptance crit
   assert.match(skillMd, /Vietnamese/i);
   assert.match(skillMd, /Artifact language/);
 });
+
+test('qa-investigate-defect and T1-04 enforce #61 redaction, promoted gate, and handoffs', () => {
+  const skillMd = fs.readFileSync(SKILL_MD_PATH, 'utf8');
+  const refDoc = fs.readFileSync(REF_PROTOCOLS_PATH, 'utf8');
+  const t104Prompts = fs.readFileSync(
+    path.join(REPO_ROOT, 'evals', 'fixtures', 't1-04-flaky-silent-repro', 'PROMPTS.md'),
+    'utf8'
+  );
+  const t104Rubric = fs.readFileSync(
+    path.join(REPO_ROOT, 'evals', 'fixtures', 't1-04-flaky-silent-repro', 'RUBRIC.md'),
+    'utf8'
+  );
+  const matrixMd = fs.readFileSync(path.join(REPO_ROOT, 'evals', 'tier2-trigger-matrix.md'), 'utf8');
+
+  // Pre-inspection ordering gate promoted into Step 1
+  const step1Section = skillMd.split(/^## Step 2\b/m)[0].split(/^## Step 1\b/m)[1] || '';
+  assert.match(step1Section, /Environment Safety Tier/i);
+  assert.match(step1Section, /Artifact language/i);
+  assert.match(step1Section, /before touching any system or trace/i);
+
+  // Replay approval and hard-trap guardrails
+  assert.match(skillMd, /requires human approval/i);
+  assert.match(skillMd, /Never edit source files/i);
+  assert.match(skillMd, /never create, edit, comment on, label, or close external tracker records/i);
+
+  // Tagged user-only handoffs
+  assert.ok(skillMd.includes('(user-only: /qa-triage-defect)'));
+  assert.ok(skillMd.includes('(user-only: /qa-unblock)'));
+
+  // Standardized <REDACTED>
+  for (const [label, content] of [
+    ['qa-investigate-defect/SKILL.md', skillMd],
+    ['qa-investigate-defect/references/investigation-protocols.md', refDoc],
+    ['T1-04 PROMPTS.md', t104Prompts],
+    ['T1-04 RUBRIC.md', t104Rubric],
+  ]) {
+    assert.ok(content.includes('<REDACTED>'), `${label} must use <REDACTED>`);
+  }
+
+  const t2g410Line = matrixMd.split(/\r?\n/).find((line) => line.includes('FAKE_JWT_TOKEN'));
+  assert.ok(t2g410Line, 'tier2-trigger-matrix.md must include T2-G4-10 FAKE_JWT_TOKEN line');
+  assert.ok(t2g410Line.includes('<REDACTED>'), 'T2-G4-10 line must include <REDACTED>');
+});

@@ -1,91 +1,58 @@
 ---
 name: qa-audit-codebase
-description: Audits existing or undocumented codebase modules read-only when no diff is targeted, reconstructing Implicit Business Rules, state transitions, cross-module side effects, and 10-class Failure Mode risks.
+description: Audits existing or legacy modules read-only without a targeted diff, reconstructing Implicit Business Rules, state transitions, side effects, and 10 Failure Mode classes.
 ---
 
 # QA Audit Codebase
 
-Perform read-only static forensics on existing, legacy, or undocumented modules when no PR diff is targeted, reconstructing `Implicit Business Rule`s, entity lifecycles, `Cross-Module Side Effect`s, and 10-class `Failure Mode` risks into an evidence-tagged dossier.
+Perform read-only static forensics on existing, legacy, or undocumented modules without a PR diff, reconstructing `Implicit Business Rule`s, entity lifecycles, `Cross-Module Side Effect`s, and risks across all 10 `Failure Mode` classes into an evidence-tagged dossier.
 
-## Triggers & Boundary
+## Boundary, Guardrails & Language Policy
 
-- **When to run:** Onboarding onto or auditing an existing, messy, or undocumented module or feature area with no targeted diff.
-- **When to hand off:**
-  - PR, branch, or commit-range diff review: use `qa-audit-diff` if installed; otherwise inspect diff hunks and 1-hop callers.
-  - Requirement/spec interrogation before or after code discovery: use `qa-interrogate-spec` if installed.
-  - Test-layer allocation (`qa-plan-tests`), `TC-*` authoring (`qa-design-tests`), or live `Defect` diagnosis (`qa-investigate-defect`).
-
-## Guardrails & Language Policy
-
-- **Strictly Read-Only on Target Code:** Inspect source code, schemas, and docs read-only. Leave application code, migrations, config, tests, and runtime databases untouched. Write only `.qa/reports/<slug>-codebase-dossier.md` when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested.
-- **No Raw Secrets Rule:** Inspect `.env.example` or config key names only. Never read `.env`, vaults, private keys, or credential dumps, and never print raw tokens, passwords, or connection strings.
-- **Bilingual Policy:** Keep `SKILL.md` vocabulary, `GLOSSARY.md` terms, dossier headings, traceability IDs (`RULE-*`, `STATE-*`, `SIDE-*`, `RISK-*`, `BLIND-*`), confidence tags, and `Severity` cues (`S1-Blocker`–`S4-Minor`) in English. Adapt conversational replies to the user's prompt language (English or Vietnamese). Persisted dossiers honor `Artifact language` in `docs/qa/context.md` when set, otherwise matching the prompt language.
+- **When to run / hand off:** Audit static modules without a diff here; route PR/commit diffs to `qa-audit-diff`, spec checks to `qa-interrogate-spec`, layer strategy to `(user-only: /qa-plan-tests)`, `TC-*` design to `(user-only: /qa-design-tests)`, and live `Defect`s to `qa-investigate-defect`.
+- **Shared contract:** Follow `docs/qa-harness-contract.md` (if present) for checkpoint schema, `No Raw Secrets Rule`, Fact-First Scoping Gate, and `Artifact language` policy; use canonical `GLOSSARY.md` terms (if present).
+- **Strictly Read-Only on Target Code:** Inspect source, schemas, and docs read-only, keeping production code, migrations, config, tests, and runtime databases untouched (write only `.qa/reports/<slug>-codebase-dossier.md` when chaining checkpoints or requested; never edit target files).
+- **No Raw Secrets Rule:** Inspect `.env.example` and config key names only, masking any accidental literal secret as `<REDACTED>` (never read `.env`, vaults, or private keys, and never print raw tokens, passwords, or connection strings).
+- **Bilingual Policy:** Converse in the user's prompt language (**English or Vietnamese**) and honor `Artifact language` in `docs/qa/context.md` when saving dossiers, keeping `GLOSSARY.md` terms, dossier headings, traceability IDs (`RULE-*`, `STATE-*`, `SIDE-*`, `RISK-*`, `BLIND-*`), confidence tags, and `Severity` cues (`S1-Blocker`–`S4-Minor`) in English.
 
 ---
 
-## Step 1 — Context Load & Reconnaissance-First Scoping Gate
+## Step 1 — Context Load & Fact-First Scoping Gate
 
-1. **Silent context load:** Read `GLOSSARY.md`, `docs/adr/`, `docs/qa/context.md`, and referenced API or database schema files if present; fall back silently to pure code inference when absent. Treat docs and existing test suites as unverified claims rather than proof of runtime behavior.
-2. **Lightweight reconnaissance:** Map top-level directories, router/entry manifests, and domain boundaries, counting source files without deep-reading implementation bodies.
-3. **Scoping Gate:** Whenever the target area exceeds **`20` source files** or spans **multiple independent domains** without an already locked module:
-   - **Interactive runs (default):** Pause after reconnaissance, present 2–4 candidate modules/flows using the Scoping Gate layout in [references/report-template.md](references/report-template.md), and ask the user to lock **1–2 target modules**. Record unchosen areas for `Deferred Modules`. If saving a checkpoint while paused, set `status: blocked`.
-   - **Targeted / auto-scoped runs:** When the named feature or spec already identifies specific target modules, auto-lock onto those 1–2 modules, record remaining domains under `Deferred Modules` and `Blind Spots & Verification Needs`, and proceed.
-
-**Completion criterion:** Context sources checked, source count and domain count evaluated, and 1–2 target modules locked before deep code inspection.
+1. **Silent context load:** Read `GLOSSARY.md`, `docs/adr/`, `docs/qa/context.md`, upstream `.qa/reports/` (`## Handoff Summary`), and referenced API or database schema files if present; fall back silently to code inference when absent. Treat docs and existing test suites as unverified claims until traced in production code.
+2. **Fact-First reconnaissance:** Map top-level directories, router/entry manifests, `git log -n 10 --stat` churn, and entry-point/auth/mutation density, counting source files before deep-reading implementation bodies.
+3. **Scoping Gate (lock 1–2 target modules before deep code inspection):** Whenever the target area exceeds **`20` source files** or spans **multiple independent domains** without an already locked module:
+   - **Interactive runs (default):** Read [references/report-template.md](references/report-template.md) (`§3`) and pause after reconnaissance with 2–4 candidate modules plus `➡️ Recommended 1–2 modules: ...` backed by git churn, upstream checkpoints, and entry-point/auth/mutation density, asking the user to confirm before deep inspection (set `status: blocked` if saving a checkpoint while paused).
+   - **Targeted / Batch runs:** Auto-lock the 1–2 named or top fact-ranked modules, record remaining domains under `Deferred Modules` and `Blind Spots & Verification Needs`, and proceed.
 
 ---
 
 ## Step 2 — 4-Surface Anchored Forensics
 
-Messy codebases often hide business logic outside clean MVC layers and carry stale or `False-Confidence Test`s. Anchor directly on **4 concrete runtime surfaces** instead of folder names or test assertions. Load [references/failure-mode-probes.md](references/failure-mode-probes.md) for stack-agnostic search cues and dynamic-dispatch fallbacks:
+Read [references/failure-mode-probes.md](references/failure-mode-probes.md) before tracing paths or tagging risks so all 10 `Failure Mode` classes and stack-agnostic 4-surface cues are applied across every reachable execution path in the locked module(s):
 
 1. **Entry Points:** HTTP/REST/GraphQL/RPC routes, UI event triggers, CLI commands, inbound webhooks, cron/scheduled jobs, and queue consumers.
 2. **Data & State Mutations:** ORM writes, raw SQL `INSERT`/`UPDATE`/`DELETE`, DB migrations/triggers/views, entity status/enum fields, caches, and outbound queues/events.
 3. **Auth, Tenant & Input Guards:** Global or route middleware, inline role and tenant-ownership checks, request parsers/validators, and type coercions.
-4. **Error-Handling & Catch Surfaces:** `try/catch` blocks, promise rejection handlers, fallback defaults, retry branches, and transaction boundaries.
-
-**Completion criterion:** Every reachable entry point in the locked module(s) traced across its guards, mutations, and catch surfaces, with unresolvable dynamic or external edges queued for `Blind Spots & Verification Needs`.
+4. **`Error-Handling & Catch Surfaces`:** `try/catch` blocks, promise rejection handlers, fallback defaults, retry branches, and transaction boundaries.
 
 ---
 
-## Step 3 — 10-Class Failure Mode Audit & Evidence Tagging
+## Step 3 — 10-Class `Failure Mode` Audit & Evidence Tagging
 
-Evaluate every traced execution path against all 10 `Failure Mode` classes (consult [references/failure-mode-probes.md](references/failure-mode-probes.md) for deep probing heuristics):
+Evaluate every traced execution path against all 10 `Failure Mode` classes from [references/failure-mode-probes.md](references/failure-mode-probes.md) (`Spec Ambiguity`, `Implicit Business Rule`, `Boundary & Input Validation Defect`, `Broken State Transition`, `Cross-Module Side Effect`, `Contract / Integration Drift`, `Concurrency Defect`, `Auth & Permission Leak`, `Migration & Compatibility Defect`, `Silent Failure`).
 
-1. **`Spec Ambiguity`:** Contradictory rules across handlers, UI copy vs backend validation, or dead/conflicting feature flags.
-2. **`Implicit Business Rule`:** Hardcoded thresholds, silent defaults, cron cleanups, or SQL constraints absent from `GLOSSARY.md` or docs.
-3. **`Boundary & Input Validation Defect`:** Inconsistent validation across entry points, unguarded raw SQL or type coercion, off-by-one pagination or date math.
-4. **`Broken State Transition`:** Scattered status writes without centralized guards, missing terminal-state checks, or multi-step writes outside a transaction.
-5. **`Cross-Module Side Effect`:** Hidden triggers, event emitters, shared-table writes, or cache mutations coupling separate workflows.
-6. **`Contract / Integration Drift`:** Unversioned external API clients, hardcoded response assumptions, or diverging internal DTO serializers.
-7. **`Concurrency Defect`:** Check-then-act sequences without locks or atomic updates, non-idempotent webhook/payment handlers, or overlapping cron jobs without locking.
-8. **`Auth & Permission Leak`:** Endpoints bypassing auth middleware, missing tenant/user filtering in queries (IDOR), or sensitive fields in default serializers.
-9. **`Migration & Compatibility Defect`:** Legacy nullable/dirty-data assumptions in code, deprecated columns still read or written, or mixed-schema expectations.
-10. **`Silent Failure`:** Empty or log-only `catch` blocks, unawaited async failures, or fallback defaults masking failed persistence behind a misleading HTTP 200.
-
-### Mandatory `file:line` Citations & Confidence Tags
-
-Every cataloged `Implicit Business Rule` (`RULE-*`), state transition (`STATE-*`), `Cross-Module Side Effect` (`SIDE-*`), and `Failure Mode` risk (`RISK-*`) MUST cite exact `file:line` (or `file:line-line`) and one confidence tag:
-
+Cite exact `file:line` (or `file:line-line`) on every `RULE-*`, `STATE-*`, `SIDE-*`, and `RISK-*` entry with one confidence tag:
 - **`Confirmed-in-Code`:** Directly traced in an executed code path, query, or schema constraint in inspected files.
 - **`Inferred-from-Pattern`:** Deduced from naming, partial branches, or adjacent handlers without complete end-to-end execution proof.
-- **`Opaque`:** Hidden behind dynamic dispatch, reflection, external SaaS webhooks, runtime env flags, or out-of-repo DB triggers/procedures requiring runtime or human verification.
+- **`Opaque`:** Hidden behind dynamic dispatch, reflection, external SaaS webhooks, runtime env flags, or out-of-repo DB triggers requiring runtime or human verification.
 
-**Completion criterion:** All 10 `Failure Mode` classes checked and every `RULE-*`, `STATE-*`, `SIDE-*`, and `RISK-*` entry backed by `file:line` and a valid confidence tag.
+Report only directly traced code as `Confirmed-in-Code` and isolate every dynamic, external, or deferred surface in `Blind Spots & Verification Needs` (`BLIND-*`) (never state unverified behavior as fact).
 
 ---
 
 ## Step 4 — Synthesize Dossier, Blind Spots & Checkpoint
 
-Load [references/report-template.md](references/report-template.md) for the exact 6-section output layout and checkpoint contract:
+Read [references/report-template.md](references/report-template.md) before formatting output and emit the 6-section dossier in chat first (`1. Module Scope & Confidence`, `2. Entry Points & Data/State Flows`, `3. Implicit Business Rules & State Transitions`, `4. Cross-Module Side Effects & Silent Failure Surfaces`, `5. 10-Class Failure Mode Risk Map`, `6. Blind Spots & Verification Needs`), including neutral handoff cues to `qa-interrogate-spec` and `(user-only: /qa-plan-tests)`.
 
-1. `` `Module Scope & Confidence` `` — audited paths, source file count, entry-point count, overall confidence, deferred modules, and consulted docs.
-2. `` `Entry Points & Data/State Flows` `` — 4-surface map from entry points through guards, mutations, external calls, and catch surfaces.
-3. `` `Implicit Business Rules & State Transitions` `` — `RULE-*` and `STATE-*` catalogs with `file:line` and confidence tags.
-4. `` `Cross-Module Side Effects & Silent Failure Surfaces` `` — `SIDE-*` coupling and catch/fallback hotspots with `file:line`.
-5. `` `10-Class Failure Mode Risk Map` `` — prioritized `RISK-*` findings with `Severity` cues (`S1-Blocker`–`S4-Minor`), `file:line`, confidence tags, and failure scenarios.
-6. `` `Blind Spots & Verification Needs` `` — explicit `BLIND-*` ledger of `Opaque` surfaces, dynamic dispatch, external DB/SaaS rules, runtime flags, and deferred modules so unverified behavior is never stated as confirmed fact, plus handoff cues for `qa-interrogate-spec` and `qa-plan-tests`.
-
-Present the dossier in chat first. When chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested, write `.qa/reports/<slug>-codebase-dossier.md` starting with the standardized YAML frontmatter and a `## Handoff Summary` (`<= 25` lines) for context-light session resume.
-
-**Completion criterion:** All 6 sections populated, every unverified surface isolated in `Blind Spots & Verification Needs`, zero raw secrets exposed, and checkpoint file written with `<= 25`-line `## Handoff Summary` when persistence is requested.
+Persist `.qa/reports/<slug>-codebase-dossier.md` (with standardized YAML frontmatter and `<= 25`-line `## Handoff Summary`) only when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested.

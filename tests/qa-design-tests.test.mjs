@@ -34,20 +34,20 @@ test('qa-design-tests passes validate-skills --strict with 0 errors and 0 warnin
   );
 });
 
-test('qa-design-tests is model-invocable and within line/word budgets', () => {
+test('qa-design-tests is user-only and within line and word budgets', () => {
   const skillMd = readSkillFile('SKILL.md');
   const openaiYaml = readSkillFile(path.join('agents', 'openai.yaml'));
 
-  assert.doesNotMatch(skillMd, /^disable-model-invocation:\s*true/m);
-  assert.doesNotMatch(openaiYaml, /allow_implicit_invocation:\s*false/);
+  assert.match(skillMd, /^disable-model-invocation:\s*true$/m);
+  assert.match(openaiYaml, /allow_implicit_invocation:\s*false/);
   assert.match(openaiYaml, /display_name:/);
   assert.match(openaiYaml, /short_description:/);
 
   const lines = skillMd.split(/\r?\n/).length;
   assert.ok(lines < 500, `SKILL.md must be < 500 lines (got ${lines})`);
   const body = skillMd.replace(/^---[\s\S]*?---\s*/, '');
-  const words = body.trim().split(/\s+/).filter(Boolean).length;
-  assert.ok(words <= 2000, `SKILL.md body should be <= 2,000 words (got ${words})`);
+  const bodyWords = body.trim().split(/\s+/).filter(Boolean).length;
+  assert.ok(bodyWords <= 2000, `SKILL.md body should be <= 2,000 words (got ${bodyWords})`);
 });
 
 test('qa-design-tests covers condition-triggered techniques, Anti-Bloat Cap, multi-layer oracles, and dual entry', () => {
@@ -111,4 +111,11 @@ test('qa-design-tests template and SKILL.md enforce 10-field schema, ID stabilit
   assert.match(skillMd, /Google Sheets CSV/i);
   assert.match(skillMd, /summary-first/i);
   assert.match(skillMd, /index-first/i);
+  assert.match(skillMd, /Tracer-Bullet Slice/);
+  assert.match(skillMd, /\bBatch\b/i);
+  assert.match(skillMd, /\bSlice-First\b/i);
+  assert.match(skillMd, /--validate-only/);
+  assert.match(skillMd, /## Suite Metadata/);
+  assert.match(skillMd, /qa-execute-tests/);
+  assert.match(template, /Tracer-Bullet Slice/);
 });

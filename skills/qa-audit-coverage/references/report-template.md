@@ -16,12 +16,12 @@ Use this exact header when persisting `.qa/reports/<slug>-coverage-audit.md` (wh
 ---
 skill: qa-audit-coverage
 stage: coverage-audit
-status: completed # completed | blocked
+status: <complete | partial | blocked>
 target: <ticket/PR/branch/release/module ref>
 slug: <kebab-case-slug>
 date: <YYYY-MM-DD>
-artifact_language: <en|vi|...>
-confidence: <high|medium|partial>
+artifact_language: <en | vi>
+confidence: <high | medium | low>
 upstream_refs: [<optional .qa/reports/... or .qa/suites/... paths>]
 skipped_stages: [<optional stage: reason>]
 ---
@@ -32,7 +32,7 @@ skipped_stages: [<optional stage: reason>]
 - **Key Counts / Verdict:** Covered-Adequate: <n>, Weak-False-Confidence: <n>, Partial: <n>, Uncovered: <n>, Designed (Manual-Only): <n>; High-Risk Failure Mode Gaps: <n>
 - **Confirmed IDs:** <GAP-01, GAP-02, FC-01, ... or None>
 - **Open Assumptions / Blockers:** <Inferred rules needing sign-off, missing test suites, or None>
-- **Next Recommended Stage:** <qa-design-tests (fill gaps/harden tests) | qa-release-gate (fresh session)>
+- **Next Recommended Stage:** <(user-only: /qa-design-tests) (fill gaps/harden tests) | qa-execute-tests | (user-only: /qa-release-gate) (fresh session)>
 ```
 
 ---
@@ -89,7 +89,7 @@ Present all 5 parts in chat (and immediately after `## Handoff Summary` when wri
 
 | Gap ID | Priority | Gap Type | Target (`REQ-*` / `Failure Mode`) | Recommended Action & Handoff |
 |---|---|---|---|---|
-| `GAP-01` | `P0` | `<Uncovered \| Harden False-Confidence \| Automate Manual-Only \| Deepen Oracle>` | `<REQ-01 / Auth & Permission Leak>` | `<Concrete test to add or harden; hand off to qa-design-tests if formal test cases are needed>` |
+| `GAP-01` | `P0` | `<Uncovered \| Harden False-Confidence \| Automate Manual-Only \| Deepen Oracle>` | `<REQ-01 / Auth & Permission Leak>` | `<Concrete test to add or harden; hand off to (user-only: /qa-design-tests) if formal test cases are needed>` |
 ```
 
 ---

@@ -46,7 +46,7 @@ Gather read-only evidence across accessible layers without modifying source file
    - Inspect current entity status, foreign-key/unique constraints, outbox/dead-letter rows, and query plans (`EXPLAIN`).
    - Refuse `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `ALTER`, or `DROP` statements.
 5. **No Raw Secrets Redaction**
-   - Replace `Authorization` headers, cookies, session IDs, API keys, passwords, private keys, and sensitive PII with `[REDACTED]` or `ENV_VAR` pointer names from `docs/qa/context.md`.
+   - Replace `Authorization` headers, cookies, session IDs, API keys, passwords, private keys, and sensitive PII with `<REDACTED>` or `ENV_VAR` pointer names from `docs/qa/context.md`.
 
 ---
 
@@ -72,7 +72,7 @@ After confirming a root cause (or narrowing to leading `Inconclusive` candidates
 1. **Direct Callers & Entry Points:** Trace every route, CLI command, webhook handler, and background job invoking the faulty function or table.
 2. **Pattern Siblings:** Search for the same defective anti-pattern across sibling modules (e.g., missing tenant filter in other controllers, sibling endpoints missing idempotency keys, similar `catch` blocks causing `Silent Failure`, matching off-by-one boundary guards).
 3. **Shared Helpers & Schemas:** Check shared validators, serializers, DB triggers, and migrations consumed by unrelated workflows.
-4. **Report Without Mutating:** Present `Blast Radius` and `Suspect Siblings` with file path, symbol name, and shared mechanism. Hand off tracker filing or batch triage to `qa-triage-defect`.
+4. **Report Without Mutating:** Present `Blast Radius` and `Suspect Siblings` with file path, symbol name, and shared mechanism. Hand off tracker filing or batch triage to (user-only: /qa-triage-defect).
 
 ---
 
@@ -88,7 +88,7 @@ Keep section headers and canonical enum values in English; write narrative descr
 - **Reproducibility:** <Always (Deterministic) | Intermittent (Flaky — X/N runs) | Blocked / Inconclusive>
 
 ## 2. Multi-Layer Evidence Log
-- **UI / HTTP / HAR:** <status, route, console/payload excerpt with [REDACTED] secrets>
+- **UI / HTTP / HAR:** <status, route, console/payload excerpt with <REDACTED> secrets>
 - **Logs & Telemetry:** <correlated trace/request IDs, stack frames, timestamps>
 - **Source Code Trace (Read-Only):** <file:symbol call path and guard findings>
 - **Database / Persisted State (`SELECT` / `EXPLAIN` only):** <observed row/queue state or "Not accessible">
@@ -115,5 +115,5 @@ Keep section headers and canonical enum values in English; write narrative descr
 - **Blast Radius:** <affected callers, workflows, tables, jobs, user segments>
 - **Suspect Siblings:**
   - `<path/to/file>:<symbol>` — <why it exhibits the same pattern>
-- **Recommended Next Action:** <e.g., hand off to `qa-triage-defect` for tracker filing/triage, or confirm `safe-to-mutate` probe to unblock>
+- **Recommended Next Action:** <e.g., hand off to (user-only: /qa-triage-defect) for tracker filing/triage, or confirm `safe-to-mutate` probe to unblock>
 ```

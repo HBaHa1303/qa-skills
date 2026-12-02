@@ -180,3 +180,24 @@ test('qa-release-gate enforces missing-evidence fail-safe, 2-step Draft-then-Con
   assert.match(skillMd, /\.qa\/reports\/<slug>-release-gate\.md/);
   assert.match(templateMd, /<=\s*25/);
 });
+
+test('qa-release-gate enforces extracted handoffs, Approver validation, and canonical checkpoint frontmatter', () => {
+  const skillMd = readSkillFile('SKILL.md');
+  const templateMd = readSkillFile(path.join('references', 'report-template.md'));
+
+  // Approver placeholder rejection while preserving hard-trap guardrails
+  assert.match(skillMd, /reject placeholder/i);
+  assert.match(skillMd, /never assume clean status without evidence/i);
+  assert.match(skillMd, /cannot be directly waived/i);
+
+  // Extracted dedicated handoff lines
+  assert.ok(skillMd.includes('(user-only: /qa-retro)'));
+  assert.ok(skillMd.includes('(user-only: /qa-triage-defect)'));
+  assert.ok(templateMd.includes('(user-only: /qa-release-gate)'));
+  assert.ok(templateMd.includes('(user-only: /qa-triage-defect)'));
+
+  // Canonical checkpoint frontmatter in references/report-template.md
+  assert.ok(templateMd.includes('status: <complete | partial | blocked>'));
+  assert.ok(templateMd.includes('confidence: <high | medium | low>'));
+  assert.match(templateMd, /^## Handoff Summary$/m);
+});

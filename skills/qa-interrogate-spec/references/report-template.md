@@ -27,22 +27,22 @@ Include this YAML frontmatter and `## Handoff Summary` (`<= 25` lines) at the to
 ---
 skill: qa-interrogate-spec
 stage: spec-interrogation
-status: completed # completed | blocked
+status: <complete | partial | blocked>
 target: "<ticket/PRD/UI ref>"
 slug: "<kebab-case-slug>"
 date: YYYY-MM-DD
-artifact_language: en # en | vi | ...
-confidence: medium # high | medium | partial
+artifact_language: <en | vi>
+confidence: <high | medium | low>
 upstream_refs: []
 skipped_stages: []
 ---
 
 ## Handoff Summary
 
-- **Key Counts / Verdict:** `<N>` `AC-*`, `<N>` `AMB-*` (`<N>` open), `<N>` `ASM-*`, `<N>` `RISK-*` (`<N>` `Unverified-in-Spec`); `<Ready for qa-plan-tests | Deep Codebase Forensics Recommended | Blocked>`
+- **Key Counts / Verdict:** `<N>` `AC-*`, `<N>` `AMB-*` (`<N>` open), `<N>` `ASM-*`, `<N>` `RISK-*` (`<N>` `Unverified-in-Spec`); `<Ready for (user-only: /qa-plan-tests) | Deep Codebase Forensics Recommended | Blocked>`
 - **Confirmed IDs:** `AC-01..AC-0N` (upstream: `<FR-*, US-* or none>`)
 - **Open Assumptions / Blockers:** `ASM-01..ASM-0N` (`[ASSUMPTION - NEEDS SIGN-OFF]`), `AMB-01..AMB-0N` (`Unverified-in-Spec`)
-- **Next Recommended Stage:** `<qa-audit-codebase | qa-audit-diff | qa-plan-tests>`
+- **Next Recommended Stage:** `<qa-audit-codebase | qa-audit-diff | (user-only: /qa-plan-tests)>`
 ```
 
 Keep `## Handoff Summary` strictly `<= 25` lines so downstream skills can resume in a fresh session without reading the full report body.
@@ -95,5 +95,5 @@ Emit these exact 5 numbered sections in order (both in chat and immediately afte
 - **Recommended Next Step:**
   - `<If Deep Codebase Forensics Recommended: "If qa-audit-codebase is installed, run it on <module>; otherwise perform a targeted entry-point and persistence audit before finalizing AC-*">`
   - `<If PR/diff exists: "If qa-audit-diff is installed, run it on <ref>">`
-  - `<Otherwise: "If qa-plan-tests is installed, pass AC-* / RISK-* / ASM-* into test planning; otherwise map each AC-* directly to test layers">`
+  - `<Otherwise: "Invoke (user-only: /qa-plan-tests) to pass AC-* / RISK-* / ASM-* into test planning; otherwise map each AC-* directly to test layers">`
 ```

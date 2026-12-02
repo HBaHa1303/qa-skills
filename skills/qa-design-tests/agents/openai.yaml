@@ -1,3 +1,5 @@
 interface:
   display_name: "QA Design Tests"
   short_description: "Formal test case design, Markdown suites, and TestRail/Sheets CSV export"
+policy:
+  allow_implicit_invocation: false

@@ -1,12 +1,12 @@
 ---
 skill: qa-plan-tests
 stage: plan
-status: <completed|blocked>
+status: <complete | partial | blocked>
 target: <ticket/PR/branch/spec ref>
 slug: <kebab-case-slug>
 date: <YYYY-MM-DD>
 artifact_language: <en|vi>
-confidence: <high|medium|partial>
+confidence: <high | medium | low>
 upstream_refs: []
 skipped_stages: [<stage: reason or empty>]
 ---
@@ -14,9 +14,11 @@ skipped_stages: [<stage: reason or empty>]
 ## Handoff Summary
 
 - **Key Counts / Verdict:** <X> requirements planned (<Y> `Scripted TC`, <Z> `Automated-Only (Dev)`, <W> `Exploratory Charter`, <B> `Out of Scope / Blocked`); Mode: `<Grey/White-box | Black-box>`; Environment Safety Tier: `<safe-to-mutate | shared-caution | read-only>`
+- **Recommended Execution Focus:** `<auto-safest target> | <P0-first focus>`
+- **Tracer-Bullet Slice:** `<REQ-ID> — <[UI/API] -> [DB/State] -> [Side-Effects] path>`
 - **Confirmed IDs:** `<Requirement Refs / EXP-<AREA>-NNN IDs>`
 - **Open Assumptions / Blockers:** `<Needs Clarification (Spec Ambiguity) items, read-only blocks, or "none">`
-- **Next Recommended Stage:** `<qa-design-tests for Scripted TC items | qa-interrogate-spec for blocked items>`
+- **Next Recommended Stage:** `<(user-only: /qa-design-tests) for Scripted TC items | qa-interrogate-spec for blocked items>`
 
 ## 1. Scope & Inputs Summary
 
@@ -90,4 +92,4 @@ skipped_stages: [<stage: reason or empty>]
 
 | Requirement Ref | Prioritized Failure Modes | Target Layer | Priority Target | Recommended Design Techniques | Environment / Role Preconditions | Artifact Language |
 |---|---|---|---|---|---|---|
-| `<REQ-1>` | `<Failure Mode(s)>` | `<API/Contract|E2E/UI|Integration>` | `<P0|P1|P2|P3>` | `<EP/BVA | Decision Table | State Transition | Pairwise | Negative/Authz>` | `<tier + role pointer>` | `<en|vi>` |
+| `[Tracer-Bullet] <REQ-1>` | `<Failure Mode(s)>` | `<API/Contract|E2E/UI|Integration>` | `P0` | `<EP/BVA | Decision Table | State Transition | Pairwise | Negative/Authz>` | `<tier + role pointer>` | `<en|vi>` |

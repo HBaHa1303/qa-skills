@@ -24,6 +24,46 @@ const BANNED_HARNESS_PATTERNS = [
   { label: '~/.codex/', regex: /~\/\.codex\// },
 ];
 
+const BANNED_SCAFFOLDING_PATTERNS = [
+  { label: 'playwright.config', regex: /\bplaywright\.config(?:\.[a-z]+)?\b/i },
+  { label: 'cypress.config', regex: /\bcypress\.config(?:\.[a-z]+)?\b/i },
+  { label: 'pytest.ini', regex: /\bpytest\.ini\b/i },
+  { label: 'npm install', regex: /\bnpm\s+install\b/i },
+  { label: 'pnpm add', regex: /\bpnpm\s+add\b/i },
+  { label: 'yarn add', regex: /\byarn\s+add\b/i },
+  { label: 'pip install', regex: /\bpip\s+install\b/i },
+  { label: 'npx playwright', regex: /\bnpx\s+playwright\b/i },
+  { label: 'storageState', regex: /\bstorageState\b/ },
+];
+
+const CANONICAL_MODEL_INVOKED_SKILLS = [
+  'qa-audit-codebase',
+  'qa-audit-coverage',
+  'qa-audit-diff',
+  'qa-execute-tests',
+  'qa-interrogate-spec',
+  'qa-investigate-defect',
+];
+
+const CANONICAL_USER_ONLY_SKILLS = [
+  'qa-ask',
+  'qa-design-tests',
+  'qa-plan-tests',
+  'qa-release-gate',
+  'qa-retro',
+  'qa-triage-defect',
+  'qa-unblock',
+  'setup-qa-skills',
+];
+
+const CANONICAL_QA_SKILLS = [...CANONICAL_MODEL_INVOKED_SKILLS, ...CANONICAL_USER_ONLY_SKILLS].sort();
+const AGENTS_MD_MAX_LINES = 45;
+const MODEL_INVOKED_DESC_MAX_WORDS = 25;
+const MODEL_INVOKED_DESC_MAX_CHARS = 195;
+const USER_ONLY_DESC_MAX_WORDS = 18;
+const USER_ONLY_DESC_MAX_CHARS = 150;
+const USER_ONLY_TRIGGER_CLAUSE_RE = /\b(?:use when|triggers when)\b/i;
+
 /**
  * Strip UTF-8 BOM and normalize line endings to LF.
  */
@@ -353,6 +393,12 @@ function validateFrontmatter(fm, dirName, scope, addError) {
     if (fm.description.includes('<') || fm.description.includes('>')) {
       addError(scope, 'Frontmatter "description" must not contain "<" or ">"');
     }
+    validateDescriptionBudget(
+      fm.description,
+      fm['disable-model-invocation'] === true,
+      scope,
+      addError
+    );
   }
 
   if ('disable-model-invocation' in fm && typeof fm['disable-model-invocation'] !== 'boolean') {
@@ -363,6 +409,49 @@ function validateFrontmatter(fm, dirName, scope, addError) {
   }
   if ('metadata' in fm && (typeof fm.metadata !== 'object' || fm.metadata === null)) {
     addError(scope, 'Frontmatter "metadata" must be a YAML mapping');
+  }
+}
+
+/**
+ * Enforce context-load budgets on SKILL.md descriptions.
+ */
+function validateDescriptionBudget(description, isUserOnly, scope, addError) {
+  const trimmed = description.trim();
+  const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
+
+  if (isUserOnly) {
+    if (wordCount > USER_ONLY_DESC_MAX_WORDS) {
+      addError(
+        scope,
+        `User-only description has ${wordCount} words (context-load budget <= ${USER_ONLY_DESC_MAX_WORDS})`
+      );
+    }
+    if (trimmed.length > USER_ONLY_DESC_MAX_CHARS) {
+      addError(
+        scope,
+        `User-only description has ${trimmed.length} chars (context-load budget <= ${USER_ONLY_DESC_MAX_CHARS})`
+      );
+    }
+    if (USER_ONLY_TRIGGER_CLAUSE_RE.test(trimmed)) {
+      addError(
+        scope,
+        'User-only description must not include trigger clauses ("use when" / "triggers when")'
+      );
+    }
+    return;
+  }
+
+  if (wordCount > MODEL_INVOKED_DESC_MAX_WORDS) {
+    addError(
+      scope,
+      `Model-invoked description has ${wordCount} words (context-load budget <= ${MODEL_INVOKED_DESC_MAX_WORDS})`
+    );
+  }
+  if (trimmed.length > MODEL_INVOKED_DESC_MAX_CHARS) {
+    addError(
+      scope,
+      `Model-invoked description has ${trimmed.length} chars (context-load budget <= ${MODEL_INVOKED_DESC_MAX_CHARS})`
+    );
   }
 }
 
@@ -571,6 +660,15 @@ function validateReferenceTocs(skillDir, scope, addError) {
   }
 }
 
+function scanBannedPatterns(content, patterns, relPath, scope, category, addError) {
+  for (const pattern of patterns) {
+    const match = pattern.regex.exec(content);
+    if (match) {
+      addError(scope, `${category} "${match[0]}" found in "${relPath}"`);
+    }
+  }
+}
+
 function validateSkillFilesHygiene(skillDir, scope, addError) {
   for (const file of walkFiles(skillDir, skillDir)) {
     if (FORBIDDEN_SKILL_DOCS.has(file.name.toLowerCase())) {
@@ -578,12 +676,15 @@ function validateSkillFilesHygiene(skillDir, scope, addError) {
     }
     const content = fs.readFileSync(file.fullPath, 'utf8');
     if (content.includes('\0')) continue;
-    for (const pattern of BANNED_HARNESS_PATTERNS) {
-      const match = pattern.regex.exec(content);
-      if (match) {
-        addError(scope, `Banned harness token "${match[0]}" found in "${file.relPath}"`);
-      }
-    }
+    scanBannedPatterns(content, BANNED_HARNESS_PATTERNS, file.relPath, scope, 'Banned harness token', addError);
+    scanBannedPatterns(
+      content,
+      BANNED_SCAFFOLDING_PATTERNS,
+      file.relPath,
+      scope,
+      'Banned framework scaffolding token',
+      addError
+    );
   }
 }
 
@@ -774,6 +875,8 @@ function parseArgs(argv) {
   return {
     strict: options.strict,
     help: options.help,
+    root: options.root,
+    hasCustomSkillsDir: options.skillsDir !== null,
     skillsDir: options.skillsDir ?? path.join(options.root, 'skills'),
     evalsDir: options.evalsDir ?? path.join(options.root, 'evals'),
     glossaryPath: options.glossaryPath ?? path.join(options.root, 'GLOSSARY.md'),
@@ -815,6 +918,50 @@ function getSkillDirectories(skillsDir) {
   return { exists: true, dirs };
 }
 
+/**
+ * Enforce repo-level purity guardrails: AGENTS.md context budget, contract scaffolding bans, and 14-skill topology lock.
+ */
+function validateRepoPurityGuardrails(config, dirs, addError) {
+  const agentsMdPath = path.join(config.root, 'AGENTS.md');
+  if (fs.existsSync(agentsMdPath) && fs.statSync(agentsMdPath).isFile()) {
+    const lineCount = countLines(fs.readFileSync(agentsMdPath, 'utf8'));
+    if (lineCount > AGENTS_MD_MAX_LINES) {
+      addError(
+        'AGENTS.md',
+        `AGENTS.md has ${lineCount} lines (context-load budget <= ${AGENTS_MD_MAX_LINES} lines)`
+      );
+    }
+  }
+
+  const contractPath = path.join(config.root, 'docs', 'qa-harness-contract.md');
+  if (fs.existsSync(contractPath) && fs.statSync(contractPath).isFile()) {
+    const contractText = fs.readFileSync(contractPath, 'utf8');
+    scanBannedPatterns(
+      contractText,
+      BANNED_SCAFFOLDING_PATTERNS,
+      'docs/qa-harness-contract.md',
+      'docs/qa-harness-contract.md',
+      'Banned framework scaffolding token',
+      addError
+    );
+  }
+
+  const purityDocPath = path.join(config.root, 'docs', 'agents', 'scope-and-purity.md');
+  if (config.strict && fs.existsSync(purityDocPath) && fs.statSync(purityDocPath).isFile()) {
+    const unexpected = dirs.filter((dir) => !CANONICAL_QA_SKILLS.includes(dir));
+    const missing = CANONICAL_QA_SKILLS.filter((skill) => !dirs.includes(skill));
+    if (unexpected.length > 0 || missing.length > 0) {
+      const parts = [];
+      if (unexpected.length > 0) parts.push(`unexpected [${unexpected.join(', ')}]`);
+      if (missing.length > 0) parts.push(`missing [${missing.join(', ')}]`);
+      addError(
+        'skills/',
+        `14-skill topology lock violation under scope-and-purity.md: ${parts.join('; ')}`
+      );
+    }
+  }
+}
+
 function main() {
   let config;
   try {
@@ -846,6 +993,9 @@ function main() {
       addWarning('skills/', reason);
     }
   } else {
+    if (!config.hasCustomSkillsDir) {
+      validateRepoPurityGuardrails(config, dirs, addError);
+    }
     const avoidTerms = loadGlossaryAvoidTerms(config.glossaryPath);
     const evalCoverage = loadEvalCoverage(config.evalsDir);
     const context = { strict: config.strict, avoidTerms, evalCoverage };

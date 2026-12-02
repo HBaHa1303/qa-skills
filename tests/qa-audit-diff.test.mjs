@@ -106,13 +106,19 @@ test('qa-audit-diff covers all #18 acceptance criteria, 10 failure modes, and ev
     'Silent Failure',
   ];
   for (const cls of tenClasses) {
-    assert.ok(skillMd.includes(cls), `SKILL.md must list Failure Mode "${cls}"`);
     assert.ok(probesMd.includes(cls), `references/failure-mode-probes.md must cover "${cls}"`);
   }
+  assert.match(skillMd, /all 10\s+(?:canonical\s+)?`?Failure Mode`?\s+classes/i);
+  assert.match(
+    skillMd,
+    /Read \[references\/failure-mode-probes\.md\]\(references\/failure-mode-probes\.md\) before /
+  );
 
   for (const templateToken of [
     'skill: qa-audit-diff',
     'stage: diff-audit',
+    'status: <complete | partial | blocked>',
+    'confidence: <high | medium | low>',
     'artifact_language:',
     'upstream_refs:',
     'skipped_stages:',

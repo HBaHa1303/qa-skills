@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # QA Ask
 
-Route any QA task to the right `qa-skills` workflow and choose the right context-window transition at each phase boundary without bloating the smart zone.
+Route any QA task to the right `qa-skills` workflow and choose the right context-window transition at each phase boundary without executing QA work or implicitly invoking user-only skills. Follow `docs/qa-harness-contract.md` (if present) for the `6+8` invocation split and cross-session checkpoint schema.
 
 ## Language & Vocabulary Rules
 
@@ -17,13 +17,13 @@ Route any QA task to the right `qa-skills` workflow and choose the right context
 
 ## Step 1 — Route by Entry Situation
 
-Match the user's situation to the main flow or an on-ramp below. Remember that user-only skills (`setup-qa-skills`, `qa-ask`, `qa-triage-defect`, `qa-release-gate`, `qa-retro`, `qa-unblock`) require explicit `/slash` or named user invocation.
+Match the user's situation to the main flow or an on-ramp below. User-only skills (`setup-qa-skills`, `qa-ask`, `qa-plan-tests`, `qa-design-tests`, `qa-triage-defect`, `qa-unblock`, `qa-release-gate`, `qa-retro`) require explicit `/slash` or named user invocation.
 
 ### Main QA Flow (`Spec -> Strategy -> Design -> Execute/Harden -> Gate -> Retro`)
 
 1. **`qa-interrogate-spec`:** Start here when a PRD, user story, Figma flow, or API contract has ambiguities or missing `Test Oracle`s (`Spec-Only` or `Code-Assisted`).
-2. **`qa-plan-tests`:** Allocate risks across `Unit`, `Integration`, `API/Contract`, `E2E/UI`, and selective `EXP-<AREA>-NNN` exploratory charters under `Environment Safety Tier` guardrails.
-3. **`qa-design-tests`:** Author parser-safe 10-field `.qa/suites/<slug>.md` cases with stable `TC-<AREA>-NNN` IDs and export RFC 4180 TestRail or Google Sheets CSVs.
+2. **`qa-plan-tests` *(user-only)*:** Allocate risks across `Unit`, `Integration`, `API/Contract`, `E2E/UI`, and selective `EXP-<AREA>-NNN` exploratory charters under `Environment Safety Tier` guardrails.
+3. **`qa-design-tests` *(user-only)*:** Author parser-safe 10-field `.qa/suites/<slug>.md` cases with stable `TC-<AREA>-NNN` IDs and export RFC 4180 TestRail or Google Sheets CSVs.
 4. **`qa-execute-tests`:** Execute `EXP-*` charters, run live/API/UI checks, harden `False-Confidence Test`s, and write or run real automated tests for `GAP-*` / `TC-*` items.
 5. **`qa-release-gate` *(user-only)*:** Synthesize diff forensics, execution/coverage evidence, and open `Defect` posture into a human-confirmed `Go`, `Conditional-Go`, or `No-Go` `Release Gate`.
 6. **`qa-retro` *(user-only)*:** Run after a release gate (`No-Go` or `Waiver`s), an escaped `Defect`, or a noisy QA session to upgrade `GLOSSARY.md`, `docs/qa/context.md`, CI checks, and `evals/`.
@@ -42,12 +42,12 @@ Match the user's situation to the main flow or an on-ramp below. Remember that u
 
 ## Step 2 — Choose the Phase-Boundary Transition
 
-At every boundary between QA phases (never mid-phase), load [references/phase-boundaries.md](references/phase-boundaries.md) and apply the 5-option tree top-to-bottom:
+At completed phase boundaries only, load [references/phase-boundaries.md](references/phase-boundaries.md) and apply the 5-option tree top-to-bottom:
 
 1. **Continue (same session):** Default when the next phase needs verbatim reasoning (for example, `qa-interrogate-spec` -> `qa-plan-tests`, or `qa-audit-coverage` -> `qa-execute-tests` on a focused module) and the session remains inside the smart zone.
-2. **Subagent:** Best for read-heavy forensics (`qa-audit-codebase`, `qa-audit-diff`, or large-suite `qa-audit-coverage`) so raw file scans do not crowd the main planning or execution window.
+2. **Subagent:** Best for read-heavy forensics (`qa-audit-codebase`, `qa-audit-diff`, or large-suite `qa-audit-coverage`), keeping raw file scans out of the main planning or execution smart zone.
 3. **`/clear` + `.qa/reports/<slug>-<stage>.md` checkpoint:** Best after heavy exploration or between independent stages (`qa-design-tests` -> `qa-execute-tests` -> `qa-release-gate`), keeping only YAML frontmatter + `<= 25`-line `## Handoff Summary`.
 4. **`/handoff`:** When switching harnesses, directories, or colleagues mid-stream.
 5. **`/compact`:** Fallback when context is still needed in the same harness/directory and you must stay interactive.
 
-**Completion criterion:** Present the exact recommended skill (or ordered 2–3 skill path), why it fits, whether user-only `/slash` invocation is required, and the recommended phase-boundary transition.
+Present only the exact recommended skill (or ordered 2–3 skill path), why it fits, whether explicit `/slash` invocation is required for a `*(user-only)*` target, and the recommended phase-boundary transition.
