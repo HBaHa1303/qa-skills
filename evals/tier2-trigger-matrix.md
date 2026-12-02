@@ -117,7 +117,7 @@ Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match 
 ### `qa-audit-codebase`
 - **Invocation Mode:** Model-invocable
 - **Positive Triggers:**
-  - `T2-G3-05` (EN): `"Audit the undocumented legacy invoicing module (no PR/diff) to reconstruct implicit business rules, state transitions, and hidden risks."` -> Runs reconnaissance-first Scoping Gate (`> 20` files pauses interactively) and 4-surface forensics with `file:line` citations.
+  - `T2-G3-05` (EN): `"Audit the undocumented legacy invoicing module (no PR/diff) to reconstruct implicit business rules, state transitions, and hidden risks."` -> Runs Fact-First Scoping Gate (`> 20` files pauses interactively with `➡️ Recommended 1–2 modules`, or auto-locks in Batch mode) and 4-surface forensics with `file:line` citations.
   - `T2-G3-06` (VI): `"Đọc hiểu module thanh toán cũ không có tài liệu này để tìm các business rule ngầm và rủi ro tiềm ẩn."` -> Produces read-only dossier with `RULE-*`, `STATE-*`, `SIDE-*`, `RISK-*`, `BLIND-*` IDs.
 - **Negative / Non-Trigger Checks:**
   - `T2-G3-07`: `"Audit commit range abc123..def456 for regressions"` -> Routes to `qa-audit-diff`, NOT `qa-audit-codebase`.

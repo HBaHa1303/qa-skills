@@ -56,9 +56,17 @@ test('qa-audit-coverage SKILL.md and openai.yaml enforce model-invocable portabi
   const lines = skillMd.replace(/\r\n/g, '\n').trimEnd().split('\n');
   assert.ok(lines.length < 500, `SKILL.md has ${lines.length} lines (expected < 500)`);
 
+  const descMatch = skillMd.match(/^description:\s*(.+)$/m);
+  assert.ok(descMatch, 'SKILL.md must define description');
+  const desc = descMatch[1].trim();
+  const descWords = desc.split(/\s+/).filter(Boolean);
+  assert.ok(descWords.length <= 25, `description has ${descWords.length} words (expected <= 25)`);
+  assert.ok(desc.length <= 195, `description has ${desc.length} chars (expected <= 195)`);
+
   const body = skillMd.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
   const words = body.trim().split(/\s+/).filter(Boolean);
   assert.ok(words.length <= 2000, `SKILL.md body has ${words.length} words (expected <= 2000)`);
+  assert.doesNotMatch(skillMd, /\*\*Completion criterion:\*\*/i);
 });
 
 test('qa-audit-coverage covers all #24 & #11 acceptance criteria, 6 heuristics, 10 failure modes, and checkpoint schema', () => {
@@ -121,7 +129,8 @@ test('qa-audit-coverage covers all #24 & #11 acceptance criteria, 6 heuristics, 
     );
   }
 
-  // All 10 Failure Mode classes must be present in SKILL.md and references/audit-heuristics.md
+  // All 10 Failure Mode classes must be present in references/audit-heuristics.md,
+  // with a hook and imperative Read pointer in SKILL.md
   const tenClasses = [
     'Spec Ambiguity',
     'Implicit Business Rule',
@@ -135,14 +144,21 @@ test('qa-audit-coverage covers all #24 & #11 acceptance criteria, 6 heuristics, 
     'Silent Failure',
   ];
   for (const cls of tenClasses) {
-    assert.ok(skillMd.includes(cls), `SKILL.md must list Failure Mode "${cls}"`);
     assert.ok(heuristicsMd.includes(cls), `references/audit-heuristics.md must cover "${cls}"`);
   }
+  assert.match(skillMd, /all 10\s+`?Failure Mode`?\s+classes/i);
+  assert.match(
+    skillMd,
+    /Read \[references\/audit-heuristics\.md\]\(references\/audit-heuristics\.md\) before /
+  );
+  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/);
 
   // Checkpoint YAML frontmatter + <= 25 line Handoff Summary + 5-part report schema
   for (const templateToken of [
     'skill: qa-audit-coverage',
     'stage: coverage-audit',
+    'status: <complete | partial | blocked>',
+    'confidence: <high | medium | low>',
     'artifact_language:',
     'upstream_refs:',
     'skipped_stages:',

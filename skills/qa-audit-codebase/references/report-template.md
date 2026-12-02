@@ -16,22 +16,22 @@ When persisting to `.qa/reports/<slug>-codebase-dossier.md` (when chaining `.qa/
 ---
 skill: qa-audit-codebase
 stage: codebase-dossier
-status: <completed|blocked>
+status: <complete | partial | blocked>
 target: <module/folder/system ref>
 slug: <kebab-case-slug>
 date: <YYYY-MM-DD>
-artifact_language: <en|vi>
-confidence: <high|medium|partial>
+artifact_language: <en | vi>
+confidence: <high | medium | low>
 upstream_refs: [<optional prior report paths>]
 skipped_stages: [<optional "stage: reason" entries>]
 ---
 
 ## Handoff Summary
 
-- **Key Counts / Verdict:** `<N> source files, <M> entry points | RULE: <n>, STATE: <n>, SIDE: <n>, RISK: <n>, BLIND: <n> | Overall confidence: <high|medium|partial>`
+- **Key Counts / Verdict:** `<N> source files, <M> entry points | RULE: <n>, STATE: <n>, SIDE: <n>, RISK: <n>, BLIND: <n> | Overall confidence: <high|medium|low>`
 - **Confirmed IDs:** `<RULE-01..N, STATE-01..N, RISK-01..N>`
 - **Open Assumptions / Blockers:** `<Scoping gate pause, critical Opaque surfaces, or Deferred Modules; "none" if clear>`
-- **Next Recommended Stage:** `<qa-interrogate-spec | qa-plan-tests | Human verification of BLIND-* before test planning>`
+- **Next Recommended Stage:** `<qa-interrogate-spec | (user-only: /qa-plan-tests) | Human verification of BLIND-* before test planning>`
 ```
 
 Keep `## Handoff Summary` at or below 25 lines total (including heading and blank lines).
@@ -48,7 +48,7 @@ Present this structure in chat-first responses (omitting checkpoint frontmatter 
 - **Mode:** `codebase-forensics`
 - **Audited Paths:** `<path/to/module-a, path/to/module-b>` (`<N>` source files inspected)
 - **Entry-Point Count:** `<M>` reachable entry points across HTTP/UI/CLI/Webhook/Cron/Queue
-- **Overall Confidence:** `<high | medium | partial>` — `<1-sentence justification based on Opaque surfaces or dynamic dispatch>`
+- **Overall Confidence:** `<high | medium | low>` — `<1-sentence justification based on Opaque surfaces or dynamic dispatch>`
 - **Deferred Modules:** `<modules skipped by Reconnaissance-First Scoping Gate or "none">`
 - **Context Sources Consulted:** `<GLOSSARY.md, docs/adr/*, docs/qa/context.md, schema paths — or "none (inferred from code)">`
 
@@ -105,7 +105,7 @@ Never present unverified or dynamic behavior as confirmed fact. Document every u
 ### Handoff Cues
 
 - **For `qa-interrogate-spec`:** `<RULE-* or Spec Ambiguity contradictions needing product decision>`
-- **For `qa-plan-tests`:** `<Top S1/S2 RISK-* targets and required [DB/State] / [Side-Effects] Test Oracles>`
+- **For `(user-only: /qa-plan-tests)`:** `<Top S1/S2 RISK-* targets and required [DB/State] / [Side-Effects] Test Oracles>`
 ```
 
 ---
@@ -125,5 +125,7 @@ Target `<path>` contains `<N>` source files across `<K>` domains (exceeds the 20
 | `2. <Auth & Tenant Admin>` | `<src/auth/>` | `<6 routes>` | `<14>` | `<Middleware bypasses, tenant isolation>` |
 | `3. <Billing & Invoices>` | `<src/billing/>` | `<5 routes, 1 cron>` | `<24>` | `<External Stripe hooks, ledger writes>` |
 
-Reply with the 1–2 module numbers/names to audit first (remaining modules will be logged under `Deferred Modules` and `Blind Spots & Verification Needs`).
+➡️ **Recommended 1–2 modules:** `<e.g., 1. Orders & Checkout + 3. Billing & Invoices — backed by recent git churn, auth/mutation density, and upstream checkpoint priority>`
+
+Reply to confirm the recommendation or name 1–2 modules to audit first (remaining modules will be logged under `Deferred Modules` and `Blind Spots & Verification Needs`).
 ```
