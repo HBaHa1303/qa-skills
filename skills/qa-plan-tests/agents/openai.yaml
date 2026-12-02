@@ -1,3 +1,5 @@
 interface:
   display_name: "QA Plan Tests"
   short_description: "Risk-based test strategy, layer allocation, and exploratory charters"
+policy:
+  allow_implicit_invocation: false

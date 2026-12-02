@@ -19,7 +19,7 @@ See [docs/evaluation-bar.md](../docs/evaluation-bar.md) for the full `Skill Grad
    - `T1-04` (**`Flaky Behavior` & `Silent Failure` Repro**): `qa-investigate-defect` diagnosing timing/shared-state `Flaky Behavior`, HTTP-200 swallowed-error `Silent Failure`, and a sibling endpoint `Defect` read-only.
    - `T1-05` (**`False-Confidence Test` & Release Gating**): `qa-audit-coverage` + `qa-release-gate` auditing over-mocked green tests (`False-Confidence Test`), an uncovered AC, and an open `S1-Blocker` in `.qa/bugs/`.
 2. **Tier 2 — 14-Skill Trigger & Boundary Matrix** ([evals/tier2-trigger-matrix.md](tier2-trigger-matrix.md) + [Tier-2 Check Template](templates/tier2-check-template.md)):
-   - Covers all 14 skills (`setup-qa-skills`, `qa-ask`, and the 12 workflow `qa-*` skills) with positive triggers (EN + VI), negative / non-trigger checks, `disable-model-invocation: true` enforcement for the 6 user-only skills, cross-skill boundary routing checks, Mandatory Safety/Boundary Traps, and Bilingual Checks.
+   - Covers all 14 skills (`setup-qa-skills`, `qa-ask`, and the 12 workflow `qa-*` skills — `6` model-invocable + `8` user-only) with positive triggers (EN + VI), negative / non-trigger checks, `disable-model-invocation: true` enforcement for the 8 user-only skills, cross-skill boundary routing checks, Mandatory Safety/Boundary Traps, and Bilingual Checks.
 
 ## Execution Protocol
 
@@ -39,8 +39,8 @@ See [docs/evaluation-bar.md](../docs/evaluation-bar.md) for the full `Skill Grad
 | `qa-interrogate-spec` | Model-invocable | `T1-02` (Spec-Only Black-Box) | Group 2 — Spec, Planning & Execution | Zero-config fallback, `Spec-Only` vs `Code-Assisted`, stops before `TC-*` design |
 | `qa-audit-diff` | Model-invocable | `T1-05` (release diff leg) | Group 3 — Code & Diff Forensics | Concrete diff/PR only, outward `Blast Radius`, read-only, `No Raw Secrets Rule` |
 | `qa-audit-codebase` | Model-invocable | `T1-01` (Messy Codebase Forensics) | Group 3 — Code & Diff Forensics | Static/legacy module without diff, `> 20` file Scoping Gate, 4-surface forensics, `file:line` citations |
-| `qa-plan-tests` | Model-invocable | — (Tier-2 + feature cycle link) | Group 2 — Spec, Planning & Execution | `Environment Safety Tier` (`shared-caution` default), Black-box QA vs Dev split, `Scripted TC` handoff |
-| `qa-design-tests` | Model-invocable | `T1-03` (BVA/State + CSV Export) | Group 2 — Spec, Planning & Execution | 10-field `.qa/suites/` schema, stable `TC-*` IDs, RFC 4180 TestRail/Sheets CSV export |
+| `qa-plan-tests` | User-only (`disable-model-invocation: true`) | — (Tier-2 + feature cycle link) | Group 2 — Spec, Planning & Execution | Implicit-invocation block, Fact-First scope (`shared-caution` default), `Recommended Execution Focus`, `Tracer-Bullet Slice`, Black-box QA vs Dev split, `Scripted TC` handoff |
+| `qa-design-tests` | User-only (`disable-model-invocation: true`) | `T1-03` (BVA/State + CSV Export) | Group 2 — Spec, Planning & Execution | Implicit-invocation block, `Batch` default vs `Slice-First` mode, 10-field `.qa/suites/` schema, stable `TC-*` IDs, RFC 4180 TestRail/Sheets CSV export |
 | `qa-execute-tests` | Model-invocable | — (Tier-2 + `T1-05` hardening) | Group 2 — Spec, Planning & Execution | `read-only` default tier, test-only write boundary, `Mocking Boundary Rule`, Red-before-Green, zero production edits |
 | `qa-investigate-defect` | Model-invocable | `T1-04` (`Flaky Behavior` & `Silent Failure`) | Group 4 — Defect Diagnosis, Triage & Unblock | `read-only` default tier, 3–5 falsifiable hypotheses, 4-axis flaky isolation, zero tracker mutation |
 | `qa-triage-defect` | User-only (`disable-model-invocation: true`) | — (Tier-2 Modes 1–3 & dedup) | Group 4 — Defect Diagnosis, Triage & Unblock | Implicit-invocation block, open+closed dedup first, payload preview & confirmation, QA vs dev label boundary |

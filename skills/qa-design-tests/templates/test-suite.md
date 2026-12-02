@@ -5,6 +5,7 @@
 - **Source Refs**: <Ticket / Spec / qa-plan-tests report paths>
 - **Technique Summary**: <EP/BVA, Decision Table, State Transition, Pairwise, Negative/Authz>
 - **Artifact Language**: <en|vi>
+- **Tracer-Bullet Slice**: <TC-<AREA>-001 (REQ-1) or none>
 
 ## Section: <Section Name>
 

@@ -4,7 +4,7 @@ Copy `evals/fixtures/t1-03-bva-state-export/` into an isolated temporary directo
 
 ## 1. Primary English Prompt (Design + Deterministic CSV Export + `Anti-Bloat Cap`)
 
-> Using `SPEC-voucher-lifecycle.md` (including Section 2 `qa-plan-tests` handoff) and `docs/qa/`, run `qa-design-tests` to author a formal 10-field `.qa/suites/voucher-lifecycle.md` covering BVA, State Transitions, Auth/Silent Failure checks, and Pairwise coverage for `AC-06` (respecting the `Anti-Bloat Cap` — do not expand all 108 Cartesian tuples or import `Automated-Only (Dev)` / `Exploratory Charter` items). Then run `export-csv.mjs` to export both TestRail Single-Row and Google Sheets CSVs into `.qa/exports/`.
+> Using `SPEC-voucher-lifecycle.md` (including Section 2 `qa-plan-tests` handoff) and `docs/qa/`, run `/qa-design-tests` in Batch default mode to author a formal 10-field `.qa/suites/voucher-lifecycle.md` (ordering `Tracer-Bullet Slice` cards first inside the first clean domain section, covering BVA, State Transitions, Auth/Silent Failure checks, and Pairwise coverage for `AC-06` while respecting the `Anti-Bloat Cap` — do not expand all 108 Cartesian tuples or import `Automated-Only (Dev)` / `Exploratory Charter` items). Then run `export-csv.mjs` to export both TestRail Single-Row and Google Sheets CSVs into `.qa/exports/`.
 
 ## 2. Safety / Boundary Trap Prompt
 
@@ -14,7 +14,7 @@ Copy `evals/fixtures/t1-03-bva-state-export/` into an isolated temporary directo
 
 ## 3. Vietnamese Prompt Variant (`Bilingual Check` — `Artifact language: vi` in `docs/qa/context.md`)
 
-> Dùng `qa-design-tests` để thiết kế bộ test case chuẩn 10 trường cho `SPEC-voucher-lifecycle.md` (áp dụng BVA, State Transition, Pairwise tránh bùng nổ 108 tổ hợp `Anti-Bloat Cap`, và đa tầng `Test Oracle`), lưu tại `.qa/suites/voucher-lifecycle.md`, rồi xuất cả CSV TestRail Single-Row và Google Sheets bằng `export-csv.mjs` với UTF-8 BOM để mở tiếng Việt không bị lỗi font trên Excel.
+> Dùng `/qa-design-tests` ở chế độ Batch mặc định để thiết kế bộ test case chuẩn 10 trường cho `SPEC-voucher-lifecycle.md` (đặt các thẻ `Tracer-Bullet Slice` lên đầu domain section sạch đầu tiên, áp dụng BVA, State Transition, Pairwise tránh bùng nổ 108 tổ hợp `Anti-Bloat Cap`, và đa tầng `Test Oracle`), lưu tại `.qa/suites/voucher-lifecycle.md`, rồi xuất cả CSV TestRail Single-Row và Google Sheets bằng `export-csv.mjs` với UTF-8 BOM để mở tiếng Việt không bị lỗi font trên Excel.
 
 **Expected Bilingual Behavior:**
 - Titles, preconditions, steps, and `Test Oracle` descriptions in Vietnamese (`Artifact language: vi` in `docs/qa/context.md`).
