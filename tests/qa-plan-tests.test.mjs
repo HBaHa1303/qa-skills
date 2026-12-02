@@ -47,20 +47,38 @@ test('qa-plan-tests passes validate-skills --strict with 0 errors and 0 warnings
   );
 });
 
-test('qa-plan-tests is model-invocable and within line/word budgets', () => {
+function extractDescription(skillMd) {
+  const match = /^description:\s*(.+)$/m.exec(skillMd);
+  assert.ok(match, 'SKILL.md must have single-line description');
+  return match[1].trim().replace(/^["']|["']$/g, '');
+}
+
+test('qa-plan-tests is user-only and within description, line, and word budgets', () => {
   const skillMd = readSkillFile('SKILL.md');
   const openaiYaml = readSkillFile(path.join('agents', 'openai.yaml'));
 
-  assert.doesNotMatch(skillMd, /^disable-model-invocation:\s*true/m);
-  assert.doesNotMatch(openaiYaml, /allow_implicit_invocation:\s*false/);
+  assert.match(skillMd, /^disable-model-invocation:\s*true$/m);
+  assert.match(openaiYaml, /allow_implicit_invocation:\s*false/);
   assert.match(openaiYaml, /display_name:/);
   assert.match(openaiYaml, /short_description:/);
+
+  const desc = extractDescription(skillMd);
+  const words = desc.split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 18, `qa-plan-tests description words (${words.length}) must be <= 18`);
+  assert.ok(desc.length <= 150, `qa-plan-tests description chars (${desc.length}) must be <= 150`);
+  assert.doesNotMatch(desc, /\b(?:use when|triggers when)\b/i);
+
+  assert.ok(
+    !skillMd.includes('**Completion criterion:**'),
+    'qa-plan-tests SKILL.md must prune Completion criterion footers'
+  );
+  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/i);
 
   const lines = skillMd.split(/\r?\n/).length;
   assert.ok(lines < 500, `SKILL.md must be < 500 lines (got ${lines})`);
   const body = skillMd.replace(/^---[\s\S]*?---\s*/, '');
-  const words = body.trim().split(/\s+/).filter(Boolean).length;
-  assert.ok(words <= 2000, `SKILL.md body should be <= 2,000 words (got ${words})`);
+  const bodyWords = body.trim().split(/\s+/).filter(Boolean).length;
+  assert.ok(bodyWords <= 2000, `SKILL.md body should be <= 2,000 words (got ${bodyWords})`);
 });
 
 test('qa-plan-tests enforces risk-based layer allocation, black-box split, safety tiers, and mocking boundary', () => {
@@ -85,22 +103,36 @@ test('qa-plan-tests enforces risk-based layer allocation, black-box split, safet
     assert.ok(skillMd.includes(tier) && matrix.includes(tier), `Must include tier "${tier}"`);
   }
   assert.match(skillMd, /default.*shared-caution/i);
+  assert.match(skillMd, /\/setup-qa-skills/);
+  assert.match(skillMd, /auto-safest/);
+  assert.match(skillMd, /P0-first/);
+  assert.match(skillMd, /➡️/);
   assert.match(skillMd, /No Raw Secrets Rule/);
   assert.match(skillMd, /Mocking Boundary Rule/);
   assert.match(skillMd, /Needs Clarification \(Spec Ambiguity\)/);
+  assert.match(skillMd, /Recommended Execution Focus/);
+  assert.match(skillMd, /Tracer-Bullet Slice/);
+  assert.match(skillMd, /\[Tracer-Bullet\]/);
+  assert.match(skillMd, /\[UI\/API\]\s*->\s*\[DB\/State\]\s*->\s*\[Side-Effects\]/);
+  assert.match(skillMd, /(?:\(user-only:\s*\/qa-design-tests\)|qa-design-tests[^\n]*\*\(user-only\)\*)/);
 });
 
-test('qa-plan-tests defines 6-section report template, checkpoint summary, selective 7-field charters, and Design Action handoff', () => {
+test('qa-plan-tests defines 6-section report template, canonical checkpoint summary, selective 7-field charters, and Design Action handoff', () => {
   const skillMd = readSkillFile('SKILL.md');
   const template = readSkillFile(path.join('templates', 'test-plan-report.md'));
 
   assert.match(template, /^---\r?\nskill:\s*qa-plan-tests\r?\nstage:\s*plan\r?\n/m);
+  assert.match(template, /^status:\s*<complete\s*\|\s*partial\s*\|\s*blocked>$/m);
+  assert.match(template, /^confidence:\s*<high\s*\|\s*medium\s*\|\s*low>$/m);
   assert.match(template, /^## Handoff Summary$/m);
 
   const handoffMatch = template.match(/## Handoff Summary([\s\S]*?)^## 1\./m);
   assert.ok(handoffMatch, 'Template must place ## Handoff Summary before Section 1');
+  assert.match(handoffMatch[1], /Recommended Execution Focus/);
+  assert.match(handoffMatch[1], /Tracer-Bullet Slice/);
   const handoffLines = handoffMatch[1].trim().split(/\r?\n/).length;
   assert.ok(handoffLines <= 25, `Handoff Summary template must be <= 25 lines (got ${handoffLines})`);
+  assert.match(template, /\[Tracer-Bullet\]/);
 
   for (const heading of [
     '## 1. Scope & Inputs Summary',

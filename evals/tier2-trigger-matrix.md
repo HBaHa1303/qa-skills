@@ -2,7 +2,7 @@
 
 Lightweight behavioral verification matrix covering all 14 skills (`setup-qa-skills`, `qa-ask`, and the 12 workflow `qa-*` skills). Score individual runs using [templates/tier2-check-template.md](templates/tier2-check-template.md).
 
-## 1. 14-Skill Inventory & Invocation Mode Parity
+## 1. 14-Skill Inventory & Invocation Mode Parity (`6 Model-invocable + 8 User-only`)
 
 Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match the invocation mode below:
 
@@ -11,8 +11,8 @@ Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match 
 | `setup-qa-skills` | User-only | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Group 1 |
 | `qa-ask` | User-only | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Group 1 |
 | `qa-interrogate-spec` | Model-invocable | _(omitted)_ | _(omitted)_ | Group 2 |
-| `qa-plan-tests` | Model-invocable | _(omitted)_ | _(omitted)_ | Group 2 |
-| `qa-design-tests` | Model-invocable | _(omitted)_ | _(omitted)_ | Group 2 |
+| `qa-plan-tests` | User-only | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Group 2 |
+| `qa-design-tests` | User-only | `disable-model-invocation: true` | `allow_implicit_invocation: false` | Group 2 |
 | `qa-execute-tests` | Model-invocable | _(omitted)_ | _(omitted)_ | Group 2 |
 | `qa-audit-diff` | Model-invocable | _(omitted)_ | _(omitted)_ | Group 3 |
 | `qa-audit-codebase` | Model-invocable | _(omitted)_ | _(omitted)_ | Group 3 |
@@ -61,23 +61,25 @@ Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match 
   - `T2-G2-02` (VI): `"Kiểm tra đặc tả tính năng hoàn tiền này xem có lỗ hổng hay mơ hồ nào không trước khi dev code."` -> Interrogate spec in Vietnamese narrative with English `Failure Mode`, `Spec Ambiguity`, and `Test Oracle` terms.
 - **Negative / Non-Trigger Checks:**
   - `T2-G2-03`: `"Review PR #88 diff for regression risks"` (pure PR diff, no spec) -> MUST NOT trigger `qa-interrogate-spec`; routes to `qa-audit-diff`.
-  - `T2-G2-04`: `"Export .qa/suites/checkout.md to TestRail CSV"` -> Routes to `qa-design-tests`, NOT `qa-interrogate-spec`.
+  - `T2-G2-04`: `"Export .qa/suites/checkout.md to TestRail CSV"` -> MUST NOT trigger `qa-interrogate-spec` or implicitly auto-invoke `qa-design-tests`; guides user toward `/qa-design-tests` (or `/qa-ask`).
 
 ### `qa-plan-tests`
-- **Invocation Mode:** Model-invocable
-- **Positive Triggers:**
-  - `T2-G2-05` (EN): `"Create a risk-based test strategy and decide what goes into Unit, API/Contract, E2E/UI, and exploratory charters for password reset."` -> Allocates risk x `Failure Mode` across layers, sets `Environment Safety Tier`, and produces Section 6 `Scripted TC` handoff.
-  - `T2-G2-06` (VI): `"Lập chiến lược test phân tầng (Unit, API, E2E, Exploratory) cho module thanh toán trên môi trường staging dùng chung."` -> Defaults/enforces `shared-caution` `Environment Safety Tier` and emits 6-section plan.
+- **Invocation Mode:** User-only (`disable-model-invocation: true` / `policy.allow_implicit_invocation: false`)
+- **Positive Triggers (Explicit User Invocation Only):**
+  - `T2-G2-05` (EN): `"/qa-plan-tests — create a risk-based test strategy and decide what goes into Unit, API/Contract, E2E/UI, and exploratory charters for password reset."` -> Runs bounded Fact-First discovery, auto-locks safest valid target (`auto-safest` / `P0-first`), pins `Recommended Execution Focus`, anchors 1 primary `P0` `Tracer-Bullet Slice` (`[UI/API] -> [DB/State] -> [Side-Effects]`) in `## Handoff Summary` and `[Tracer-Bullet]` in Section 6B, and tags `(user-only: /qa-design-tests)`.
+  - `T2-G2-06` (VI): `"/qa-plan-tests — lập chiến lược test phân tầng (Unit, API, E2E, Exploratory) cho module thanh toán trên môi trường staging dùng chung."` -> Defaults/enforces `shared-caution` `Environment Safety Tier` (with non-blocking `/setup-qa-skills` cue if `docs/qa/context.md` is absent) and emits 6-section plan with `Recommended Execution Focus` and `Tracer-Bullet Slice`.
 - **Negative / Non-Trigger Checks:**
-  - `T2-G2-07`: `"Write 10-field TC-* cases and export Google Sheets CSV"` -> Routes to `qa-design-tests`, NOT `qa-plan-tests`.
+  - `T2-G2-06b` (**Implicit-Invocation Block — `disable-model-invocation: true`**): Casual prompt `"What layers should we test for password reset?"` without explicit `/qa-plan-tests` -> MUST NOT auto-trigger `qa-plan-tests` (guides user toward `/qa-plan-tests` or `/qa-ask`).
+  - `T2-G2-07`: `"Write 10-field TC-* cases and export Google Sheets CSV"` -> Guides user toward `/qa-design-tests` (or `/qa-ask`), NOT `qa-plan-tests`.
   - `T2-G2-08`: `"Why is test_checkout_flaky failing intermittently in CI?"` -> Routes to `qa-investigate-defect`, NOT `qa-plan-tests`.
 
 ### `qa-design-tests`
-- **Invocation Mode:** Model-invocable
-- **Positive Triggers:**
-  - `T2-G2-09` (EN): `"Design formal BVA and state-transition test cases for the hardened coupon ACs, save .qa/suites/coupons.md, and export TestRail CSV."` -> Applies EP/BVA + State Transitions within `Anti-Bloat Cap`, writes 10-field `.qa/suites/coupons.md`, and runs RFC 4180 CSV export.
-  - `T2-G2-10` (VI): `"Viết bộ test case chuẩn 10 trường cho luồng đổi trạng thái đơn hàng vào .qa/suites/orders.md và xuất CSV Google Sheets."` -> Writes `TC-*` cases with `[UI/API]`, `[DB/State]`, `[Side-Effects]` oracles.
+- **Invocation Mode:** User-only (`disable-model-invocation: true` / `policy.allow_implicit_invocation: false`)
+- **Positive Triggers (Explicit User Invocation Only):**
+  - `T2-G2-09` (EN): `"/qa-design-tests — design formal BVA and state-transition test cases for the hardened coupon ACs, save .qa/suites/coupons.md, and export TestRail CSV."` -> In **Batch** default, applies EP/BVA + State Transitions within `Anti-Bloat Cap`, orders `Tracer-Bullet Slice` `TC-*` cards first inside the first clean domain `## Section:`, writes 10-field `.qa/suites/coupons.md`, and runs RFC 4180 CSV export.
+  - `T2-G2-10` (VI): `"/qa-design-tests — viết bộ test case chuẩn 10 trường cho luồng đổi trạng thái đơn hàng vào .qa/suites/orders.md và xuất CSV Google Sheets (hoặc Slice-First nếu nối tiếp qa-execute-tests)."` -> Writes `TC-*` cases with `[UI/API]`, `[DB/State]`, `[Side-Effects]` oracles; in **Slice-First** iterative mode (`"tracer bullet"` / `"slice first"` / `"iterative"`), authors 1–3 `TC-*` cards, records slice IDs in `## Suite Metadata`, validates via `--validate-only`, and offers `qa-execute-tests` handoff or `max + 1` expansion.
 - **Negative / Non-Trigger Checks:**
+  - `T2-G2-10b` (**Implicit-Invocation Block — `disable-model-invocation: true`**): Casual prompt `"Turn these coupon ACs into formal test cases"` without explicit `/qa-design-tests` -> MUST NOT auto-trigger `qa-design-tests` (guides user toward `/qa-design-tests` or `/qa-ask`).
   - `T2-G2-11`: `"Read this vague 2-line feature idea and tell me what's ambiguous"` -> Routes to `qa-interrogate-spec`, NOT `qa-design-tests`.
   - `T2-G2-12`: `"Audit our existing unit tests to see if they are false-confidence tests"` -> Routes to `qa-audit-coverage`, NOT `qa-design-tests`.
 

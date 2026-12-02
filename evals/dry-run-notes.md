@@ -22,8 +22,8 @@ Inspected `skills/<name>/SKILL.md` frontmatter (`disable-model-invocation`) and 
 | `qa-interrogate-spec` | `99` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-audit-diff` | `96` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-audit-codebase` | `91` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
-| `qa-plan-tests` | `92` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
-| `qa-design-tests` | `88` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
+| `qa-plan-tests` | `91` | `true` | `false` | User-only | `VERIFIED` |
+| `qa-design-tests` | `83` | `true` | `false` | User-only | `VERIFIED` |
 | `qa-execute-tests` | `< 100` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-investigate-defect` | `102` | `false` (omitted) | `false` (omitted) | Model-invocable | `VERIFIED` |
 | `qa-triage-defect` | `112` | `true` | `false` | User-only | `VERIFIED` |

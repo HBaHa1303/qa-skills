@@ -29,6 +29,8 @@ const EXPECTED_SKILLS = [
 const USER_ONLY_SKILLS = [
   'setup-qa-skills',
   'qa-ask',
+  'qa-plan-tests',
+  'qa-design-tests',
   'qa-triage-defect',
   'qa-unblock',
   'qa-release-gate',
@@ -118,6 +120,7 @@ test('evals/ framework files exist and map all 14 skills', () => {
   }
 
   assert.match(evalsReadme, /zero-api-cost|no llm api/i);
+  assert.match(evalsReadme, /8\s+user-only/i);
   assert.match(evalsReadme, /Tier 1/i);
   assert.match(evalsReadme, /Tier 2/i);
   assert.match(evalsReadme, /npx skills add/i);
@@ -192,12 +195,24 @@ test('evals/tier2-trigger-matrix.md covers all 14 skills, user-only enforcement,
   }
 
   // Mandatory traps & bilingual checks
+  assert.match(matrix, /6\s+Model-invocable\s*\+\s*8\s+User-only/i);
+  assert.match(matrix, /Recommended Execution Focus/);
+  assert.match(matrix, /Tracer-Bullet Slice/);
+  assert.match(matrix, /Slice-First/i);
   assert.match(matrix, /Safety\s*\/\s*Boundary Trap/i);
   assert.match(matrix, /No Raw Secrets Rule/i);
   assert.match(matrix, /Environment Safety Tier/i);
   assert.match(matrix, /Bilingual Check/i);
   assert.match(matrix, /Vietnamese/i);
   assert.match(matrix, /Artifact language/i);
+
+  // T1-03 prompt & rubric sync for #58
+  const t103Prompts = readRepoFile(path.join('evals', 'fixtures', 't1-03-bva-state-export', 'PROMPTS.md'));
+  const t103Rubric = readRepoFile(path.join('evals', 'fixtures', 't1-03-bva-state-export', 'RUBRIC.md'));
+  assert.match(t103Prompts, /\/qa-design-tests/);
+  assert.match(t103Rubric, /Batch default/i);
+  assert.match(t103Rubric, /Tracer-Bullet Slice/);
+  assert.match(t103Rubric, /Recommended Execution Focus/);
 });
 
 test('CI workflow and package.json run validate-skills.mjs --strict', () => {
