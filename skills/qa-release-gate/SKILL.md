@@ -14,7 +14,7 @@ Synthesize release diff forensics, coverage adequacy, migration/rollback readine
 - **No Raw Secrets Rule:** Never read `.env`, private keys, or credential dumps, and never echo literal tokens, passwords, or keys found in configs or logs; mask any discovered literal as `<REDACTED>` and cite only `file:line` and variable name.
 - **Zero-config context load:** Read `GLOSSARY.md`, `docs/qa/context.md`, `docs/qa/bug-tracker.md`, and `docs/agents/issue-tracker.md` if present; fall back silently to `.qa/` defaults (`.qa/reports/`, `.qa/suites/`, `.qa/bugs/`) when absent.
 - **Bilingual policy:** Keep `SKILL.md` schema keys, report headings, `Waiver` field names, `GLOSSARY.md` terms, `Severity` (`S1-Blocker`–`S4-Minor`) & `Priority` (`P0-Immediate`–`P3-Low`) codes, coverage verdicts (`Adequate`, `Needs Hardening`, `Inadequate`), `Unverified` tags, and `Release Gate` verdicts (`Go`, `Conditional-Go`, `No-Go`) in **English**. Adapt conversational output (Draft Gate Summary, confirmation questions, Final `Release Gate` narrative) to the user's prompt language (**English or Vietnamese**), and honor `Artifact language` in `docs/qa/context.md` when persisting `.qa/reports/<slug>-release-gate.md`.
-- **Gating-only boundary:** Synthesize readiness evidence, enforce the gating rubric, and govern `Waiver` confirmation. Route root-cause debugging to `qa-investigate-defect`, tracker mutations or retests to `qa-triage-defect`, and deep forensics to `qa-audit-diff` or `qa-audit-coverage`.
+- **Gating-only boundary:** Synthesize readiness evidence, enforce the gating rubric, and govern `Waiver` confirmation. Route root-cause debugging to `qa-investigate-defect`, tracker mutations or retests to (user-only: /qa-triage-defect), and deep forensics to `qa-audit-diff` or `qa-audit-coverage`.
 
 ---
 
@@ -39,7 +39,7 @@ Synthesize release diff forensics, coverage adequacy, migration/rollback readine
 Load [references/gating-rubric-and-waivers.md](references/gating-rubric-and-waivers.md) before locking the verdict or drafting any `Waiver`. Evaluate verdicts strictly from top to bottom (`No-Go` -> `Conditional-Go` -> `Go`):
 
 1. **`No-Go` (Hard Blockers — evaluated first):** Any condition below mandates `No-Go`:
-   - Any open `S1-Blocker` or `P0-Immediate` `Defect` (**cannot be directly waived**; the human team must fix the `Defect` before release or explicitly downgrade `Severity` with documented technical justification, such as a proven disabled feature flag or bounded `Blast Radius` evidence, recorded via `qa-triage-defect`).
+   - Any open `S1-Blocker` or `P0-Immediate` `Defect` (**cannot be directly waived**; the human team must fix the `Defect` before release or explicitly downgrade `Severity` with documented technical justification, such as a proven disabled feature flag or bounded `Blast Radius` evidence, recorded via (user-only: /qa-triage-defect)).
    - `Inadequate` coverage on `P0`, `Auth & Permission Leak`, or core Data Integrity flows (or `Unverified` critical `P0` / Auth / Data Integrity paths).
    - Missing or unsafe database/schema migration rollback plan, or an unmitigated `Migration & Compatibility Defect` under rolling deployment.
    - Unexplained failing or blocked critical (`P0`/`P1`) tests.

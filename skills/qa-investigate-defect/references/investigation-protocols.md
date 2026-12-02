@@ -72,7 +72,7 @@ After confirming a root cause (or narrowing to leading `Inconclusive` candidates
 1. **Direct Callers & Entry Points:** Trace every route, CLI command, webhook handler, and background job invoking the faulty function or table.
 2. **Pattern Siblings:** Search for the same defective anti-pattern across sibling modules (e.g., missing tenant filter in other controllers, sibling endpoints missing idempotency keys, similar `catch` blocks causing `Silent Failure`, matching off-by-one boundary guards).
 3. **Shared Helpers & Schemas:** Check shared validators, serializers, DB triggers, and migrations consumed by unrelated workflows.
-4. **Report Without Mutating:** Present `Blast Radius` and `Suspect Siblings` with file path, symbol name, and shared mechanism. Hand off tracker filing or batch triage to `qa-triage-defect`.
+4. **Report Without Mutating:** Present `Blast Radius` and `Suspect Siblings` with file path, symbol name, and shared mechanism. Hand off tracker filing or batch triage to (user-only: /qa-triage-defect).
 
 ---
 
@@ -115,5 +115,5 @@ Keep section headers and canonical enum values in English; write narrative descr
 - **Blast Radius:** <affected callers, workflows, tables, jobs, user segments>
 - **Suspect Siblings:**
   - `<path/to/file>:<symbol>` — <why it exhibits the same pattern>
-- **Recommended Next Action:** <e.g., hand off to `qa-triage-defect` for tracker filing/triage, or confirm `safe-to-mutate` probe to unblock>
+- **Recommended Next Action:** <e.g., hand off to (user-only: /qa-triage-defect) for tracker filing/triage, or confirm `safe-to-mutate` probe to unblock>
 ```

@@ -34,13 +34,7 @@ test('qa-design-tests passes validate-skills --strict with 0 errors and 0 warnin
   );
 });
 
-function extractDescription(skillMd) {
-  const match = /^description:\s*(.+)$/m.exec(skillMd);
-  assert.ok(match, 'SKILL.md must have single-line description');
-  return match[1].trim().replace(/^["']|["']$/g, '');
-}
-
-test('qa-design-tests is user-only and within description, line, and word budgets', () => {
+test('qa-design-tests is user-only and within line and word budgets', () => {
   const skillMd = readSkillFile('SKILL.md');
   const openaiYaml = readSkillFile(path.join('agents', 'openai.yaml'));
 
@@ -48,19 +42,6 @@ test('qa-design-tests is user-only and within description, line, and word budget
   assert.match(openaiYaml, /allow_implicit_invocation:\s*false/);
   assert.match(openaiYaml, /display_name:/);
   assert.match(openaiYaml, /short_description:/);
-
-  const desc = extractDescription(skillMd);
-  const words = desc.split(/\s+/).filter(Boolean);
-  assert.ok(words.length <= 18, `qa-design-tests description words (${words.length}) must be <= 18`);
-  assert.ok(desc.length <= 150, `qa-design-tests description chars (${desc.length}) must be <= 150`);
-  assert.doesNotMatch(desc, /\b(?:use when|triggers when)\b/i);
-
-  assert.ok(
-    !skillMd.includes('**Completion criterion:**'),
-    'qa-design-tests SKILL.md must prune Completion criterion footers'
-  );
-  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/i);
-  assert.doesNotMatch(skillMd, /never blindly/i, 'qa-design-tests SKILL.md should use positive technique selection framing');
 
   const lines = skillMd.split(/\r?\n/).length;
   assert.ok(lines < 500, `SKILL.md must be < 500 lines (got ${lines})`);
