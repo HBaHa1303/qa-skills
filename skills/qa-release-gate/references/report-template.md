@@ -17,14 +17,16 @@ Use this exact header when persisting `.qa/reports/<slug>-release-gate.md` (when
 ---
 skill: qa-release-gate
 stage: release-gate
-status: completed # completed | blocked
+status: <complete | partial | blocked>
 target: <release tag / branch / PR / slug ref>
 slug: <kebab-case-slug>
 date: <YYYY-MM-DD>
-artifact_language: <en|vi|...>
-confidence: <high|medium|partial>
-upstream_refs: [<optional .qa/reports/... paths>]
-skipped_stages: [<optional stage: reason>]
+artifact_language: <en | vi>
+confidence: <high | medium | low>
+upstream_refs:
+  - <.qa/reports/...>
+skipped_stages:
+  - <stage-name>
 ---
 
 ## Handoff Summary

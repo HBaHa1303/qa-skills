@@ -5,7 +5,7 @@
 - [1. Severity Rubric (`S1-Blocker` to `S4-Minor`)](#1-severity-rubric-s1-blocker-to-s4-minor)
 - [2. Priority Decision Matrix (`P0-Immediate` to `P3-Low`)](#2-priority-decision-matrix-p0-immediate-to-p3-low)
 - [3. Guarded QA Triage States](#3-guarded-qa-triage-states)
-- [4. 10-Class Failure Mode Quick Reference](#4-10-class-failure-mode-quick-reference)
+- [4. 10-Class Failure Mode Classification](#4-10-class-failure-mode-classification)
 
 ---
 
@@ -62,17 +62,8 @@ Apply QA triage states independently from engineering workflow routing labels (`
 
 ---
 
-## 4. 10-Class Failure Mode Quick Reference
+## 4. 10-Class `Failure Mode` Classification
 
-Classify every `Defect` using one primary class from `GLOSSARY.md` and `ADR-0001`:
+Classify every `Defect` using one primary class from `GLOSSARY.md` (if present; see `docs/adr/0001-failure-mode-taxonomy-and-triage-scales.md`) alongside `Severity` and `Priority` before moving a record to `ready-for-dev`:
 
-1. **Spec Ambiguity**: Underspecified, contradictory, or missing requirement preventing a clear `Test Oracle`.
-2. **Implicit Business Rule**: Undocumented domain invariant enforced by legacy code, DB triggers, or jobs.
-3. **Boundary & Input Validation Defect**: Off-by-one threshold, missing null/range/type guard, or malformed input handling failure.
-4. **Broken State Transition**: Illegal entity lifecycle transition, skipped guard, or stuck intermediate state after partial failure.
-5. **Cross-Module Side Effect**: Unintended mutation, event, cache corruption, or downstream failure in another module/table/workflow.
-6. **Contract / Integration Drift**: Schema, field semantics, or error-shape mismatch across UI–API, service–service, or third-party boundary.
-7. **Concurrency Defect**: Failure under overlapping requests, parallel workers, out-of-order execution, deadlocks, or missing idempotency.
-8. **Auth & Permission Leak**: Authentication bypass, token/session scope flaw, broken role/tenant isolation, or IDOR.
-9. **Migration & Compatibility Defect**: Schema migration failure, mixed-version skew, dirty legacy data, or backward/forward incompatibility.
-10. **Silent Failure**: Dropped work, unpersisted state, or swallowed exception returning a false success signal (e.g., HTTP 200).
+`Spec Ambiguity` | `Implicit Business Rule` | `Boundary & Input Validation Defect` | `Broken State Transition` | `Cross-Module Side Effect` | `Contract / Integration Drift` | `Concurrency Defect` | `Auth & Permission Leak` | `Migration & Compatibility Defect` | `Silent Failure`.

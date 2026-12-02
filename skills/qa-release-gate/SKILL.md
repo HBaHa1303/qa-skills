@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # QA Release Gate
 
-Synthesize release diff forensics, coverage adequacy, migration/rollback readiness, and open `Defect` posture into an evidence-backed `Go`, `Conditional-Go`, or `No-Go` `Release Gate` decision governed by a mandatory 2-step Draft-then-Confirm human gate and structured 7-field `Waiver` accountability.
+Synthesize release diff forensics, coverage adequacy, migration/rollback readiness, and open `Defect` posture into an evidence-backed `Go`, `Conditional-Go`, or `No-Go` `Release Gate` decision governed by a mandatory 2-step Draft-then-Confirm human gate and structured 7-field `Waiver` accountability. Follow `docs/qa-harness-contract.md` (if present) for checkpoint frontmatter, `<REDACTED>` rules, and `## Handoff Summary` format.
 
 ## Guardrails, Language & Boundaries
 
@@ -32,8 +32,6 @@ Synthesize release diff forensics, coverage adequacy, migration/rollback readine
    - **Block a clean `Go`:** Missing critical diff or coverage evidence prevents `Go` (resulting in `Conditional-Go` at best with explicit `Waiver`s for non-critical `Unverified` areas, or `No-Go` when `P0`, `Auth & Permission Leak`, Data Integrity, or migration rollback readiness remains `Unverified`).
    - Recommend running `qa-audit-diff` and `qa-audit-coverage` in separate fresh sessions to replace `Unverified` gaps with full evidence.
 
-**Completion criterion:** All 4 evidence pillars are inventoried, every absent or inaccessible area is tagged `Unverified` via the lightweight inline check, and clean `Go` is blocked whenever required evidence is missing.
-
 ---
 
 ## Step 2 — Apply Gating Rubric & Structure `Waiver` Governance
@@ -51,11 +49,9 @@ Load [references/gating-rubric-and-waivers.md](references/gating-rubric-and-waiv
    - `Risk Description`
    - `Mitigation / Workaround`
    - `Follow-up Ticket & Target Deadline`
-   - `Approver (Human Owner)` (named person—never `"TBD"` or `"team"`)
+   - `Approver (Human Owner)` (specific named person; reject placeholder strings such as `"TBD"` or `"team"`)
    - `Confirmed (Yes/No)`
 3. **`Go` (Clean Release):** Permitted **only** when zero `S1-Blocker` or `S2-Critical` open `Defect`s exist, zero `P0-Immediate` open `Defect`s exist, critical coverage is `Adequate`, `Blast Radius` and migration/rollback readiness pass, all critical tests pass, and zero required evidence areas are `Unverified`.
-
-**Completion criterion:** Proposed verdict strictly obeys the `No-Go` -> `Conditional-Go` -> `Go` precedence, zero `S1-Blocker` / `P0-Immediate` `Defect`s are waived, and every non-blocker exception is drafted with all 7 `Waiver` fields.
 
 ---
 
@@ -73,8 +69,6 @@ Follow [references/report-template.md](references/report-template.md) for exact 
 2. **Wait for explicit human confirmation:** Pause before emitting any final verdict. Collect explicit human approval or edits for every `Waiver` (`Confirmed: Yes`, named `Approver (Human Owner)`, `Follow-up Ticket & Target Deadline`), any missing operational context, or any justified `Severity` downgrade. If any `S1`/`P0` blocker remains unresolved or any required `Waiver` is rejected or incomplete, the final verdict remains `No-Go`.
 3. **Gate Step B — Emit Final `Release Gate` Report:** After receiving explicit human response, recompute the verdict strictly from verified evidence and confirmed 7-field `Waiver`s (`Confirmed: Yes` across 100% of accepted exceptions) and emit the **Final `Release Gate` Report** in chat.
 
-**Completion criterion:** Draft Gate Summary was presented first, explicit human confirmation resolved every `Waiver` and missing-context item, and Final `Release Gate` Report reflects only confirmed decisions.
-
 ---
 
 ## Step 4 — Persist Checkpoint Report (Conditional)
@@ -83,5 +77,4 @@ Persist `.qa/reports/<slug>-release-gate.md` **only** when chaining `.qa/reports
 
 - Open with the standardized checkpoint YAML frontmatter (`skill: qa-release-gate`, `stage: release-gate`, `status`, `target`, `slug`, `date`, `artifact_language`, `confidence`, `upstream_refs`, `skipped_stages`) and a `<= 25`-line `## Handoff Summary` from [references/report-template.md](references/report-template.md), followed by the Final `Release Gate` Report.
 - Redact any secrets (`<REDACTED>`) and leave source code, tests, and external trackers untouched.
-
-**Completion criterion:** `.qa/reports/<slug>-release-gate.md` (when written) contains valid checkpoint YAML frontmatter, a `<= 25`-line `## Handoff Summary`, and the confirmed Final `Release Gate` Report with zero unredacted secrets. After a `No-Go` or `Waiver`-heavy gate, note neutrally that `qa-retro` (user-only) can capture process and harness upgrades.
+- After a `No-Go` or `Waiver`-heavy gate, note neutrally that `qa-retro` (user-only: /qa-retro) can capture process and harness upgrades.

@@ -44,7 +44,7 @@ Specify exact non-mutating commands and remind the sender to redact tokens/PII:
 ### Need Read-Only Runtime / DB Evidence — <Incident / Release>
 - **Environment:** `<staging / production>` (`read-only` check)
 - **Requested check:** `<EXPLAIN ANALYZE / filtered log query / feature-flag value>`
-- **Redaction note:** Replace any `Authorization` header, token, or user PII with `[REDACTED]`.
+- **Redaction note:** Replace any `Authorization` header, token, or user PII with `<REDACTED>`.
 ```
 
 ---

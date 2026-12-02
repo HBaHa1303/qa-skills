@@ -1,12 +1,12 @@
 ---
 name: qa-retro
-description: Conducts a QA retrospective after escaped defects, No-Go release gates, or noisy sessions to upgrade GLOSSARY.md, QA context pointers, deterministic checks, and benchmark evals.
+description: Upgrades GLOSSARY.md, QA context pointers, CI checks, and evals after escaped defects or No-Go gates.
 disable-model-invocation: true
 ---
 
 # QA Retro
 
-Close the feedback loop after an escaped `Defect`, a `No-Go` or waived `Release Gate`, or a difficult QA session by upgrading the **repository's QA harness and domain memory** rather than patching one symptom in isolation.
+Close the feedback loop after an escaped `Defect`, a `No-Go` or waived `Release Gate`, or a difficult QA session by upgrading the **repository's QA harness and domain memory** rather than patching one symptom in isolation. Follow `docs/qa-harness-contract.md` (if present) for `No Raw Secrets Rule` and checkpoint conventions.
 
 ## Guardrails & Language Rules
 
@@ -24,8 +24,6 @@ Inspect the primary evidence available from the current session or user-supplied
 2. Recent `.qa/bugs/` records, `qa-investigate-defect` root-cause reports, `Suspect Siblings`, or `qa-release-gate` `Waiver`s.
 3. Existing `GLOSSARY.md`, `docs/adr/`, `docs/qa/context.md`, `package.json` scripts, and CI/pre-commit workflows.
 
-**Completion criterion:** All relevant session logs, checkpoints, escaped `Defect` reports, and existing harness configs are inventoried.
-
 ---
 
 ## Step 2 — Audit 6 Harness & Domain Improvement Surfaces
@@ -39,8 +37,6 @@ Load [references/retro-checklist.md](references/retro-checklist.md) and evaluate
 5. **Suite & Eval Hygiene:** Spot stale `.qa/suites/*.md` cases needing `[Deprecated]` status, redundant `E2E/UI` bloat, and escaped `Defect`s that should become permanent automated tests or `evals/` benchmark scenarios.
 6. **Agent Context & Steering Pruning:** Flag stale pointers, duplicated rules, or no-op prose in `AGENTS.md` / `CLAUDE.md` / `docs/qa/` that consume attention without changing behavior.
 
-**Completion criterion:** Every surface is checked and concrete candidates are ranked from highest leverage (preventing `S1-Blocker` / `S2-Critical` escapes) to lowest.
-
 ---
 
 ## Step 3 — Propose, Confirm & Apply Upgrades
@@ -48,5 +44,3 @@ Load [references/retro-checklist.md](references/retro-checklist.md) and evaluate
 1. Present a prioritized proposal table (`#` | `Surface` | `Root Friction` | `Proposed Change` | `Target File` | `Prevention Class`) with a clear `➡️` recommended batch.
 2. Wait for explicit human confirmation on which upgrades to apply.
 3. Apply only the confirmed edits (or emit `.qa/reports/<slug>-retro.md` when requested) and run the repo's validation/check commands to confirm zero broken configs.
-
-**Completion criterion:** Prioritized proposals presented, explicit human approval obtained before any write, and verified validation output reported for applied changes.
