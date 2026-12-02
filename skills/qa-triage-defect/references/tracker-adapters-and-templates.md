@@ -159,7 +159,7 @@ Use this structure in Mode 3 (Verify Fix & Retest), adapting prose to `Artifact 
 
 Before displaying any preview or writing to any tracker/file, scrub all payloads against this checklist:
 
-- Replace bearer tokens, JWTs, API keys, OAuth secrets, and session cookies (`Cookie`, `Set-Cookie`, `Authorization`) with `[REDACTED]`.
-- Replace database connection string credentials (`postgres://user:pass@...`), webhook signing secrets, and private keys (`-----BEGIN ... PRIVATE KEY-----`) with `[REDACTED]`.
-- Replace personal emails, phone numbers, national IDs, or payment tokens from production-like logs with synthetic placeholders (`user-a@example.test`, `[REDACTED_PII]`).
+- Replace bearer tokens, JWTs, API keys, OAuth secrets, and session cookies (`Cookie`, `Set-Cookie`, `Authorization`) with `<REDACTED>`.
+- Replace database connection string credentials (`postgres://user:pass@...`), webhook signing secrets, and private keys (`-----BEGIN ... PRIVATE KEY-----`) with `<REDACTED>`.
+- Replace personal emails, phone numbers, national IDs, or payment tokens from production-like logs with synthetic placeholders (`user-a@example.test`, `<REDACTED_PII>`).
 - Reference credentials only by pointer names from `docs/qa/context.md` (e.g., `ENV: TEST_ADMIN_TOKEN` or `.env.test` key name); never read `.env` files.

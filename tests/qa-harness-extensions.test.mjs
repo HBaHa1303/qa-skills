@@ -280,6 +280,72 @@ test('qa-ask enforces user-only budget, 8 user-only inventory, single-lane routi
   assert.match(matrixMd, /T2-G1-08[\s\S]{0,500}without executing QA work/);
 });
 
+test('qa-triage-defect, qa-unblock, and qa-retro enforce #61 user-only budgets, SSOT pointers, redaction, and reference hygiene', () => {
+  for (const name of ['qa-triage-defect', 'qa-unblock', 'qa-retro']) {
+    const skillMd = readRepoFile(`skills/${name}/SKILL.md`);
+    const openaiYaml = readRepoFile(`skills/${name}/agents/openai.yaml`);
+
+    assert.match(skillMd, /^disable-model-invocation:\s*true$/m, `${name} must be user-only`);
+    assert.match(openaiYaml, /allow_implicit_invocation:\s*false/, `${name} openai.yaml must disable implicit invocation`);
+
+    const desc = extractDescription(skillMd);
+    const words = desc.split(/\s+/).filter(Boolean);
+    assert.ok(words.length <= 18, `${name} description words (${words.length}) must be <= 18`);
+    assert.ok(desc.length <= 150, `${name} description chars (${desc.length}) must be <= 150`);
+    assert.doesNotMatch(desc, /\b(?:use when|triggers when)\b/i);
+
+    assert.ok(!skillMd.includes('**Completion criterion:**'), `${name} must prune Completion criterion footers`);
+    assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/i);
+  }
+
+  // Standardized <REDACTED> / <REDACTED_PII> in qa-triage-defect and qa-unblock
+  const triageMd = readRepoFile('skills/qa-triage-defect/SKILL.md');
+  const triageAdapters = readRepoFile('skills/qa-triage-defect/references/tracker-adapters-and-templates.md');
+  const triageSev = readRepoFile('skills/qa-triage-defect/references/severity-priority-and-states.md');
+  const unblockMd = readRepoFile('skills/qa-unblock/SKILL.md');
+  const unblockRef = readRepoFile('skills/qa-unblock/references/questionnaire-templates.md');
+
+  for (const [label, content] of [
+    ['qa-triage-defect/SKILL.md', triageMd],
+    ['qa-triage-defect/references/tracker-adapters-and-templates.md', triageAdapters],
+    ['qa-unblock/SKILL.md', unblockMd],
+    ['qa-unblock/references/questionnaire-templates.md', unblockRef],
+  ]) {
+    assert.ok(!content.includes('[REDACTED]'), `${label} must not retain [REDACTED]`);
+    assert.ok(!content.includes('[REDACTED_PII]'), `${label} must not retain [REDACTED_PII]`);
+    assert.ok(content.includes('<REDACTED>'), `${label} must use <REDACTED>`);
+  }
+  assert.ok(triageAdapters.includes('<REDACTED_PII>'), 'tracker-adapters-and-templates.md must use <REDACTED_PII>');
+
+  // Positive framing on qa-unblock recipient routing
+  assert.doesNotMatch(unblockMd, /never dump one mixed technical wall/i);
+  assert.match(unblockMd, /separating plain-language product questions for PM from `file:line` checks for Dev/i);
+
+  // Condense pure GLOSSARY.md restatement from severity-priority-and-states.md while keeping triage rules
+  assert.doesNotMatch(
+    triageSev,
+    /1\.\s*\*\*Spec Ambiguity\*\*:/,
+    'severity-priority-and-states.md must not restate all 10 GLOSSARY.md Failure Mode definitions'
+  );
+  for (const token of [
+    'S1-Blocker',
+    'S4-Minor',
+    'P0-Immediate',
+    'P3-Low',
+    'needs-repro',
+    'confirmed',
+    'ready-for-dev',
+    'duplicate',
+    'wontfix',
+    'Verified-Fixed',
+    'Reopen',
+    'Blocked',
+    'GLOSSARY.md',
+  ]) {
+    assert.ok(triageSev.includes(token), `severity-priority-and-states.md must retain "${token}"`);
+  }
+});
+
 test('qa-execute-tests enforces #59 budget, Fact-First probe, Tier-Gated auto-scope, Mode A/B Tracer-Bullet Slice, and Tier-2 sync', () => {
   const skillMd = readRepoFile('skills/qa-execute-tests/SKILL.md');
   const templateMd = readRepoFile('skills/qa-execute-tests/templates/execution-report.md');

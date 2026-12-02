@@ -180,3 +180,33 @@ test('qa-release-gate enforces missing-evidence fail-safe, 2-step Draft-then-Con
   assert.match(skillMd, /\.qa\/reports\/<slug>-release-gate\.md/);
   assert.match(templateMd, /<=\s*25/);
 });
+
+test('qa-release-gate enforces #61 SSOT pointer, user-only budget, positive framing, extracted handoff, and canonical checkpoint frontmatter', () => {
+  const skillMd = readSkillFile('SKILL.md');
+  const templateMd = readSkillFile(path.join('references', 'report-template.md'));
+
+  const descMatch = /^description:\s*(.+)$/m.exec(skillMd);
+  assert.ok(descMatch, 'SKILL.md must have single-line description');
+  const desc = descMatch[1].trim().replace(/^["']|["']$/g, '');
+  const words = desc.split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 18, `qa-release-gate description words (${words.length}) must be <= 18`);
+  assert.ok(desc.length <= 150, `qa-release-gate description chars (${desc.length}) must be <= 150`);
+  assert.doesNotMatch(desc, /\b(?:use when|triggers when)\b/i);
+
+  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/i);
+  assert.ok(!skillMd.includes('**Completion criterion:**'), 'qa-release-gate must prune Completion criterion footers');
+
+  // Positive framing on Approver while preserving hard-trap guardrails
+  assert.doesNotMatch(skillMd, /never "TBD" or "team"/i);
+  assert.match(skillMd, /reject placeholder/i);
+  assert.match(skillMd, /never assume clean status without evidence/i);
+  assert.match(skillMd, /cannot be directly waived/i);
+
+  // Extracted dedicated handoff line
+  assert.ok(skillMd.includes('(user-only: /qa-retro)'));
+
+  // Canonical checkpoint frontmatter in references/report-template.md
+  assert.ok(templateMd.includes('status: <complete | partial | blocked>'));
+  assert.ok(templateMd.includes('confidence: <high | medium | low>'));
+  assert.match(templateMd, /^## Handoff Summary$/m);
+});

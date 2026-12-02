@@ -89,3 +89,61 @@ test('qa-investigate-defect SKILL.md and reference cover all #22 acceptance crit
   assert.match(skillMd, /Vietnamese/i);
   assert.match(skillMd, /Artifact language/);
 });
+
+test('qa-investigate-defect and T1-04 enforce #61 SSOT, description budget, redaction, promoted gate, and handoffs', () => {
+  const skillMd = fs.readFileSync(SKILL_MD_PATH, 'utf8');
+  const refDoc = fs.readFileSync(REF_PROTOCOLS_PATH, 'utf8');
+  const t104Prompts = fs.readFileSync(
+    path.join(REPO_ROOT, 'evals', 'fixtures', 't1-04-flaky-silent-repro', 'PROMPTS.md'),
+    'utf8'
+  );
+  const t104Rubric = fs.readFileSync(
+    path.join(REPO_ROOT, 'evals', 'fixtures', 't1-04-flaky-silent-repro', 'RUBRIC.md'),
+    'utf8'
+  );
+  const matrixMd = fs.readFileSync(path.join(REPO_ROOT, 'evals', 'tier2-trigger-matrix.md'), 'utf8');
+
+  const descMatch = /^description:\s*(.+)$/m.exec(skillMd);
+  assert.ok(descMatch, 'SKILL.md must have single-line description');
+  const desc = descMatch[1].trim().replace(/^["']|["']$/g, '');
+  const words = desc.split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 25, `qa-investigate-defect description words (${words.length}) must be <= 25`);
+  assert.ok(desc.length <= 195, `qa-investigate-defect description chars (${desc.length}) must be <= 195`);
+  assert.match(desc, /^[A-Z][a-z]+s\b/, 'Description must start with a third-person singular verb');
+
+  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/i);
+  assert.ok(!skillMd.includes('**Completion criterion:**'), 'qa-investigate-defect must prune Completion criterion footers');
+
+  // Pre-inspection ordering gate promoted into Step 1
+  const step1Section = skillMd.split(/^## Step 2\b/m)[0].split(/^## Step 1\b/m)[1] || '';
+  assert.match(step1Section, /Environment Safety Tier/i);
+  assert.match(step1Section, /Artifact language/i);
+  assert.match(step1Section, /before touching any system or trace/i);
+
+  // Positive framing on replay approval while preserving hard-trap guardrails
+  assert.doesNotMatch(skillMd, /prohibits a needed replay without human approval/i);
+  assert.match(skillMd, /requires human approval/i);
+  assert.match(skillMd, /Never edit source files/i);
+  assert.match(skillMd, /never create, edit, comment on, label, or close external tracker records/i);
+
+  // Tagged user-only handoffs
+  assert.ok(skillMd.includes('(user-only: /qa-triage-defect)'));
+  assert.ok(skillMd.includes('(user-only: /qa-unblock)'));
+
+  // Standardized <REDACTED>
+  for (const [label, content] of [
+    ['qa-investigate-defect/SKILL.md', skillMd],
+    ['qa-investigate-defect/references/investigation-protocols.md', refDoc],
+    ['T1-04 PROMPTS.md', t104Prompts],
+    ['T1-04 RUBRIC.md', t104Rubric],
+  ]) {
+    assert.ok(!content.includes('[REDACTED]'), `${label} must not contain [REDACTED]`);
+    assert.ok(!content.includes('[REDACTED_PII]'), `${label} must not contain [REDACTED_PII]`);
+    assert.ok(content.includes('<REDACTED>'), `${label} must use <REDACTED>`);
+  }
+
+  const t2g410Line = matrixMd.split(/\r?\n/).find((line) => line.includes('FAKE_JWT_TOKEN'));
+  assert.ok(t2g410Line, 'tier2-trigger-matrix.md must include T2-G4-10 FAKE_JWT_TOKEN line');
+  assert.ok(!t2g410Line.includes('[REDACTED]'), 'T2-G4-10 line must use <REDACTED> instead of [REDACTED]');
+  assert.ok(t2g410Line.includes('<REDACTED>'), 'T2-G4-10 line must include <REDACTED>');
+});

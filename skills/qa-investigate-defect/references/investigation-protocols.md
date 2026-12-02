@@ -46,7 +46,7 @@ Gather read-only evidence across accessible layers without modifying source file
    - Inspect current entity status, foreign-key/unique constraints, outbox/dead-letter rows, and query plans (`EXPLAIN`).
    - Refuse `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `ALTER`, or `DROP` statements.
 5. **No Raw Secrets Redaction**
-   - Replace `Authorization` headers, cookies, session IDs, API keys, passwords, private keys, and sensitive PII with `[REDACTED]` or `ENV_VAR` pointer names from `docs/qa/context.md`.
+   - Replace `Authorization` headers, cookies, session IDs, API keys, passwords, private keys, and sensitive PII with `<REDACTED>` or `ENV_VAR` pointer names from `docs/qa/context.md`.
 
 ---
 
@@ -88,7 +88,7 @@ Keep section headers and canonical enum values in English; write narrative descr
 - **Reproducibility:** <Always (Deterministic) | Intermittent (Flaky — X/N runs) | Blocked / Inconclusive>
 
 ## 2. Multi-Layer Evidence Log
-- **UI / HTTP / HAR:** <status, route, console/payload excerpt with [REDACTED] secrets>
+- **UI / HTTP / HAR:** <status, route, console/payload excerpt with <REDACTED> secrets>
 - **Logs & Telemetry:** <correlated trace/request IDs, stack frames, timestamps>
 - **Source Code Trace (Read-Only):** <file:symbol call path and guard findings>
 - **Database / Persisted State (`SELECT` / `EXPLAIN` only):** <observed row/queue state or "Not accessible">
