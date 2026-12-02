@@ -1,63 +1,47 @@
 ---
 name: qa-execute-tests
-description: Executes test suites, exploratory charters, and red repro loops, and authors or hardens automated tests against False-Confidence Test gaps under Environment Safety Tier guardrails.
+description: Executes test suites, EXP-* charters, and tight red Repro loops, and hardens tests against False-Confidence Test gaps under Environment Safety Tier guardrails.
 ---
 
 # QA Execute Tests
 
-Close the active verification loop: execute automated suites or `EXP-<AREA>-NNN` exploratory charters, build tight red-capable `Repro` loops, and author or harden real automated tests against `GAP-*` and `False-Confidence Test` (`FC-*`) findings without modifying application production code.
+Close the active verification loop: execute automated suites or `EXP-<AREA>-NNN` exploratory charters, build tight red-capable `Repro` loops, and author or harden automated tests against `GAP-*` and `False-Confidence Test` (`FC-*`) findings on test artifacts only.
 
-## Guardrails, Safety & Language Rules
+## Guardrails, Contract & Language Rules
 
-1. **Test-Only Write Boundary:** Author or modify **only** test files, test fixtures, and `.qa/reports/<slug>-execution.md`. Leave application production code, schemas, migrations, and external trackers untouched; when execution uncovers a `Defect`, record the `Repro` and hand off to `qa-investigate-defect` or `qa-triage-defect`.
-2. **`Environment Safety Tier` Default (`read-only`):** Load `docs/qa/context.md` if present. When `docs/qa/context.md` is absent or the target tier is unconfirmed, default `Environment Safety Tier` to **`read-only`**: run only passive read checks or purely in-memory/isolated unit tests that touch zero shared or live state. Permit full seed and mutating checks on `safe-to-mutate` targets, require **explicit human confirmation** before running mutating API/UI probes, seed commands, or concurrency loops on `shared-caution` targets, and block mutating checks on `read-only` targets.
-3. **`No Raw Secrets Rule`:** Reference credential pointers (`ENV_VAR`, `.env.test` key, vault path) from `docs/qa/context.md`. Never read raw `.env` secrets or echo literal tokens, passwords, or session cookies (`[REDACTED]`).
-4. **Bilingual Policy:** Converse in the user's prompt language (**English or Vietnamese**). Follow `Artifact language` in `docs/qa/context.md` when persisting `.qa/reports/<slug>-execution.md`, keeping schema keys, `GLOSSARY.md` terms, `Failure Mode` names, `Test Oracle` tags (`[UI/API]`, `[DB/State]`, `[Side-Effects]`), and verdict labels (`Pass`, `Fail`, `Blocked`, `Hardened-Verified`) in English.
-
----
-
-## Step 1 — Intake Target, Mode & Safety Gate
-
-1. **Resolve mode from input** (one or more may apply):
-   - **Mode A — Automate / Harden Tests:** Consumes `FC-*` / `GAP-*` from `qa-audit-coverage`, `TC-*` from `.qa/suites/<slug>.md`, or `Automated-Only (Dev)` items from `qa-plan-tests`.
-   - **Mode B — Execute Suites & Exploratory Charters:** Runs existing automated test suites or `EXP-<AREA>-NNN` charters (API/CLI/browser/UI) against a target environment.
-   - **Mode C — Tight Red `Repro` Loop:** Turns a `qa-investigate-defect` hypothesis or failure report into the fastest deterministic red-capable command (failing test, HTTP script, trace replay, or `X/N` flake loop).
-2. **Load `docs/qa/context.md` & `GLOSSARY.md` (summary-first for upstream `.qa/reports/<slug>-*.md`):** Confirm `Environment Safety Tier`, test runner command, seed/cleanup rules, and external side-effect mocks/sandboxes.
-3. **Gate mutating runs:** If a live/shared target is `read-only` or unconfirmed `shared-caution`, pause for explicit confirmation before executing state-mutating probes or concurrency stress loops.
-
-**Completion criterion:** Mode, target items, `Environment Safety Tier`, test runner/command, and safety approval status are locked.
+1. **Shared Contract:** Follow `docs/qa-harness-contract.md` (if present) for `Environment Safety Tier` defaults, `No Raw Secrets Rule`, `Mocking Boundary Rule`, `Tracer-Bullet Slice`, and `Artifact language` policy; use canonical `GLOSSARY.md` terms (if present).
+2. **Test-Only Write Boundary:** Author or modify **only** test files, test fixtures, and `.qa/reports/<slug>-execution.md`, leaving application production code, schemas, migrations, and external trackers untouched; hand off discovered `Defect`s to `qa-investigate-defect` or `(user-only: /qa-triage-defect)`.
+3. **`Environment Safety Tier` Default (`read-only`):** Run only passive read checks or isolated in-memory unit tests whenever `docs/qa/context.md` is absent or the target tier is unconfirmed; permit seeding/mutations on `safe-to-mutate`, require explicit human confirmation before mutating probes on `shared-caution`, and block mutations on `read-only` targets.
+4. **`No Raw Secrets Rule`:** Reference credential pointers (`ENV_VAR`, `.env.test` key, vault path) from `docs/qa/context.md` or `.env.example`, masking any accidental literal secret as `<REDACTED>` (never read `.env` or echo raw tokens, passwords, or cookies).
+5. **Bilingual Policy:** Converse in the user's prompt language (**English or Vietnamese**) and honor `Artifact language` in `docs/qa/context.md` when persisting `.qa/reports/<slug>-execution.md`, keeping schema keys, `GLOSSARY.md` terms, `Failure Mode` names, `Test Oracle` tags (`[UI/API]`, `[DB/State]`, `[Side-Effects]`), and verdicts (`Pass`, `Fail`, `Blocked`, `Hardened-Verified`) in English.
 
 ---
 
-## Step 2 — Execute or Author Under Strict `Test Oracle` & Mocking Rules
+## Step 1 — Fact-First Discovery, Tier-Gated Auto-Scope & Mode Intake
 
-Load [references/execution-and-hardening-protocols.md](references/execution-and-hardening-protocols.md) before authoring tests or running exploratory/repro loops:
-
-1. **For Mode A (Automate / Harden Tests):**
-   - **Enforce the `Mocking Boundary Rule`:** Mock only external non-idempotent third-party side effects (payments, email/SMS, webhooks). Exercise real validation guards, state transitions, authz checks, and persistence/DB seams rather than stubbing them.
-   - **Encode multi-layer `Test Oracle`s:** Assert `[UI/API]` status/payload/rendered state, `[DB/State]` persisted rows/transitions, and `[Side-Effects]` (including observability logs or absence of unintended mutations).
-   - **Verify genuine failure sensitivity (Red-before-Green):** When adding an automated `GAP-*` or `TC-*` test, watch it fail against missing behavior or verify via an isolated temporary/mental fault check that an assertion actually breaks when the invariant fails—never ship a tautological `False-Confidence Test`.
-   - **Pin determinism:** Freeze clocks/timezones, seed PRNGs, isolate test data prefixes, and tear down created state cleanly.
-2. **For Mode B (Execute Suites & `EXP-<AREA>-NNN` Charters):**
-   - Run the exact scoped suite command or walk each charter's `Mission` and `Heuristics / Probes` (including UI/a11y keyboard navigation, browser refresh/back, and boundary inputs permitted by the active tier).
-   - Capture deterministic `Repro` steps and redacted logs/HTTP status/DB evidence for every failure.
-3. **For Mode C (Tight Red `Repro` Loop):**
-   - Construct the shortest deterministic command that turns red on the exact reported symptom (`Always (Deterministic)` or measured `Intermittent (Flaky — X/N runs)`). Clean up temporary debug probes (`[DEBUG-*]`) before finishing.
-
-**Completion criterion:** Every targeted test/charter/repro loop has executed with verified output, zero production code edits, and zero uncleaned state or raw secrets.
+1. **Resolve mode:** **Mode A** (Automate / Harden `FC-*`, `GAP-*`, `TC-*`, or `Automated-Only (Dev)` items), **Mode B** (Execute suites or `EXP-<AREA>-NNN` charters), or **Mode C** (Tight red `Repro` loop).
+2. **Fact-First workspace reconnaissance:** Inspect `docs/qa/context.md` (`Default Target Environment` defaulting to `auto-safest`, `Default Priority Focus` defaulting to `P0-first`, ignoring `<...>` placeholder rows), `GLOSSARY.md`, upstream `.qa/reports/<slug>-*` (`## Handoff Summary`, `Recommended Execution Focus`, `Tracer-Bullet Slice`), public configs (`package.json`, test runner configs, `docker-compose*`, `.env.example`/`.env.test.example` key names, auth-state pointer existence), and `git status`. Probe `local` (or an explicit user-named URL) via passive HTTP `HEAD`/`GET` or TCP check before deciding; leave `staging` and `production` unprobed unless explicitly requested.
+3. **Tier-Gated Auto-Scope & `➡️` Recommendation:**
+   - **Execute directly** when facts confirm a valid, reachable `safe-to-mutate` target, isolated/in-memory unit tests, or passive `read-only` `@smoke` checks.
+   - **Pause with a concrete `➡️` recommendation** only when: (a) target is `shared-caution` needing mutation or seeding, (b) multiple valid targets tie without a `Default Target Environment` winner (or `local` is down while `staging` is configured), or (c) `docs/qa/context.md` is absent/`<...>`-only and mutating checks are requested (applying zero-config `read-only` fallback plus a non-blocking `/setup-qa-skills` cue).
+   - **Batch / unattended runs:** Execute safe `read-only` or isolated checks and mark unconfirmed mutating checks `Blocked — requires explicit confirmation on shared-caution` (emitting `status: blocked` in the checkpoint if nothing safe can run).
 
 ---
 
-## Step 3 — Report Execution Evidence & Optional Checkpoint
+## Step 2 — Execute or Author via `Tracer-Bullet Slice` & `Test Oracle` Rules
 
-Load [templates/execution-report.md](templates/execution-report.md) and present the 5-section report in chat:
+Read [references/execution-and-hardening-protocols.md](references/execution-and-hardening-protocols.md) before authoring tests, probing environments, or running exploratory/repro loops:
 
-1. **Execution Summary & `Environment Safety Tier`** (run commands, pass/fail/blocked counts, `Hardened-Verified` count)
-2. **Automated Tests Authored / Hardened** (`file:line`, linked `TC-*`/`FC-*`/`GAP-*`, `Test Oracle` layers verified, Red-before-Green confirmation)
-3. **Suite & Exploratory Charter Results (`EXP-*`)** (per-charter findings, UI/a11y/scalability/telemetry signals observed)
-4. **Failures & Deterministic `Repro` Handoffs** (redacted evidence, candidate `Failure Mode`, cue to `qa-investigate-defect` or `qa-triage-defect`)
-5. **Cleanup, Remaining Gaps & Gate Readiness**
+1. **Mode A (Automate / Harden via 1 `Tracer-Bullet Slice`):**
+   - Confirm integration seams upfront if not already locked by plan or context. Enforce the `Mocking Boundary Rule` (mock only external non-idempotent third-party side effects; exercise real guards, transitions, authz, and persistence seams) and encode multi-layer `Test Oracle`s (`[UI/API]`, `[DB/State]`, `[Side-Effects]`; use read-after-write checks in black-box runs and mark hidden internal DB state `[Unobserved - black-box]`).
+   - Author and run **Red-before-Green** on **1 primary `P0` `Tracer-Bullet Slice`** end-to-end (with isolated fixture, teardown, and deterministic clock/PRNG), then **stop at 1 verified slice** and recommend expanding remaining slices unless single-pass bulk continuation was explicitly instructed. On `shared-caution`, confirm, isolate prefix (e.g., `QATEST_`), and verify teardown in that 1st slice before expanding; on `read-only`, limit Mode A to isolated/in-memory tests and mark live mutations `Blocked — requires safe-to-mutate/sandbox env`.
+2. **Mode B (Execute Suites & `EXP-<AREA>-NNN` Charters):** Run 1 lightweight `P0` smoke/tracer preflight probe first (unless running a single pre-scoped suite command) to verify connectivity, auth pointer, and teardown before running the rest of the suite or charters (`read-only` allows passive `GET`/smoke reads only; mark blocked mutations `Blocked — requires safe-to-mutate/sandbox env`).
+3. **Mode C (Tight Red `Repro` Loop):** Run the fastest deterministic command that reproduces the symptom (`Always (Deterministic)` or `Intermittent (Flaky — X/N runs)`) and remove temporary debug probes (`[DEBUG-*]`) before finishing.
 
-Persist `.qa/reports/<slug>-execution.md` (with checkpoint YAML frontmatter `skill: qa-execute-tests`, `stage: execution`, and `<= 25`-line `## Handoff Summary`) **only** when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested.
+---
 
-**Completion criterion:** All executed commands and results reflect directly observed tool output with zero fabricated metrics, zero production edits, and clean teardown.
+## Step 3 — Report Observed Evidence & Optional Checkpoint
+
+Read [templates/execution-report.md](templates/execution-report.md) before formatting output and present the 5-section report in chat strictly from observed tool output (`Execution Summary & Environment Safety Tier` incl. `Tracer-Bullet Slice` status, `Automated Tests Authored / Hardened` with `Hardened-Verified` count, `Suite & Exploratory Charter Results`, `Failures & Deterministic Repro Handoffs`, `Cleanup, Remaining Gaps & Gate Readiness`), noting `(user-only: /qa-release-gate)` when ready for release evaluation.
+
+Persist `.qa/reports/<slug>-execution.md` (with checkpoint YAML frontmatter `skill: qa-execute-tests`, `stage: execution`, and `<= 25`-line `## Handoff Summary`) only when chaining `.qa/reports/<slug>-*` checkpoints or explicitly requested.
