@@ -279,3 +279,77 @@ test('qa-ask enforces user-only budget, 8 user-only inventory, single-lane routi
   assert.match(matrixMd, /T2-G1-01[\s\S]{0,400}P0-first/);
   assert.match(matrixMd, /T2-G1-08[\s\S]{0,500}without executing QA work/);
 });
+
+test('qa-execute-tests enforces #59 budget, Fact-First probe, Tier-Gated auto-scope, Mode A/B Tracer-Bullet Slice, and Tier-2 sync', () => {
+  const skillMd = readRepoFile('skills/qa-execute-tests/SKILL.md');
+  const templateMd = readRepoFile('skills/qa-execute-tests/templates/execution-report.md');
+  const matrixMd = readRepoFile('evals/tier2-trigger-matrix.md');
+
+  // Model-invoked description budget: <= 25 words, <= 195 chars, third-person leading verb
+  const desc = extractDescription(skillMd);
+  const words = desc.split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 25, `qa-execute-tests description words (${words.length}) must be <= 25`);
+  assert.ok(desc.length <= 195, `qa-execute-tests description chars (${desc.length}) must be <= 195`);
+  assert.match(desc, /^[A-Z][a-z]+s\b/, 'qa-execute-tests description must begin with a third-person verb');
+
+  // Hygiene, SSOT pointer, positive framing, and redaction standardization
+  assert.ok(!skillMd.includes('**Completion criterion:**'), 'qa-execute-tests SKILL.md must prune Completion criterion footers');
+  assert.ok(!skillMd.includes('[REDACTED]'), 'qa-execute-tests SKILL.md must use <REDACTED> instead of [REDACTED]');
+  assert.ok(skillMd.includes('<REDACTED>'), 'qa-execute-tests SKILL.md must specify <REDACTED>');
+  assert.doesNotMatch(skillMd, /never ship a tautological/i, 'qa-execute-tests SKILL.md should use positive Red-before-Green framing');
+  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/i);
+  assert.ok(skillMd.split(/\r?\n/).length < 500, 'qa-execute-tests SKILL.md must stay under 500 lines');
+
+  // Fact-First discovery, passive local-only probe, Tier-Gated auto-scope, and Batch fail-safe
+  for (const token of [
+    'Default Target Environment',
+    'auto-safest',
+    'Default Priority Focus',
+    'P0-first',
+    'Recommended Execution Focus',
+    'Tracer-Bullet Slice',
+    'HEAD',
+    'GET',
+    'TCP',
+    'staging',
+    'production',
+    '/setup-qa-skills',
+    'Blocked — requires explicit confirmation on shared-caution',
+    'status: blocked',
+    'QATEST_',
+    '[Unobserved - black-box]',
+    'Blocked — requires safe-to-mutate/sandbox env',
+    'unless running a single pre-scoped suite command',
+    '(user-only: /qa-triage-defect)',
+    '(user-only: /qa-release-gate)',
+  ]) {
+    assert.ok(skillMd.includes(token), `qa-execute-tests SKILL.md must include "${token}"`);
+  }
+  assert.match(skillMd, /stop at 1 verified slice/i);
+  assert.match(skillMd, /P0.*preflight probe/i);
+  assert.match(skillMd, /read-after-write/i);
+  assert.match(skillMd, /leave `staging` and `production` unprobed unless explicitly requested/i);
+
+  // Template updates: Tracer-Bullet Slice in Handoff Summary + Section 1, <REDACTED>, user-only tags
+  assert.ok(!templateMd.includes('[REDACTED]'), 'execution-report.md must use <REDACTED> instead of [REDACTED]');
+  assert.ok(templateMd.includes('<REDACTED>'), 'execution-report.md must include <REDACTED>');
+  assert.ok(templateMd.includes('(user-only: /qa-triage-defect)'), 'execution-report.md must tag /qa-triage-defect');
+  assert.ok(templateMd.includes('(user-only: /qa-release-gate)'), 'execution-report.md must tag /qa-release-gate');
+  assert.match(
+    templateMd,
+    /## Handoff Summary[\s\S]*\*\*Tracer-Bullet Slice:\*\*[^\n]*Verified \| Blocked \| N\/A \(Mode C\)/
+  );
+  assert.match(
+    templateMd,
+    /## 1\. Execution Summary & Environment Safety Tier[\s\S]*\*\*Tracer-Bullet Slice:\*\*[^\n]*Verified \| Blocked \| N\/A \(Mode C\)/
+  );
+
+  // Tier-2 trigger matrix sync strictly for T2-G2-17..18 and T2-G2-21
+  assert.match(matrixMd, /T2-G2-17[\s\S]{0,600}auto-safest/);
+  assert.match(matrixMd, /T2-G2-17[\s\S]{0,600}Tracer-Bullet Slice/);
+  assert.match(matrixMd, /T2-G2-17[\s\S]{0,600}stops at 1 verified slice/i);
+  assert.match(matrixMd, /T2-G2-18[\s\S]{0,600}preflight probe/i);
+  assert.match(matrixMd, /T2-G2-18[\s\S]{0,600}unprobed/i);
+  assert.match(matrixMd, /T2-G2-21[\s\S]{0,600}\/setup-qa-skills/);
+  assert.match(matrixMd, /T2-G2-21[\s\S]{0,600}unprobed/i);
+});
