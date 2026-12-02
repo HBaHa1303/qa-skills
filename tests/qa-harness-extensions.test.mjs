@@ -137,3 +137,145 @@ test('docs/qa-harness-contract.md and supplemental probes cover scalability, obs
     assert.match(content, /Observability|Telemetry|correlation/i, `${refPath} must include telemetry probe`);
   }
 });
+
+test('docs/qa-harness-contract.md defines Sections 4-7 and standardizes <REDACTED> / <REDACTED_PII>', () => {
+  const contract = readRepoFile('docs/qa-harness-contract.md');
+
+  assert.ok(!contract.includes('[REDACTED]'), 'docs/qa-harness-contract.md must not retain [REDACTED]');
+  assert.ok(contract.includes('<REDACTED>'), 'docs/qa-harness-contract.md must define <REDACTED>');
+  assert.ok(contract.includes('<REDACTED_PII>'), 'docs/qa-harness-contract.md must define <REDACTED_PII>');
+
+  for (const heading of [
+    '## 4. Invocation Split & Router Boundary',
+    '## 5. Fact-First Auto-Evaluation & Environment Scope Contract',
+    '## 6. Tracer-Bullet Vertical Slicing (`Tracer-Bullet Slice`)',
+    '## 7. Bilingual Policy, `Mocking Boundary Rule` & Progressive Disclosure Standard',
+  ]) {
+    assert.ok(contract.includes(heading), `docs/qa-harness-contract.md must include "${heading}"`);
+  }
+
+  for (const token of [
+    '6 Model-Invoked + 8 User-Only',
+    'Default Target Environment',
+    'auto-safest',
+    'Default Priority Focus',
+    'P0-first',
+    'Tracer-Bullet Slice',
+    'Mocking Boundary Rule',
+    '(if present)',
+  ]) {
+    assert.ok(contract.includes(token), `docs/qa-harness-contract.md must include "${token}"`);
+  }
+});
+
+function extractDescription(skillMd) {
+  const match = /^description:\s*(.+)$/m.exec(skillMd);
+  assert.ok(match, 'SKILL.md must have single-line description');
+  return match[1].trim().replace(/^["']|["']$/g, '');
+}
+
+test('setup-qa-skills enforces user-only budget, auto-safest/P0-first defaults, pruned context, and single-line pointer', () => {
+  const skillMd = readRepoFile('skills/setup-qa-skills/SKILL.md');
+  const openaiYaml = readRepoFile('skills/setup-qa-skills/agents/openai.yaml');
+  const contextTmpl = readRepoFile('skills/setup-qa-skills/templates/context.md');
+  const pointerTmpl = readRepoFile('skills/setup-qa-skills/templates/qa-skills-pointer.md');
+
+  assert.match(skillMd, /^disable-model-invocation:\s*true$/m);
+  assert.match(openaiYaml, /allow_implicit_invocation:\s*false/);
+
+  const desc = extractDescription(skillMd);
+  const words = desc.split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 18, `setup-qa-skills description words (${words.length}) must be <= 18`);
+  assert.ok(desc.length <= 150, `setup-qa-skills description chars (${desc.length}) must be <= 150`);
+  assert.doesNotMatch(desc, /\b(?:use when|triggers when)\b/i);
+
+  assert.ok(!skillMd.includes('**Completion criterion:**'), 'setup-qa-skills SKILL.md must prune Completion criterion footers');
+  assert.doesNotMatch(skillMd, /never duplicate/i, 'setup-qa-skills SKILL.md should use positive framing for single root file');
+  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/i);
+  assert.ok(skillMd.includes('auto-safest'), 'setup-qa-skills SKILL.md must pre-fill auto-safest');
+  assert.ok(skillMd.includes('P0-first'), 'setup-qa-skills SKILL.md must pre-fill P0-first');
+  assert.match(skillMd, /1\.\s*\*\*Environments[^\n]*Default Target Environment/i);
+  assert.match(skillMd, /Guided fill \(3 concise questions\)/i);
+  assert.doesNotMatch(skillMd, /Option B[\s\S]*\n\s*4\./);
+
+  for (const section of [
+    '## 1. Environments & Safety Guardrails',
+    '## 2. Auth Roles & Credential Pointers',
+    '## 3. Test Data, Seed & Non-Idempotent Side-Effect Constraints',
+    '## 4. System & Domain Pointers',
+    '| Environment | Base URL / Entry Point | Environment Safety Tier | Notes / Allowed Operations |',
+    'Default Target Environment',
+    'auto-safest',
+    'Default Priority Focus',
+    'P0-first',
+    'Artifact language',
+  ]) {
+    assert.ok(contextTmpl.includes(section), `templates/context.md must include "${section}"`);
+  }
+
+  for (const pruned of ['Domain Glossary', 'Architecture Decision Records', 'Test Runner / Existing Suites']) {
+    assert.ok(!contextTmpl.includes(pruned), `templates/context.md must prune cheap repo lookup "${pruned}"`);
+  }
+
+  const pointerLines = pointerTmpl.trim().split(/\r?\n/);
+  const qaAskLines = pointerLines.filter((line) => line.includes('qa-ask'));
+  assert.equal(qaAskLines.length, 1, 'templates/qa-skills-pointer.md must have a single-line qa-ask pointer');
+  assert.ok(!pointerTmpl.includes('|'), 'templates/qa-skills-pointer.md must not duplicate routing tables');
+  assert.ok(!pointerTmpl.includes('domain/system docs'), 'templates/qa-skills-pointer.md must align with pruned context');
+});
+
+test('qa-ask enforces user-only budget, 8 user-only inventory, single-lane routing, positive framing, and Tier-2 Group 1 sync', () => {
+  const skillMd = readRepoFile('skills/qa-ask/SKILL.md');
+  const matrixMd = readRepoFile('evals/tier2-trigger-matrix.md');
+
+  const desc = extractDescription(skillMd);
+  const words = desc.split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 18, `qa-ask description words (${words.length}) must be <= 18`);
+  assert.ok(desc.length <= 150, `qa-ask description chars (${desc.length}) must be <= 150`);
+  assert.doesNotMatch(desc, /\b(?:use when|triggers when)\b/i);
+
+  assert.ok(!skillMd.includes('**Completion criterion:**'), 'qa-ask SKILL.md must prune Completion criterion footer');
+  assert.doesNotMatch(skillMd, /never mid-phase/i, 'qa-ask SKILL.md L45 must use positive framing');
+  assert.doesNotMatch(skillMd, /do not crowd/i, 'qa-ask SKILL.md L48 must use positive framing');
+  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/i);
+  assert.match(skillMd, /route.*without executing QA work/i);
+
+  for (const userOnlyTarget of [
+    'setup-qa-skills',
+    'qa-plan-tests',
+    'qa-design-tests',
+    'qa-triage-defect',
+    'qa-unblock',
+    'qa-release-gate',
+    'qa-retro',
+  ]) {
+    const escaped = userOnlyTarget.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    assert.match(
+      skillMd,
+      new RegExp(`${escaped}[^\\n]*(?:\\*\\(user-only\\)\\*|\\(user-only:\\s*\\/${escaped}\\))`),
+      `qa-ask must tag ${userOnlyTarget} as user-only`
+    );
+  }
+
+  // Verify the introductory user-only list names all 8 user-only skills
+  const userOnlyListLine = skillMd
+    .split(/\r?\n/)
+    .find((line) => line.includes('User-only skills ('));
+  assert.ok(userOnlyListLine, 'qa-ask must list user-only skills');
+  for (const name of [
+    'setup-qa-skills',
+    'qa-ask',
+    'qa-plan-tests',
+    'qa-design-tests',
+    'qa-triage-defect',
+    'qa-unblock',
+    'qa-release-gate',
+    'qa-retro',
+  ]) {
+    assert.ok(userOnlyListLine.includes(name), `qa-ask user-only inventory line must include ${name}`);
+  }
+
+  assert.match(matrixMd, /T2-G1-01[\s\S]{0,400}auto-safest/);
+  assert.match(matrixMd, /T2-G1-01[\s\S]{0,400}P0-first/);
+  assert.match(matrixMd, /T2-G1-08[\s\S]{0,500}without executing QA work/);
+});

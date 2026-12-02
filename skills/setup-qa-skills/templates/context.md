@@ -13,6 +13,9 @@ Mandatory **Environment Safety Tier** per entry:
 | `staging` | `<https://staging.example.com>` | `<shared-caution>` | `<e.g., ask before running destructive flows>` |
 | `production` | `<https://app.example.com>` | `<read-only>` | `<read-only smoke/log inspection only>` |
 
+- **Default Target Environment:** `auto-safest` *(Options: `auto-safest` | `local` | `staging` | `production`; `auto-safest` picks the highest-precedence configured non-`<...>` target in order `safe-to-mutate` -> `shared-caution` -> `read-only` smoke.)*
+- **Default Priority Focus:** `P0-first` *(Options: `P0-first` | `full`; `P0-first` prioritizes `P0` / `Tracer-Bullet Slice` paths first before `P1`–`P3` expansion.)*
+
 ## 2. Auth Roles & Credential Pointers
 
 **No Raw Secrets Rule:** Record ONLY pointer names or locations (`ENV_VAR`, `.env.test` key, secret-manager/vault path). Never commit or paste passwords, API keys, bearer tokens, session cookies, or private keys here.
@@ -35,9 +38,6 @@ Mandatory **Environment Safety Tier** per entry:
 ## 4. System & Domain Pointers
 
 - **Artifact language:** `<en | vi>` *(Language for written `Defect` reports and test case descriptions; schema keys and canonical enums remain in English.)*
-- **Domain Glossary:** `<GLOSSARY.md | GLOSSARY-MAP.md | undocumented — infer from code>`
-- **Architecture Decision Records (ADRs):** `<docs/adr/ | undocumented — infer from code>`
-- **API / Contract Specs:** `<path/to/openapi.yaml | schema.graphql | undocumented — infer from code>`
-- **Database Schema / Migrations:** `<path/to/schema.sql or prisma/schema.prisma | undocumented — infer from code>`
-- **Test Runner / Existing Suites:** `<e.g., npm test / playwright.config.ts | none>`
+- **API / Contract Specs (non-standard or external):** `<path/to/openapi.yaml | schema.graphql | none>`
+- **Database Schema / Migrations (non-standard or external):** `<path/to/schema.sql or prisma/schema.prisma | none>`
 - **Observability / Logs & Telemetry:** `<e.g., logs/app.log, OpenTelemetry / Sentry / Datadog query pointer | none>`
