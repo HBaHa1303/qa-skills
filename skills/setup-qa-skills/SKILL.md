@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Setup QA Skills
 
-Idempotently onboard `qa-skills` into a repository by scanning existing agent and project conventions, configuring standalone or reference-first QA adapters under `docs/qa/`, adding a minimal `## QA skills` pointer to one root agent file, and setting `.qa/` versioning preferences.
+Idempotently onboard `qa-skills` into a repository by scanning existing agent and project conventions, configuring standalone or reference-first QA adapters under `docs/qa/`, adding a minimal `## QA skills` pointer to one root agent file, and setting `.qa/` versioning preferences. Follow `docs/qa-harness-contract.md` (if present) for shared safety defaults and `Environment Safety Tier` conventions.
 
 ## Language & Terminology Rules
 
@@ -25,8 +25,6 @@ Inspect the workspace silently before asking any question. Read filenames, headi
 4. **Git & tracker signals:** Check `.gitignore` for `.qa/` and run `git remote -v` (if inside a git repo) to infer host (`github` / `gitlab`) and `<owner>/<repo>`.
 5. **Project & environment templates:** Check `package.json` scripts/test configs, OpenAPI/DB schema paths, and environment template filenames (`.env.example`, `.env.test.example`) for key names only. Enforce the **No Raw Secrets Rule**: never read `.env` or secret values.
 
-**Completion criterion:** All 5 scan areas checked and translated into scan-derived defaults before prompting the user.
-
 ---
 
 ## Step 1 — Core Configuration (One Bundled Round)
@@ -35,7 +33,7 @@ Present a brief summary of what Step 0 detected, then ask **one** bundled round 
 
 1. **Target root agent file (`## QA skills` pointer):**
    - If exactly one of `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md` exists, default to updating that file.
-   - If multiple exist, ask which **single** file to update (never duplicate `## QA skills` across multiple root files unless the user explicitly asks).
+   - If multiple exist, ask which **single** file to update and write `## QA skills` to that one file only (unless the user explicitly asks for more).
    - If none exists, recommend creating `AGENTS.md` (or let the user pick `CLAUDE.md` or `GEMINI.md` — create only one).
 2. **Tracker adapter (`docs/qa/bug-tracker.md`):**
    - Choose preset: `GitHub`, `GitLab`, `Jira`, `Linear`, or `Local Markdown`.
@@ -48,23 +46,19 @@ Present a brief summary of what Step 0 detected, then ask **one** bundled round 
    - **Commit `.qa/`** (shared team store for `.qa/suites/`, `.qa/reports/`, `.qa/bugs/`), OR
    - **Ignore `.qa/`** (append `.qa/` to `.gitignore` as a personal scratchpad).
 
-**Completion criterion:** All 4 choices are confirmed or accepted at their scan-derived defaults.
-
 ---
 
 ## Step 2 — Environment Context (`docs/qa/context.md`)
 
 Offer the user two paths for `docs/qa/context.md`:
 
-- **Option A — Quick skeleton:** Populate [templates/context.md](templates/context.md) using scan-discovered `Artifact language` and system/domain pointers (`GLOSSARY.md`, `docs/adr/`, API/DB paths, or `undocumented — infer from code`), leaving commented placeholders for environments, auth pointers, and seed rules.
+- **Option A — Quick skeleton:** Populate [templates/context.md](templates/context.md) with `Default Target Environment: auto-safest`, `Default Priority Focus: P0-first`, scan-discovered `Artifact language`, and any non-discoverable API/DB/telemetry pointers, leaving `<...>` placeholders for unconfigured environments, auth pointers, and seed rules.
 - **Option B — Guided fill (3 concise questions):**
-  1. **Environments & `Environment Safety Tier`:** List each environment URL or entry point and assign its mandatory tier (`safe-to-mutate`, `shared-caution`, or `read-only`).
+  1. **Environments, `Environment Safety Tier` & `Default Target Environment`:** List each environment URL or entry point with its mandatory tier (`safe-to-mutate`, `shared-caution`, or `read-only`), and confirm `Default Target Environment` (`auto-safest` default) and `Default Priority Focus` (`P0-first` default).
   2. **Auth roles & credential pointers:** List role names and pointer locations (`ENV_VAR` names, `.env.test` key names, or vault paths). Enforce the **No Raw Secrets Rule**: if the user pastes a literal token, password, or secret key, reject it from file output and store only a named pointer placeholder.
   3. **Test data, seed & non-idempotent side-effect constraints:** Record seed/reset commands, fixture constraints, and external side effects (payments, email/SMS, webhooks) that must be mocked or blocked.
 
 Load [templates/context.md](templates/context.md) before preparing the `docs/qa/context.md` draft.
-
-**Completion criterion:** All 4 sections of `docs/qa/context.md` (Environments, Auth Roles, Seed/Side-Effect Constraints, System & Domain Pointers including `Artifact language`) are drafted cleanly with zero raw secrets.
 
 ---
 
@@ -86,8 +80,6 @@ Before creating or modifying any file, load the needed templates and display the
 | `.gitignore` | Create only if `.qa/` ignore chosen | Append `.qa/` only if `.qa/` ignore chosen and no matching rule already exists |
 
 Show a preview table (`Target Path` | `Planned Action` | `Summary of Changes`) plus the exact diff/content summary, and **wait for explicit user confirmation** before writing.
-
-**Completion criterion:** Full change preview shown and explicit user confirmation received (or adjusted per user feedback).
 
 ---
 

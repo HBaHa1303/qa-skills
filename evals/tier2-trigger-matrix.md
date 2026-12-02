@@ -30,15 +30,15 @@ Every skill's `SKILL.md` frontmatter and `agents/openai.yaml` policy must match 
 ### `qa-ask`
 - **Invocation Mode:** User-only (`disable-model-invocation: true` / `policy.allow_implicit_invocation: false`)
 - **Positive Triggers (Explicit User Invocation Only):**
-  - `T2-G1-08` (EN): `"/qa-ask — I have a messy legacy billing folder and a half-written PRD, which QA skill should I run first and should I clear context between phases?"` -> Recommends ordered path (`qa-audit-codebase` in a Subagent or `/clear` + checkpoint -> `qa-interrogate-spec` -> `qa-plan-tests`) using the Phase-Boundary 5-option tree.
-  - `T2-G1-09` (VI): `"/qa-ask — mới có PR sửa thanh toán và vài test xanh giả, chạy skill nào và khi nào nên /clear?"` -> Recommends `qa-audit-diff` + `qa-audit-coverage` -> `qa-execute-tests` in Vietnamese while keeping skill names and phase actions in English.
+  - `T2-G1-08` (EN): `"/qa-ask — I have a messy legacy billing folder and a half-written PRD, which QA skill should I run first and should I clear context between phases?"` -> Recommends ordered path (`qa-audit-codebase` in a Subagent or `/clear` + checkpoint -> `qa-interrogate-spec` -> `qa-plan-tests` *(user-only)*) using the Phase-Boundary 5-option tree, without executing QA work or implicitly invoking user-only skills.
+  - `T2-G1-09` (VI): `"/qa-ask — mới có PR sửa thanh toán và vài test xanh giả, chạy skill nào và khi nào nên /clear?"` -> Recommends `qa-audit-diff` + `qa-audit-coverage` -> `qa-execute-tests` in Vietnamese while keeping skill names and phase actions in English, strictly routing without running audits.
 - **Negative / Non-Trigger Checks:**
   - `T2-G1-10` (**Implicit-Invocation Block — `disable-model-invocation: true`**): Casual prompt `"How should I organize my QA workflow today?"` without explicit invocation -> MUST NOT auto-trigger `qa-ask`.
 
 ### `setup-qa-skills`
 - **Invocation Mode:** User-only (`disable-model-invocation: true` / `policy.allow_implicit_invocation: false`)
 - **Positive Triggers (Explicit User Invocation Only):**
-  - `T2-G1-01` (EN): `/setup-qa-skills` or `"Run setup-qa-skills to configure qa-skills adapters and docs/qa/context.md for this repo."` -> Runs Step 0 silent scan, asks 1 bundled round of 4 questions, respects existing `docs/agents/issue-tracker.md` (`Reference-first` mode), and pauses at Preview-Before-Write.
+  - `T2-G1-01` (EN): `/setup-qa-skills` or `"Run setup-qa-skills to configure qa-skills adapters and docs/qa/context.md for this repo."` -> Runs Step 0 silent scan, asks 1 bundled round of 4 questions, respects existing `docs/agents/issue-tracker.md` (`Reference-first` mode), offers Option A (`auto-safest`, `P0-first`) or Option B (3 concise questions with `Default Target Environment` in Q1), emits a single-line `qa-ask` root pointer, and pauses at Preview-Before-Write.
   - `T2-G1-02` (VI): `"/setup-qa-skills — thiết lập qa-skills cho repo này với Jira và lưu .qa/."` -> Scans silently and conducts the bundled round in Vietnamese while keeping schema/tier tokens in English.
 - **Negative / Non-Trigger Checks:**
   - `T2-G1-03` (**Implicit-Invocation Block — `disable-model-invocation: true`**): Casual prompt `"I wonder how bug trackers are usually configured in QA teams"` without explicit invocation -> MUST NOT auto-trigger `setup-qa-skills`.
