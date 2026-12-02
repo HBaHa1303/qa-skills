@@ -26,7 +26,7 @@ Allocate requirements and `Failure Mode`s across test layers with Fact-First `En
    - Record only role names and credential pointer locations (`ENV_VAR`, `.env.test` key, vault path). Never read `.env` or echo raw passwords, tokens, keys, or session cookies.
 3. **Resolve defaults & zero-config fallback:**
    - Read `Environment Safety Tier` (`safe-to-mutate`, `shared-caution`, `read-only`), `Default Target Environment` (`auto-safest` default: highest-precedence non-`<...>` target in order `safe-to-mutate` -> `shared-caution` -> `read-only`), and `Default Priority Focus` (`P0-first` default), treating `<...>` cells as unconfigured placeholders.
-   - When `docs/qa/context.md` is absent or omits a tier, silently default **`Environment Safety Tier`** to **`shared-caution`** without blocking, emit a concrete `➡️` recommendation from discovered facts, and add a non-blocking cue for `/setup-qa-skills`.
+   - When `docs/qa/context.md` is absent or omits a tier, silently default **`Environment Safety Tier`** to **`shared-caution`** without blocking, emit a concrete `➡️` recommendation from discovered facts, and add a non-blocking cue for (user-only: /setup-qa-skills).
    - Auto-lock the safest valid target and `P0-first` focus without blocking HITL unless `docs/qa/context.md` conflicts or mutating tests are requested against a `read-only`-only target (in which case pause with a `➡️` recommendation).
 4. **Extract requirements & flag oracle-less items:**
    - When Pillar 1/2 outputs are absent, extract requirements and acceptance criteria directly from the supplied artifact, scan against the 10 `Failure Mode`s, and verify each requirement has an observable `Test Oracle`.

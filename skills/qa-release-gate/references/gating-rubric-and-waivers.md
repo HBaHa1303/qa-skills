@@ -29,8 +29,8 @@ Evaluate the 3 verdicts strictly in priority order (**`No-Go` first, then `Condi
 
 - **Cannot be directly waived:** Never place an open `S1-Blocker` or `P0-Immediate` `Defect` into the `Waiver` table to force `Conditional-Go`.
 - **Two valid resolution paths before re-evaluating the gate:**
-  1. **Fix & Verify:** Fix the `Defect` and verify via `qa-triage-defect` Mode 3 (`Verified-Fixed` with deterministic `Repro` and multi-layer `Test Oracle`).
-  2. **Justified `Severity` / `Priority` Downgrade:** Only when objective technical evidence proves the defect is non-blocking for this release (for example: gated behind a disabled feature flag verified off in release config, or isolated to an unreachable/deprecated code path with zero data-loss or `Auth & Permission Leak` exposure). Record the technical justification and route the metadata update through `qa-triage-defect` with human confirmation before re-running the gate.
+  1. **Fix & Verify:** Fix the `Defect` and verify via (user-only: /qa-triage-defect) Mode 3 (`Verified-Fixed` with deterministic `Repro` and multi-layer `Test Oracle`).
+  2. **Justified `Severity` / `Priority` Downgrade:** Only when objective technical evidence proves the defect is non-blocking for this release (for example: gated behind a disabled feature flag verified off in release config, or isolated to an unreachable/deprecated code path with zero data-loss or `Auth & Permission Leak` exposure). Record the technical justification and route the metadata update through (user-only: /qa-triage-defect) with human confirmation before re-running the gate.
 
 ---
 

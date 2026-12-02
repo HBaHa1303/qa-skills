@@ -35,7 +35,7 @@ skipped_stages:
 - **Key Counts / Verdict:** Open S1/P0: <n>, Open S2: <n>, Open S3/S4: <n>, Confirmed Waivers: <n>, Unverified Areas: <n>
 - **Confirmed IDs:** <WVR-01, ... or None>
 - **Open Assumptions / Blockers:** <Hard blockers, unverified pillars, or None>
-- **Next Recommended Stage:** <Ship release | Fix S1/P0 & re-run qa-release-gate | Track WVR-* follow-ups | Run qa-audit-diff / qa-audit-coverage>
+- **Next Recommended Stage:** <Ship release | Fix S1/P0 & re-run (user-only: /qa-release-gate) | Track WVR-* follow-ups | Run qa-audit-diff / qa-audit-coverage>
 ```
 
 ---
@@ -77,7 +77,7 @@ Present this **Draft Gate Summary** first and **wait for explicit human confirma
 
 1. `<Confirm or complete missing Approver (Human Owner), Follow-up Ticket & Target Deadline, and Confirmed: Yes/No for WVR-01...>`
 2. `<Confirm operational context for any Unverified or migration/rollback item (or confirm running qa-audit-diff / qa-audit-coverage in fresh sessions)>`
-3. `<If any S1-Blocker / P0-Immediate exists: confirm fixing before release (No-Go) or provide technical justification for Severity downgrade via qa-triage-defect>`
+3. `<If any S1-Blocker / P0-Immediate exists: confirm fixing before release (No-Go) or provide technical justification for Severity downgrade via (user-only: /qa-triage-defect)>`
 ```
 
 ---
