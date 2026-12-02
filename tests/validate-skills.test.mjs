@@ -776,6 +776,126 @@ test('missing evals/ coverage warns by default (exit 0) and fails under --strict
   });
 });
 
+test('purity guardrails enforce scaffolding bans, context-load budgets, and 14-skill topology lock', async (t) => {
+  await t.test('banned framework scaffolding tokens fail in skill and harness contract', () => {
+    const cases = [
+      {
+        label: 'playwright.config.ts in SKILL.md',
+        extraFiles: {},
+        skillBody: 'Create `playwright.config.ts` to run tests.',
+        expectPattern: /playwright\.config\.ts/i,
+      },
+      {
+        label: 'npm install in references/',
+        extraFiles: {
+          'skills/qa-scaffold-ban/references/checklist.md': '# Checklist\n\nRun `npm install` first.\n',
+        },
+        skillBody: 'Read [checklist](references/checklist.md).',
+        expectPattern: /npm install/i,
+      },
+      {
+        label: 'storageState in docs/qa-harness-contract.md',
+        extraFiles: {
+          'docs/qa-harness-contract.md': '# Contract\n\nSave Playwright storageState JSON.\n',
+        },
+        skillBody: 'Follow `docs/qa-harness-contract.md`.',
+        expectPattern: /storageState/,
+      },
+    ];
+
+    for (const tc of cases) {
+      const tmp = createTempWorkspace();
+      try {
+        writeFiles(
+          tmp,
+          makeValidSkillFiles('qa-scaffold-ban', {
+            skillMd: `---\nname: qa-scaffold-ban\ndescription: Audits modules for defects.\n---\n\n# Body\n\n${tc.skillBody}\n`,
+            extraFiles: tc.extraFiles,
+          })
+        );
+        const res = runValidator(['--root', tmp, '--strict']);
+        assert.equal(res.status, 1, `Expected exit 1 for ${tc.label}`);
+        assert.match(res.stdout + res.stderr, /\[ERROR\]/);
+        assert.match(res.stdout + res.stderr, tc.expectPattern);
+      } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+      }
+    }
+  });
+
+  await t.test('context-load budgets enforce AGENTS.md <= 45 lines and description caps', () => {
+    const longAgents = Array.from({ length: 46 }, (_, i) => `Line ${i + 1}`).join('\n');
+    const tooManyWordsDesc = Array.from({ length: 26 }, (_, i) => `w${i}`).join(' ');
+    const userOnlyTriggerDesc = 'Designs test cases. Use when writing suites.';
+
+    const tmpAgents = createTempWorkspace();
+    try {
+      writeFiles(
+        tmpAgents,
+        makeValidSkillFiles('qa-agents-budget', {
+          extraFiles: { 'AGENTS.md': `${longAgents}\n` },
+        })
+      );
+      const res = runValidator(['--root', tmpAgents, '--strict']);
+      assert.equal(res.status, 1);
+      assert.match(res.stdout + res.stderr, /AGENTS\.md.*45/);
+    } finally {
+      fs.rmSync(tmpAgents, { recursive: true, force: true });
+    }
+
+    const tmpModelDesc = createTempWorkspace();
+    try {
+      writeFiles(
+        tmpModelDesc,
+        makeValidSkillFiles('qa-model-desc-budget', {
+          skillMd: `---\nname: qa-model-desc-budget\ndescription: ${tooManyWordsDesc}\n---\n\n# Body\n`,
+        })
+      );
+      const res = runValidator(['--root', tmpModelDesc, '--strict']);
+      assert.equal(res.status, 1);
+      assert.match(res.stdout + res.stderr, /Model-invoked description.*25/);
+    } finally {
+      fs.rmSync(tmpModelDesc, { recursive: true, force: true });
+    }
+
+    const tmpUserTrigger = createTempWorkspace();
+    try {
+      writeFiles(
+        tmpUserTrigger,
+        makeValidSkillFiles('qa-user-trigger', {
+          skillMd: `---\nname: qa-user-trigger\ndescription: ${userOnlyTriggerDesc}\ndisable-model-invocation: true\n---\n\n# Body\n`,
+          openaiYaml:
+            'interface:\n  display_name: "QA User Trigger"\n  short_description: "Designs test cases"\npolicy:\n  allow_implicit_invocation: false\n',
+        })
+      );
+      const res = runValidator(['--root', tmpUserTrigger, '--strict']);
+      assert.equal(res.status, 1);
+      assert.match(res.stdout + res.stderr, /trigger clauses/i);
+    } finally {
+      fs.rmSync(tmpUserTrigger, { recursive: true, force: true });
+    }
+  });
+
+  await t.test('14-skill topology lock fails --strict when scope-and-purity.md exists with unexpected skill', () => {
+    const tmp = createTempWorkspace();
+    try {
+      writeFiles(
+        tmp,
+        makeValidSkillFiles('qa-fifteenth-skill', {
+          extraFiles: {
+            'docs/agents/scope-and-purity.md': '# Scope & Purity\n',
+          },
+        })
+      );
+      const res = runValidator(['--root', tmp, '--strict']);
+      assert.equal(res.status, 1);
+      assert.match(res.stdout + res.stderr, /14-skill topology lock.*qa-fifteenth-skill/);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+});
+
 
 
 
