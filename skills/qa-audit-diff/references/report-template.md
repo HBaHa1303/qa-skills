@@ -16,12 +16,12 @@ Use this exact header when persisting `.qa/reports/<slug>-diff-audit.md` (when c
 ---
 skill: qa-audit-diff
 stage: diff-audit
-status: completed # completed | blocked
+status: <complete | partial | blocked>
 target: <PR/branch/commit-range/patch ref>
 slug: <kebab-case-slug>
 date: <YYYY-MM-DD>
-artifact_language: <en|vi|...>
-confidence: <high|medium|partial>
+artifact_language: <en | vi>
+confidence: <high | medium | low>
 upstream_refs: [<optional .qa/reports/... paths>]
 skipped_stages: [<optional stage: reason>]
 ---
@@ -32,7 +32,7 @@ skipped_stages: [<optional stage: reason>]
 - **Key Counts / Verdict:** <N> Tier 1 files, <M> Tier 2 surface-scanned; Findings: <S1: x, S2: y, S3: z, S4: w>; Test gaps: <count>
 - **Confirmed IDs:** <RISK-01, RISK-02, ... or None>
 - **Open Assumptions / Blockers:** <Opaque edges, Diff-Only Mode limits, or None>
-- **Next Recommended Stage:** <qa-plan-tests | qa-design-tests | qa-audit-codebase (for Opaque module) | fix before merge>
+- **Next Recommended Stage:** <(user-only: /qa-plan-tests) | (user-only: /qa-design-tests) | qa-audit-codebase (for Opaque module) | fix before merge>
 ```
 
 ---

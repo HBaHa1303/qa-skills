@@ -52,9 +52,17 @@ test('qa-audit-diff SKILL.md and openai.yaml enforce model-invocable portability
   const lines = skillMd.replace(/\r\n/g, '\n').trimEnd().split('\n');
   assert.ok(lines.length < 500, `SKILL.md has ${lines.length} lines (expected < 500)`);
 
+  const descMatch = skillMd.match(/^description:\s*(.+)$/m);
+  assert.ok(descMatch, 'SKILL.md must define description');
+  const desc = descMatch[1].trim();
+  const descWords = desc.split(/\s+/).filter(Boolean);
+  assert.ok(descWords.length <= 25, `description has ${descWords.length} words (expected <= 25)`);
+  assert.ok(desc.length <= 195, `description has ${desc.length} chars (expected <= 195)`);
+
   const body = skillMd.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
   const words = body.trim().split(/\s+/).filter(Boolean);
   assert.ok(words.length <= 2000, `SKILL.md body has ${words.length} words (expected <= 2000)`);
+  assert.doesNotMatch(skillMd, /\*\*Completion criterion:\*\*/i);
 });
 
 test('qa-audit-diff covers all #18 acceptance criteria, 10 failure modes, and evidence tags', () => {
@@ -106,13 +114,20 @@ test('qa-audit-diff covers all #18 acceptance criteria, 10 failure modes, and ev
     'Silent Failure',
   ];
   for (const cls of tenClasses) {
-    assert.ok(skillMd.includes(cls), `SKILL.md must list Failure Mode "${cls}"`);
     assert.ok(probesMd.includes(cls), `references/failure-mode-probes.md must cover "${cls}"`);
   }
+  assert.match(skillMd, /all 10\s+(?:canonical\s+)?`?Failure Mode`?\s+classes/i);
+  assert.match(
+    skillMd,
+    /Read \[references\/failure-mode-probes\.md\]\(references\/failure-mode-probes\.md\) before /
+  );
+  assert.match(skillMd, /docs\/qa-harness-contract\.md.*\(if present\)/);
 
   for (const templateToken of [
     'skill: qa-audit-diff',
     'stage: diff-audit',
+    'status: <complete | partial | blocked>',
+    'confidence: <high | medium | low>',
     'artifact_language:',
     'upstream_refs:',
     'skipped_stages:',

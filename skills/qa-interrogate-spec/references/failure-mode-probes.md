@@ -120,9 +120,9 @@ For every question `Q1..Qn`, include:
 ### 3.10 Silent Failure
 - **Probes:**
   - When a persistence write, queue publish, webhook, or third-party call fails mid-flow, does the system return an explicit failure (`4xx`/`5xx`/UI alert) or schedule visible retry/compensation?
-  - Are non-critical side effects (e.g., analytics) clearly separated from critical state changes so partial failures are never masked behind HTTP 200 or a misleading success toast?
+  - Are non-critical side effects (e.g., analytics) separated from critical state changes so partial failures require explicit error signaling (`4xx`/`5xx` or UI alert), retry, or compensation instead of an HTTP 200 or misleading success toast?
 - **`Code-Assisted` Read-Only Cues:** Inspect `try/catch` blocks, `.catch()` handlers, and async worker failure paths in the named flow for empty catches or fallback-success returns.
-- **`Spec-Only` Unknown Template:** `AMB-*: Specify explicit failure signaling, retry, or compensation when <downstream step> fails so the caller never receives a false success response.`
+- **`Spec-Only` Unknown Template:** `AMB-*: Specify explicit error signaling (4xx/5xx or UI alert), retry, or compensation when <downstream step> fails so partial failures surface cleanly.`
 
 ---
 
