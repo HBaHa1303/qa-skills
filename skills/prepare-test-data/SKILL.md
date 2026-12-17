@@ -3,6 +3,8 @@ name: prepare-test-data
 description: Determine which inputs or records support each test assertion, how to establish missing preconditions safely, or who can help with setup, reuse and reset. Use for data readiness, not test verdicts.
 ---
 
+# Prepare test data
+
 Start from the checks the tester wants to make. Converse in their language; keep the work product in the requested or project language and format. Inspect available rules, screens, notes and permitted technical evidence before asking for anything. A tester's UI observations can be sufficient. Ask the smallest question that changes what can be used, explaining why. If unknown, retain its consequence and likely owner; continue independently usable work.
 
 ## Match data to assertions
