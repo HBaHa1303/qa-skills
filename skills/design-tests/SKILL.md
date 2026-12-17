@@ -9,7 +9,7 @@ Start with what could go wrong and what the tester needs to distinguish. A reque
 
 ## Pin down the decision
 
-Inspect the supplied story, examples, screens, prior checks and permitted technical evidence before asking. Work from black-box evidence alone when that's what the tester has. Converse in their language; adapt detail to their experience and use the requested and applicable project language and format for the design. Keep material limitations visible even if a form lacks a field.
+Inspect the supplied story, examples, screens, prior checks and permitted technical evidence before asking. For a broad request with contradictory rules but no clear request for new checks, use `analyze-requirements` to expose the conflict first. If only the task is unclear, ask which of the plausible decisions the tester needs and why it matters. Work from black-box evidence alone when that's what the tester has. Converse in their language; adapt detail to their experience and use the requested and applicable project language and format for the design. Keep material limitations visible even if a form lacks a field.
 
 For each expected behavior, check which approved source governs these conditions and version. Separate reported observations and inferences from rules. When sources conflict or leave a gap, show one example where interpretations produce different outcomes. Ask the smallest prerequisite question that changes the design and explain why. If unknown, retain the alternatives, consequence and rule owner; continue independent checks. Neither a majority nor current behavior establishes precedence. Offer `analyze-requirements` for wider clarification.
 
