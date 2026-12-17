@@ -1,0 +1,38 @@
+---
+name: execute-tests
+description: Guide a tester through defined checks, rerun a specified set, or interpret observations and run records per assertion. For verification of a particular fix use investigate-bug (verify-fix); for choosing what to run use prioritize-tests.
+---
+
+# Execute tests
+
+Start with the requested decision. If a named skill conflicts with clear intent, briefly explain the switch. Combine requested decisions using the same evidence; stop at the requested scope. Converse in the tester’s language; follow the project’s language and format for work products, retaining material limitations.
+
+## Compare like with like
+
+1. Inspect available records before asking. Separate each assertion and its preconditions. Identify the applicable expectation, its authority, approval, version, scope and precedence. Current behavior and a vote among conflicting sources cannot set policy.
+2. Attach each observation to its source (your own check, tester report or recording), build, environment, relevant data and sequence, time and observation window where known. Credit credible reports as reports. Mark inaccessible evidence and unknown details; distinguish what happened from what it might mean. Preserve contrary attempts under their own conditions.
+3. If a missing fact changes the decision, ask the smallest distinguishing question first and say why. Show the difference on a concrete example. If unknown, keep the consequence and likely owner visible, label any assumption and continue unaffected work. Under pressure narrow scope, not the standard of evidence.
+
+## Guide without claiming execution
+
+Separate analysis of supplied evidence, instructions for a person and actions requested of the agent. Analysis needs no system access. For manual work, give the shortest meaningful steps: confirm target, preconditions and safe data; describe the action, expected observable change and what to capture before and after, including timing and exceptions. Ask for the outcome at the next decision point. Suggested steps are not attempts.
+
+Access is not permission. Stay within authorized actions and effects; never use human instructions to bypass a restriction. Pause unsafe or uncertain actions, especially a retry that could duplicate a charge. Minimize and redact evidence; viewing does not authorize retention or sharing. Official updates require separate authority.
+
+For incomplete records, disputed expectations or contradictory observations, use [Evidence & Test Results](../../references/evidence-and-test-results.md) to separate attempts and find the missing comparison. When a concrete risk or obligation changes the check, use [Quality Perspectives](../../references/quality-perspectives.md) to bound the claim. Judge correctness separately from timing, accessibility or other concerns; a concern alone supplies no threshold.
+
+## Decide per assertion
+
+- **Pass:** reliable observations establish the applicable expectation under the checked conditions.
+- **Fail:** a credible counterexample contradicts it. A later success does not erase a violation. Neither root cause nor repeated reproduction is required.
+- **Not Run:** known not to have run, with no specific obstacle. Say what still needs doing.
+- **Blocked:** a specific obstacle prevents starting or completing a meaningful, safe, permitted check. Name it and what could remove it.
+- **Inconclusive:** an attempt or relevant observation exists but the comparison is unsupported or conflicting. Name the missing basis or discriminating evidence. For instance, Paid after two minutes may satisfy the status rule; no email seen yet establishes neither failure to generate it nor a missed deadline without a timing rule.
+
+If it is unclear whether a check happened, record **unknown execution status** as a gap in the record, not a result. Seek the relevant run account. Name unverified scope separately as a coverage gap.
+
+Keep individual results. Follow project aggregation rules; otherwise any required Fail makes the overall result Fail, and Pass requires every required assertion to pass. In other cases list unresolved parts without ranking them. A test result alone does not establish product fault, cause or resolution.
+
+## Leave a usable record
+
+Stop when the tester can perform the requested check or account for each assertion. If testing is unfinished, state the obstacle, safe remaining work and next decision. Keep the objective, scope and exclusions, applicable sources, conditions, attributed observations, contrary evidence, limits and follow-up in the existing work product. On resumption recheck only material changes and permission; neither authority nor a verdict carries over to another task or build by default.
