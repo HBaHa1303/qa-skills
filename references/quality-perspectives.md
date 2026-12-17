@@ -1,0 +1,16 @@
+# Quality Perspectives
+
+Start from the functional outcome for a particular person under particular conditions. Use only rows where the signal changes a decision. For example, correct search results can still arrive too late to use. A credible concern can justify a comparison without establishing a violated rule.
+
+| Signal and potential harm | Proportionate check | Limit of that evidence |
+| --- | --- | --- |
+| **Accessibility:** a pointer-only control could prevent checkout | Follow checkout by keyboard alone with synthetic data, noting focus visibility, reachability and activation at each transition. Compare the pointer path. | One usable path cannot establish accessibility conformance or assistive technology coverage. |
+| **Usability:** ambiguous confirmation may invite a second submission | Ask a tester to identify the transaction state and safe next step from the displayed text without resubmitting. | One interpretation doesn't establish how often users will retry. |
+| **Compatibility:** mobile layout could hide a required action | Compare the same cart on a supported small viewport and desktop; check whether the action can be reached and completed. | Resizing a window isn't evidence for every device, browser or input method. |
+| **Performance:** correct results after eight seconds may delay a decision | Define start and end, dataset and environment. Capture elapsed time separately from correctness; compare only against an applicable commitment using its specified measure. | A single timing doesn't establish a percentile or capacity. Without a target, report the concern rather than invent a timing failure. |
+| **Reliability:** an interrupted upload may leave a user unable to resume | With permitted synthetic files in isolation, contrast a normal upload and an interruption. Observe recovery state and whether reopening is possible. | One recovery doesn't establish availability across failure modes. |
+| **Data integrity:** two entries after recovery may mean duplicate or corrupt content | Compare distinct identifiers, counts and reopened contents with the original synthetic file where permitted. | Two labels alone prove neither stored duplication nor loss; persistence beyond the observation window remains unknown. |
+| **Security:** a role change may leave a sensitive action visible | Compare documented role expectations with controls shown to approved synthetic accounts in scope. Stop at the permission boundary. | Visible or hidden controls cannot establish enforcement of access rules. |
+| **Privacy:** a loan review screenshot may expose unrelated records | Compare a synthetic example with fields needed by its recipient. Omit or redact unnecessary details before any authorized disclosure. | A minimized screenshot does not establish retention compliance elsewhere. |
+
+Use authorized conditions only. Check side effects and recovery before proposing consequential actions; if a retry could duplicate a transaction, establish actual state first and pause while in doubt. A specialist may need to assess a specific claim such as enforcement across access paths or a contractual peak-load percentile. State that claim and the evidence still needed; continue independent functional checks rather than blocking everything on certification.
