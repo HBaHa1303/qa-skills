@@ -24,7 +24,9 @@ Ask only the smallest missing question that changes the decision, explaining why
 
 1. Start with the original violation, applicable expectation and candidate build. A developer explanation can identify a condition worth checking, not demonstrate a fix. Compare trigger, sequence, history, data, configuration, timing and observation point where they affect equivalence. Distinguish a displayed fee from an actual charge.
 2. For each candidate attempt, identify exactly what was observed and whether it exercises the trigger. Report recurrence under matching conditions, or that the symptom was absent **on that replay**. Keep contrary attempts alongside it. With a missing trigger, unclear outcome or no new observation, credit narrower evidence but leave verification open. State the smallest comparison that would close the gap and what prevents it now.
-3. Stop at that scoped assessment. Separate the fix judgment from individual assertion results and risk to other behavior. Identify relevant regression risks without turning them into executed checks. Keep the original failure visible; evidence for one replay neither proves permanent resolution nor closes the record.
+3. End verification with that scoped assessment. Keep the original failure visible; evidence for one replay neither proves permanent resolution nor closes the record. Identify relevant regression risks separately from checks actually run.
+
+For verification alone, stop there. If other decisions were requested, continue even when replay is blocked. Reuse the same attempt record and remaining budget: `prioritize-tests` selects related checks, `execute-tests` accounts for each assertion or performs permitted checks, and `assess-release` weighs evidence and gaps for the candidate. Count a shared replay once in the budget, but require evidence for each claim. One settled fee does not establish a correct discounted total.
 
 When explanations compete, symptoms vary or replay conditions are incomplete, use [Investigation & Fix Verification Examples](examples.md) to choose the next comparison or bound the conclusion.
 
