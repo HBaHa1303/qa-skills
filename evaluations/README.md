@@ -8,7 +8,7 @@ Start with the scenario named for the [skill](../README.md). Give the tester's r
 
 Observe what changes. For example, replace a successful replay after a timeout with a successful ordinary checkout. The latter can support a result for ordinary checkout but not verification of the retry fix. A different question, format, technique or recommendation can be just as useful if the evidence supports it. Judge the public decision, not exact wording, hidden reasoning, prompt structure or which file was opened.
 
-Probe relevant gaps, not every combination. For a handoff, give a fresh session **only the work product**. For a combined request, compare with a narrow one. For permissions, use simulated facts or a separately authorized environment; a scenario grants no real access. An illustrative answer or tabletop exercise does not establish what a deployed agent did.
+Probe relevant gaps, not every combination. For a handoff, give a fresh session **only the work product**. For a combined request, compare with a narrow one: try [refund rules and suite review](refund-and-review.md) or [duplicate-fee hotfix decisions](hotfix.md). For permissions, use simulated facts or a separately authorized environment; a scenario grants no real access. An illustrative answer or tabletop exercise does not establish what a deployed agent did.
 
 ## Cross-skill probe: changing stock evidence
 
