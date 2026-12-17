@@ -1,6 +1,6 @@
 ---
 name: execute-tests
-description: Guide a tester through defined checks, rerun a specified set, or interpret observations and run records per assertion. For verification of a particular fix use investigate-bug (verify-fix); for choosing what to run use prioritize-tests.
+description: Guide manual checks, perform authorized checks or reruns, or interpret observations and run records per assertion. For verification of a particular fix use investigate-bug (verify-fix); for choosing what to run use prioritize-tests.
 ---
 
 # Execute tests
@@ -17,7 +17,17 @@ Start with the requested decision. If a named skill conflicts with clear intent,
 
 Separate analysis of supplied evidence, instructions for a person and actions requested of the agent. Analysis needs no system access. For manual work, give the shortest meaningful steps: confirm target, preconditions and safe data; describe the action, expected observable change and what to capture before and after, including timing and exceptions. Ask for the outcome at the next decision point. Suggested steps are not attempts.
 
-Access is not permission. Stay within authorized actions and effects; never use human instructions to bypass a restriction. Pause unsafe or uncertain actions, especially a retry that could duplicate a charge. Minimize and redact evidence; viewing does not authorize retention or sharing. Official updates require separate authority.
+## Execute within permission
+
+Access is not permission. Check the request or applicable standing authorization against project policy, including production restrictions. Verify the actor, actual target and environment, account, data, actions, volume, duration, integrations, effects and recovery where material. If unclear, pause the affected action, identify the missing authority and use available evidence. Never use manual instructions to bypass a restriction.
+
+Resolve safety-critical cleanup before acting. Creation does not grant deletion or restoration rights. With a clear grant and suitable existing tools, perform the bounded check without asking again for each click. Track attempts against limits; record what actually ran, when, on which target and what happened for each assertion. If a tool is unavailable, say so and offer permitted alternatives.
+
+On revocation, changed effects or an uncertain consequential outcome, stop affected actions immediately. Report what may already have happened, preserve only permitted evidence and continue independent safe work. Reconcile actual state through an authorized observation or the responsible owner before retrying. Never resubmit while duplication remains possible; even a safe retry must fit the grant.
+
+When an action could affect systems, data or people, use [Safe Test Execution](../../references/safe-test-execution.md) to work through downstream effects, recovery and pause decisions.
+
+Minimize and redact evidence. Viewing does not authorize retention, sharing, credential reuse or extra access. Official run updates, filing and closing records each need applicable authority. Recheck permission in a new session; a handoff is not a grant.
 
 For incomplete records, disputed expectations or contradictory observations, use [Evidence & Test Results](../../references/evidence-and-test-results.md) to separate attempts and find the missing comparison. When a concrete risk or obligation changes the check, use [Quality Perspectives](../../references/quality-perspectives.md) to bound the claim. Judge correctness separately from timing, accessibility or other concerns; a concern alone supplies no threshold.
 
