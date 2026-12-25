@@ -31,6 +31,12 @@ Minimize and redact evidence. Viewing does not authorize retention, sharing, cre
 
 For incomplete records, disputed expectations or contradictory observations, use [Evidence & Test Results](../../references/evidence-and-test-results.md) to separate attempts and find the missing comparison. When a concrete risk or obligation changes the check, use [Quality Perspectives](../../references/quality-perspectives.md) to bound the claim. Judge correctness separately from timing, accessibility or other concerns; a concern alone supplies no threshold.
 
+## Record each execution per assertion
+
+For every assertion attempted or accounted for, retain an execution record with: stable case and assertion identity; attempt number and append-only attempt history; target build and environment; authorized actor; exact test data and its verified preconditions; observation and source; execution status; test result (or an explicit not-applicable/unsupported reason); and material limits. Keep readiness as the incoming preparation evidence, not as an execution status or result. A case is not fully exercised until every required assertion has its own record.
+
+If an assertion is Blocked or Inconclusive, preserve that record and continue independent assertions whose preconditions and permission remain valid. Do not convert the affected assertion to Not Run, and do not let an overall summary upgrade it to Pass or hide it. If it is unclear whether an assertion was attempted, record **unknown execution status** rather than guessing.
+
 ## Decide per assertion
 
 - **Pass:** reliable observations establish the applicable expectation under the checked conditions.

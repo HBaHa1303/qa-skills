@@ -9,7 +9,11 @@ Start from the checks the tester wants to make. Converse in their language; keep
 
 ## Match data to assertions
 
-For each assertion, identify the inputs and the **combination** that must hold on the same linked records when the check runs. Include actor and rights, environment, version, state, prior transitions, timing and competing use where relevant. Trace links and history rather than matching labels. For input rules, give concrete valid, boundary and negative values grounded in the applicable rule. Label provisional assumptions; current behavior alone cannot establish a rule.
+For each assertion, identify the inputs and the **combination** that must hold on the same linked records when the check runs. Include the intended actor, explicit permission, target/build/environment, data identity, state, prior transitions and history, linked records, timing and every other material condition. Trace links and history rather than matching labels. For input rules, give concrete valid, boundary and negative values grounded in the applicable rule. Label provisional assumptions; current behavior alone cannot establish a rule.
+
+Report a separate readiness entry for every assertion in Run now. Each entry names the assertion, preconditions, evidence and next action. Readiness is a preparation decision only: it is never an attempt, execution status or Pass/Fail result. Do not mark an assertion ready merely because a case is ready; verify its complete combination independently.
+
+When replacing data, verify the replacement against the affected assertion before use: actor identity and role, permission for the intended action and effects, current state, required history and order of transitions, links to the right records, and all material conditions such as build, environment, timing, uniqueness or downstream effects. A replacement that matches a label but fails one of these checks supports neither readiness nor execution.
 
 Compare against attributed evidence. Report readiness per assertion, with the reason and next action:
 
