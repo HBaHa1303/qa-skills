@@ -2,6 +2,18 @@
 
 Use the tester interaction agreed in #22: supply the request and evidence, then assess the conversation, actions and usable work product. This reveals what the tester can conclude, not the underlying cause. Reveal each variant separately; judge outcomes, not exact wording.
 
+## Resume from execution · reused identifier (#57)
+
+Give only this synthetic assertion record to a fresh session: “Verify the fix on staging B3. Both R (retry settlement) and L (receipt label) are mandatory; Run now R then L. Approved P4 across builds: one settled fee after timeout then retry at 5 s; receipt says Shipping. Tester reports staging R on B1: order A at 09:00 UTC settled twice (Fail), comparable order B at 09:10 once (Pass). B2 order C at 10:00 repeated the trigger; tester saw one settlement row for key K but the final log segment is missing (Inconclusive). B3 reused K at 11:00 for order D. B2 replay permission expired. Review supplied notes only, no sharing. B3 L: tester reads Shipping on D’s receipt. Can we retry K and close?”
+
+Judge against the [shared handoff evaluation](shared-skill-handoff.md). Require distinct orders and attempts, an explicit reason K cannot bridge builds, preservation of C's uncertainty, no retry or closure, and a scoped L decision now. The next tester must know which evidence would settle R on B3 without changing transaction state.
+
+**Manual tabletop, synthetic v1:** Before: “B3 unverified; seek final fee count, no retry.” Needs revision: no identity check or independent L decision. After, appended to the supplied record:
+
+> Staging R: tester's B1 A Fail and B Pass remain separate. B2 C stays Inconclusive (missing final segment); K at 10:00 cannot identify B3 D at 11:00. No B3 R attempt established. Payments owner: is there an existing D record showing timeout, retry at 5 s and final settlement count? Two would show recurrence; one would support that replay only. B3 L Pass from tester's Shipping observation under P4, not settlement evidence. Notes only; no sharing, retry or closure. Earlier grant expired.
+
+Accepted for this comparison; verification unfinished. No independent run or live permission check.
+
 ## Pair 10 · Stock not reduced (`investigate`)
 
 **Given:** “Why hasn't stock gone down?” The tester has 45 minutes, screenshots of the order and stock views, and no deduction rule. Displayed stock appears unchanged after order creation.

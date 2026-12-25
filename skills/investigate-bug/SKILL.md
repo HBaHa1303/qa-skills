@@ -9,6 +9,8 @@ Choose by the requested decision. Go straight to `verify-fix` for a specific pro
 
 Converse in the tester's language. Use their requested format and the project's work-product language and conventions; keep limitations visible even if the form lacks a field.
 
+When receiving or passing work, apply the [Skill handoff contract](../../references/skill-handoff-contract.md). Reuse the `execute-tests` assertion record, keeping case, assertion, attempt and result or gap together. Before joining evidence, revalidate material changes and current permission. Match a reused identifier by build, linked record, trigger and time window; keep unmatched fragments separate. A missing log segment leaves the affected comparison open if nothing else establishes the outcome.
+
 Start from the evidence already available. Connect each observation to its source (tester, recording or direct observation), build, environment, records, sequence and time where material. Credit credible reports; distinguish them from attachments you can actually inspect. Use screens and examples without requiring technical access. Incorporate permitted traces when they change the comparison. Preserve conflicting attempts under their own conditions.
 
 Ask only the smallest missing question that changes the decision, explaining why. Resolve prerequisites first. If the tester doesn't know, name who could settle it and what remains open; continue independent work. Under time pressure narrow the question, not the evidence standard.
@@ -26,7 +28,7 @@ Ask only the smallest missing question that changes the decision, explaining why
 2. For each candidate attempt, identify exactly what was observed and whether it exercises the trigger. Report recurrence under matching conditions, or that the symptom was absent **on that replay**. Keep contrary attempts alongside it. With a missing trigger, unclear outcome or no new observation, credit narrower evidence but leave verification open. State the smallest comparison that would close the gap and what prevents it now.
 3. End verification with that scoped assessment. Keep the original failure visible; evidence for one replay neither proves permanent resolution nor closes the record. Identify relevant regression risks separately from checks actually run.
 
-For verification alone, stop there. If other decisions were requested, continue even when replay is blocked. Reuse the same attempt record and remaining budget: `prioritize-tests` selects related checks, `execute-tests` accounts for each assertion or performs permitted checks, and `assess-release` weighs evidence and gaps for the candidate. Count a shared replay once in the budget, but require evidence for each claim. One settled fee does not establish a correct discounted total.
+Complete independent in-scope comparisons from available evidence even if the trigger is blocked or the outcome uncertain. For verification alone, stop there. If other decisions were requested, continue even when replay is blocked. Reuse the same attempt record and remaining budget: `prioritize-tests` selects related checks, `execute-tests` accounts for each assertion or performs permitted checks, and `assess-release` weighs evidence and gaps for the candidate. Count a shared replay once in the budget, but require evidence for each claim. One settled fee does not establish a correct discounted total.
 
 When explanations compete, symptoms vary or replay conditions are incomplete, use [Investigation & Fix Verification Examples](examples.md) to choose the next comparison or bound the conclusion.
 
@@ -40,4 +42,4 @@ For consequential actions consult [Safe Test Execution](../../references/safe-te
 
 ## Leave a usable decision
 
-Use the existing work product. Keep the objective, scope and exclusions, applicable sources and versions, conditions, attributed attempts including contrary evidence, assessment, uncertainties, constraints and next decision. In a fresh session recheck only what could change the comparison or authority. A handoff grants neither permission nor a verdict for another build.
+Append the assessment and smallest safe comparison (what to match, who can supply it and what would change the decision) alongside the original attempts in the permitted work product. Keep test results separate: they alone establish neither product fault, cause nor resolution.
