@@ -11,6 +11,8 @@ Converse in the tester's language; use the target project's language and format 
 
 ## Compare value with ongoing work
 
+On handoff apply the [consumer check](../../references/skill-handoff-contract.md#consumer-check). Keep the `execute-tests` assertion record with the decision: case/assertion IDs, attributed attempts under their original conditions, open gaps and limits. Treat prior verdicts and release advice as history. Justify each investment against the specific outcome observed and the conditions that made it repeatable. Where an outcome was inaccessible or ambiguous, identify the feasibility check needed before committing to automate it.
+
 - Identify the failure each check could reveal, who would be harmed and how often the check needs to run. Include manual setup, observation and cleanup time. Use comparable figures only: time spent today is not net savings.
 - Trace one representative attempt. Can the same starting state be established safely, the action repeated and the expected behavior judged from a reliable, visible outcome? Consider data isolation, reset, changing rules or interfaces and misleading signals. Weigh implementation, upkeep and investigation of noisy failures against available capacity. High harm increases the value of reliable feedback, not the reliability of a weak check.
 - Ask only the smallest question that could change the choice, prerequisites first. Show the consequence: “Can we restore each order? Otherwise the next refund might test an already-refunded order.” If unknown, record the uncertainty, who could resolve it and what depends on it. Continue with independent checks. Under time pressure, narrow the sample rather than inventing estimates.

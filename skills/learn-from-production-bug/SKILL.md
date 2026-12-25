@@ -9,6 +9,8 @@ Answer **what should change in testing, and why?** Converse in the tester's lang
 
 ## Reconstruct the consequential difference
 
+On handoff apply the [consumer check](../../references/skill-handoff-contract.md#consumer-check). Keep the `execute-tests` assertion record with the decision: case/assertion IDs, attributed attempts under their original conditions, open gaps and limits. Treat prior verdicts and release advice as history. Tie each change to the difference between incident and checked conditions. If an assertion was specified but blocked, address the obstacle before adding another case.
+
 Read the supplied timeline, observations, applicable rules and run records first. Work from a tester's account or screenshots alone if necessary; use permitted technical evidence when it resolves a difference. Attribute each observation to its source and conditions. Distinguish the observed harm, the expectation and its authority, and any proposed explanation. Keep contrary evidence visible.
 
 For each material assertion, put the incident beside **what actually ran** before release. Compare build and configuration, linked records and history, sequence, timing and retries, and what was observed, where and for how long. Was the same outcome checked? A correct checkout total on screen says little about later settlement. State which campaigns and conditions the comparison covers and which it excludes.

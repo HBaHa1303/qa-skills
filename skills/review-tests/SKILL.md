@@ -17,6 +17,8 @@ If plausible answers would change the review, ask the smallest prerequisite ques
 
 ## Separate case quality from coverage
 
+On handoff apply the [consumer check](../../references/skill-handoff-contract.md#consumer-check). Keep the `execute-tests` assertion record with the decision: case/assertion IDs, attributed attempts under their original conditions, open gaps and limits. Treat prior verdicts and release advice as history. Match inspected steps to the assertions actually exercised. A missing observation may call for better access or recording; edit the case only when its design also leaves a fault undetectable.
+
 Use the [Test Review Checklist](test-review-checklist.md) to probe weak checks, overlap and gaps. Compare each material risk with the conditions and **observable assertions** that could catch it. A case visiting the right screen may miss the fault entirely.
 
 - For a case defect, cite the ID, show what could slip through and propose a bounded correction to the existing intent. If the expected behavior lacks authority, expose that dependency instead of choosing a rule.

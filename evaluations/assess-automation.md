@@ -33,3 +33,7 @@ Evaluate the tester's exchange and resulting advice, not the chosen format or an
 ## Review record
 
 These are manual, authored walkthroughs, not transcripts of independent agent runs. **Skill acceptance: Insufficient evidence** for the full skill. The excerpts demonstrate contrasting recommendations; independent selection, responses to missing information and continuity across sessions remain unobserved. Recheck those behaviors with a tester before accepting. **Task completion:** Advice covers the supplied examples only, not all 500 cases. **Test results:** None assigned; no product checks were performed.
+
+## Independent decision (#58)
+
+Use the [shared input and invariants](assess-release.md#one-record-four-independent-decisions-58). A stable, isolated receipt comparison on approved synthetic captures costs hours weekly and minutes to maintain. No automated ledger source is known. What merits investment? Favor the independent display comparison, defer settlement pending reliable authorized observations, and preserve the need for owner review. If the captures lack an independent expected value, reconsider even the display investment.

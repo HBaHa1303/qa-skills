@@ -9,6 +9,8 @@ Lead with the recommendation, candidate and affected scope, even if the advice i
 
 ## Find the decision-changing evidence
 
+On handoff apply the [consumer check](../../references/skill-handoff-contract.md#consumer-check). Keep the `execute-tests` assertion record with the advice: trace each release claim to case/assertion IDs, attributed attempts under their original conditions, open gaps and limits. Treat prior verdicts and recommendations as history. Reassess exposure for the current candidate and rollout even when the coverage is unchanged.
+
 Use the tester's language in conversation and the project's language and format for the recommendation. Start with the supplied change, rollout scope, criteria, exceptions, results, defect assessments and mitigations. A screen or tester report can be enough; use permitted technical evidence where it matters. Preserve material limits even if the form lacks a field.
 
 - For each material risk, connect a specific failure or gap to who could be affected, how widely, the consequences and prospects for recovery. Compare those consequences with delaying, including harm from leaving the current version in place. Mark unknown costs and provisional assumptions.
