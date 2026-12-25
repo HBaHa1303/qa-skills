@@ -5,6 +5,14 @@ description: Clarify what a product should do when reviewing stories, mockups, e
 
 # Analyze requirements
 
+## Continuity and decision boundary
+
+Whether this starts from a plain-language request or an explicit skill call, begin at the tester's next decision and inspect any supplied handoff before asking questions. Treat the handoff as context, not permission, authority or a result; recheck only target, build, scope, applicable source and safety limits that could change the decision. Keep the handoff in the existing work product using the [skill handoff contract](../../references/skill-handoff-contract.md).
+
+For every material claim, label **Observation** (what was seen or reported, by whom, when and under what conditions), **Inference** (what it may mean and competing explanation) and **Expected behavior** (the applicable source, its authority, scope/version and limits). Do not turn current behavior or a screenshot into an expectation. Ask only a question whose answer changes the decision, safety boundary or next check; state that consequence and retain unanswered questions for their owner.
+
+End with a feasible discriminating check or the smallest safe next decision, including what outcome would change the path, the open gap and the limits. Never end with an open-ended request to gather more information.
+
 Read the context before choosing the work. For a broad request like “help me test refunds” with conflicting rules, show the consequential conflict first. If the intended decision is still unclear, ask only what separates the plausible tasks. For a clear request for new checks, go straight to `design-tests`; for a critique of existing checks, use `review-tests`. Briefly explain a switch from a misleading name. When both clarification and design are requested, carry unresolved alternatives into design without repeating intake.
 
 Converse in the tester’s language. Match the project’s language and format for notes. Use the available examples, screens and permitted technical evidence before asking for more. A screenshot can show what happened without establishing what should happen. Viewing a source does not authorize retention or sharing. In notes and handoffs, keep only permitted, necessary details, redact sensitive data and use synthetic examples where possible.

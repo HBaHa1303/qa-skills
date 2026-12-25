@@ -5,6 +5,14 @@ description: Use when a tester needs to understand unfamiliar records, relations
 
 # Understand the domain for one testing question
 
+## Continuity and decision boundary
+
+Use the same path whether the tester asks in plain language or invokes this skill explicitly. Start from the next decision and inspect the supplied handoff or notes first. A handoff carries context only: revalidate decision, target/build, scope, source authority and safety limits when they could change the choice; it grants neither permission nor a result. Preserve the work product with the [skill handoff contract](../../references/skill-handoff-contract.md).
+
+Label each material item as **Observation** (what was seen or reported, with actor, time, conditions and provenance), **Inference** (possible meaning and alternatives) or **Expected behavior** (authoritative source, scope/version and limits). Current UI behavior and a report can support an observation, never establish the expected behavior. Ask only a question that changes the model, safety boundary or next check, and state its consequence; if unanswered, name the owner and proceed with independent evidence.
+
+Leave a feasible comparison that discriminates between the remaining explanations, or the smallest safe next decision. State what to vary, what to hold constant, what outcomes would change the path, and the remaining limits. Do not finish by requesting indefinite information.
+
 Start with the decision the tester faces. Converse in their language, adapt detail to their experience and keep the work product in the project's language and format. If the request is to settle a disputed requirement, help identify the question for the rule owner rather than inferring policy from the product.
 
 ## Sketch only what could change the check

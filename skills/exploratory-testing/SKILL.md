@@ -5,6 +5,14 @@ description: Guide a timeboxed exploration of unfamiliar behavior or adapt the n
 
 # Exploratory testing
 
+## Continuity and decision boundary
+
+Plain-language requests and explicit invocations use the same continuity rules. Start with the uncertainty that could change the tester's decision, inspect any supplied handoff first, and revalidate only material changes to target, build, scope, permission, evidence and limits. A handoff is context, not permission, authority or a test result. Preserve the work product with the [skill handoff contract](../../references/skill-handoff-contract.md).
+
+For each important claim, record **Observation** (what was actually seen or reported, by whom, when and under which conditions), **Inference** (what it might mean and competing explanation) and **Expected behavior** (the applicable source, authority, scope/version and limits). A message, screenshot or current behavior cannot establish expected behavior. Ask only a question that changes the experiment, safety boundary or next decision, and explain the consequence; record the owner and continue safe independent work when it is unanswered.
+
+End every exploration or interruption with one feasible discriminating experiment or the smallest safe next decision. Include what to vary, what to keep comparable, what each outcome would distinguish, and the remaining limits or blocker. Do not end with an unbounded request for more information.
+
 Start with the uncertainty that could change the tester's decision. Read the supplied evidence first. Converse in the tester's language; keep work products in the project's language and format. Use screenshots or reports directly; technical access is optional. Ask only the smallest question that changes what is safe or useful, explaining why. If unknown, record the consequence and who might know; continue independent work.
 
 ## Set a charter
