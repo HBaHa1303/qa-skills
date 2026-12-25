@@ -51,4 +51,4 @@ Keep individual results. Follow project aggregation rules; otherwise any require
 
 ## Leave a usable record
 
-Stop when the tester can perform the requested check or account for each assertion. If testing is unfinished, state the obstacle, safe remaining work and next decision. Keep the objective, scope and exclusions, applicable sources, conditions, attributed observations, contrary evidence, limits and follow-up in the existing work product. On resumption recheck only material changes and permission; neither authority nor a verdict carries over to another task or build by default.
+Stop when the tester can perform the requested check or account for each assertion. If testing is unfinished, state the obstacle, safe remaining work and next decision. Keep the objective, scope and exclusions, applicable sources, conditions, attributed observations, contrary evidence, limits and follow-up in the existing work product. For handoff, resumption or record updates, follow the [skill handoff contract](../../references/skill-handoff-contract.md).

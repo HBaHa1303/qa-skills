@@ -35,6 +35,18 @@ A field may say `unknown`, `not supplied` or `not applicable` with a reason. Omi
 
 When time is short, preserve at least the requested decision, test baseline, Run now, assertion-level evidence, provenance, limits, test execution permission (or explicitly `none/unknown`), open gaps and smallest safe next decision. If a field cannot be recovered, mark it unknown and lower the claim rather than reconstructing it from memory.
 
-## Consumer check
+## Before switching skills, testers, sessions or targets
 
-Before acting on a handoff, the next skill should confirm: target/build and decision match; each assertion's current state is traceable to evidence; material changes and permission are revalidated; open gaps and contrary evidence remain visible; and the proposed next decision does not exceed the evidence or authority carried forward.
+Identify unfinished assertions that depend on shared state, history or a time window. Before a reset, handoff or consuming action, flag what is already lost or could expire. Preserve those conditions where permitted, or ask the tester which coverage to protect if checks compete. Leave the next comparison, its prerequisites, expected observation, limits and obstacle with the affected assertions.
+
+## Resume at the next decision
+
+1. Read the permitted work product first. Compare scope, rules, build, environment, evidence, risk and timing. Recheck only affected claims. Append what changed and why, marking new, stale, revalidated or unknown information against the original attempts.
+2. Verify the current actor's grant, expiry, remaining allowance and recovery path against the actual target and effects using [Safe Test Execution](safe-test-execution.md). Isolate consequential actions while target, effects or outcome are unknown. Reconcile possible side effects before continuing: match the original attempt by linked records and time, not a reused ID alone. If ambiguous, ask the authorized owner; keep the outcome unknown and block retry.
+3. Verify current or replacement data per assertion, including relationships and history. A reset balance may support a display check but cannot establish no prior spend. Continue independent safe work; revise the next comparison if needed without changing the baseline.
+
+## Where to record progress
+
+At meaningful milestones append permitted changes to the existing suitable note, draft or project record. If none fits, confirm purpose and destination once before creating one. Keep chat-only drafts in chat. If writing is prohibited, offer only a permitted summary, not a duplicate elsewhere.
+
+Project practice determines official status, not write access. Require explicit authority for the specific creation or update of an Official run record; ask if unclear. Publishing and closing defects need separate authority. Check viewing, copying, retaining and sharing independently for each destination and audience. Prefer minimal synthetic or redacted details; redaction does not override restrictions.
