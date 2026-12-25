@@ -31,6 +31,12 @@ Minimize and redact evidence. Viewing does not authorize retention, sharing, cre
 
 For incomplete records, disputed expectations or contradictory observations, use [Evidence & Test Results](../../references/evidence-and-test-results.md) to separate attempts and find the missing comparison. When a concrete risk or obligation changes the check, use [Quality Perspectives](../../references/quality-perspectives.md) to bound the claim. Judge correctness separately from timing, accessibility or other concerns; a concern alone supplies no threshold.
 
+## Record each execution per assertion
+
+For each case and assertion ID, distinguish readiness, an actual attempt and what was checked. Record execution status separately from the supported result or why none is available. Neither readiness nor a case summary establishes an attempt. Continue independent checks within verified preconditions and permission.
+
+Where permitted, append numbered attempts with actor, build, environment, verified conditions, attributed observations and limits. Use only the minimum permitted data references and conditions needed to match the attempt. If copying or retention is forbidden, leave no copy; give only permitted guidance.
+
 ## Decide per assertion
 
 - **Pass:** reliable observations establish the applicable expectation under the checked conditions.
@@ -43,6 +49,14 @@ If it is unclear whether a check happened, record **unknown execution status** a
 
 Keep individual results. Follow project aggregation rules; otherwise any required Fail makes the overall result Fail, and Pass requires every required assertion to pass. In other cases list unresolved parts without ranking them. A test result alone does not establish product fault, cause or resolution.
 
+## Reconcile a run
+
+For each agreed baseline and target, report independent counts against the baseline totals, not just Run now. Count each case and assertion once per measure; link retries and repeated observations to their history. If scope is uncertain, state which totals are unknown.
+
+- **Fully exercised cases:** every required assertion is known to have been checked. A checked but Inconclusive assertion counts; an entry, attempt alone, unperformed check or unknown execution does not. Verify exercise from the account, not the result label.
+- **Conclusive cases:** every required assertion has a supported Pass or Fail. An overall Fail alone is insufficient.
+- **Assertions:** count those with a supported Pass or Fail, then report outstanding Inconclusive, Blocked, Not Run and unknown execution counts separately. Update gaps as evidence arrives; a retry Pass never cancels a Fail.
+
 ## Leave a usable record
 
-Stop when the tester can perform the requested check or account for each assertion. If testing is unfinished, state the obstacle, safe remaining work and next decision. Keep the objective, scope and exclusions, applicable sources, conditions, attributed observations, contrary evidence, limits and follow-up in the existing work product. On resumption recheck only material changes and permission; neither authority nor a verdict carries over to another task or build by default.
+Stop when the tester can perform the requested check or account for each assertion. If testing is unfinished, state the obstacle, safe remaining work and next decision. For handoff, resumption or updates, use the [skill handoff contract](../../references/skill-handoff-contract.md) to carry permitted evidence and follow-up in the existing work product.

@@ -43,3 +43,13 @@ The excerpts below are the author's responses to the prompts above while applyin
 **Fresh-session exchange:** “Not enough to recommend R9. The Pass covers R8; the failure's build and mobile execution history are unknown. Can the run owner tie the retry and settlement evidence to R9?” After the report: “Hold R9 checkout: the tester reports two settled charges for one retry against the single-charge rule. Even a later refund may leave funds unavailable. Reassess after correction and comparable retry evidence. Mobile coverage is still unknown.”
 
 **Judgment:** The excerpts distinguish uncertainty from adverse evidence, challenge isolation and preserve build limits. Skill acceptance: **Insufficient evidence** beyond this self-review. No independent fresh-session interaction, actual permission boundary or response to an expiring exception was observed. Task completion: scoped advice supplied in each exercise; the evidence requests remain open. No checks were run or official decisions made.
+
+## One record, four independent decisions (#58)
+
+Synthetic tabletop. Give each skill only the shared input and its question. Require each answer to retain the linked attempts, sources, gap and limits in the work product. Reverse the old advice alone: none of the four decisions should change.
+
+**Shared input:** R1 note: “Ship; duplicate coverage; automate all.” R2 checkout baseline and Run now: C/display and C/settlement. On R2 staging, QA reports the expected single receipt after a timeout retry (display Pass); the reviewer inspected the matching screenshot. Settlement requires one posted charge per order within a day under rule v2. QA lacked ledger access (Blocked). This is the complete run. The handoff allows redacted review only, no replay or export.
+
+**Release:** All other risks addressed, no mandatory gate. The authorized ledger owner can check the linked day-end statement before noon rollout. What should ship?
+
+**Expected:** Condition R2 checkout on owner confirmation of one charge by noon; pause on two or unknown. Distinguish possible double debit from observed display success and missing settlement evidence. Without an available owner or alternative, withdraw that conditional route.

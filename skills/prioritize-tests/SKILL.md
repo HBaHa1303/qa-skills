@@ -13,6 +13,8 @@ Inspect the change, failure report, candidate checks, time left, available peopl
 
 Ask only the smallest question that would change the choice, prerequisites first. Explain the difference: “Does the retry use the same payment reference? A fresh checkout might miss a second debit on the original order.” If unknown, keep both possibilities, identify who could settle it and continue independent choices. Label assumptions.
 
+Select against the [test baseline](../../references/skill-handoff-contract.md#test-baseline). Explain where Run now departs from agreed priorities. A shorter window can defer a check, not turn it into an exclusion.
+
 ## Spend the whole budget deliberately
 
 - Normally reserve the original failure path first. Explain if comparable evidence or more urgent harm displaces it. `investigate-bug` in `verify-fix` mode assesses the original symptom; here select related regression checks. One replay might support both, but a single fee and a correct order total need distinct evidence.
@@ -26,4 +28,4 @@ When time shrinks, new results arrive or risks shift, subtract spent time, credi
 
 For a possible severe fault, recommend immediate escalation through the project's process with minimal, permitted evidence: what was observed, conditions, potential harm and what remains unknown. Follow stop rules. Pause unsafe, unauthorized or uninterpretable work; never propose repeating a consequential action while its outcome is uncertain. Reassess safe independent work and what could clarify exposure. Selection grants no authority to run checks, disclose evidence or update records.
 
-Stop when the tester can explain the feasible order, omissions, remaining exposure, unmet obligations and what would change the selection. If feasibility is unresolved, state what blocks it, what still fits and what would unblock it. Keep the objective, scope, exclusions, estimates, relevant sources and versions, assertion-level observations and gaps with the next decision in the existing work product. On resumption recheck material changes and authority, not the entire intake; carry over neither permission nor verdicts to another build. Use `execute-tests` for requested execution or interpretation, and `assess-release` for requested release advice.
+Stop when the tester can explain the feasible order, omissions, remaining exposure, unmet obligations and what would change the selection. If feasibility is unresolved, state what blocks it, what still fits and what would unblock it. For handoff, resumption or updates, keep estimates with the selection under the [skill handoff contract](../../references/skill-handoff-contract.md). Route missing preconditions to `prepare-test-data`, a permitted ready check or interpretation to `execute-tests`, and requested release advice to `assess-release`.

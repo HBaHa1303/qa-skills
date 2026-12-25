@@ -13,6 +13,8 @@ Read the supplied change, applicable rules and versions, prior failures, existin
 
 Ask the smallest question that changes scope or feasibility, prerequisites first. Show why: “Can the partner provide a transaction record? Without it, an order marked Paid could hide a second debit.” If unknown, record the assumption, its consequence and who could settle it. Continue independent work.
 
+Agree the [test baseline](../../references/skill-handoff-contract.md#test-baseline) before choosing an order. Mark scope awaiting agreement as proposed; keep the baseline in the plan when capacity changes.
+
 ## Allocate the work
 
 - For each material harm, name what to learn, which flows and interfaces matter, and what is excluded and why. Connect each chosen level and approach to evidence it can produce. For example, a simulated timeout can exercise local recovery; reconciling a real partner sandbox debit with the order needs both systems.
@@ -25,6 +27,6 @@ Ask the smallest question that changes scope or feasibility, prerequisites first
 
 Show what moves forward, shrinks or drops, what can proceed independently and what still requires the missing resource. Recalculate capacity including rechecks. For an uncertain outage, plan against the shorter reliable window and specify what to restore if access returns. Keep the original restrictions and surface any new exposure; people decide whether to change scope or accept risk.
 
-Keep the objective, scope, exclusions, sources, relevant observations and conditions, assumptions, constraints and next decision in the plan itself. In a fresh session recheck only changes that matter to the decision or permission. Prior evidence stays tied to its build; neither verdicts nor permissions transfer.
+For handoff, resumption or updates, apply the [skill handoff contract](../../references/skill-handoff-contract.md) in the plan. Identify which preconditions need `prepare-test-data` and which ready checks can go to `execute-tests`.
 
 When people need to agree on or reuse the plan and no suitable format exists, offer the [Lightweight Test Plan Template](lightweight-test-plan.md). Stop when they can decide who will test what, when, why and how to judge completion, not when every case is listed. If agreement is blocked, state the open decision, impact, owner and next step rather than claiming completion.

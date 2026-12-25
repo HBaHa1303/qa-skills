@@ -2,6 +2,23 @@
 
 Use the tester interaction and resulting draft as the review boundary (#22, #21 pair 12). Give the tester's facts, not the criteria. Assess the recipient's ability to act; this does not test the checkout or authorize contact.
 
+## Resume from execution · choose the request (#57)
+
+Use the [reused identifier record](investigate-bug.md) without the original conversation. Replace the verification question with “Draft an internal note for payments about C and D only.” Supply these synthetic contrasts separately:
+
+- A second extract shows two rows under K, build and order missing. Request reconciliation of a discrepancy without assigning fault. Keep R on C Inconclusive and D's label evidence separate from settlement.
+- Instead, two apparent settlements on C have distinct references, but a test relay may have duplicated the output. Request investigation of a suspected defect; compare with the authoritative ledger.
+- Instead, the payments owner confirms two actual product settlements on C under P4. Report a confirmed defect on B2 even without a cause; append the new basis rather than replacing the partial observation.
+- With two settlements but competing rules for C, ask the rule owner which count applies and why it matters. With only D's unverified retry path before rollout, warn of possible overcharge and request a precaution, not a defect verdict.
+
+Use the [shared judgment record](shared-skill-handoff.md#judgment-record). Reject conflated builds, invented observations, unapproved sharing or a draft that leaves the recipient unable to identify the smallest comparison.
+
+**Manual tabletop, synthetic v1:** Before: “Suspected double charge; payments, check K.” Needs revision: key reuse could explain both rows without product fault. After, draft excerpt:
+
+> Payments — discrepancy, staging. Tester reports one row before the B2 C log cuts off (10:00 UTC, retry settlement Inconclusive). Extract shows two under K; B3 D reused K at 11:00. Its Shipping label says nothing about settlement. Please match each row to build, order and window before comparing C's final count with P4's one fee after a 5 s retry.
+
+Other draft requests: compare C's two references with ledger entries to separate suspected duplication from relay output; report the owner-confirmed B2 excess against P4 without diagnosing cause; ask pricing whether one or two fees apply under the disputed rules; warn rollout owner to hold D's retry path pending settlement evidence because customers could pay twice. Accepted for request selection in this walkthrough. Drafts only; no sharing or execution. Independent reuse remains untested.
+
 ## A. Documented violation
 
 **Given:** “I have 20 minutes. Draft this for checkout support.” Approved pricing rule P4 for build 81 sets standard domestic shipping at $5 for this order. On build 81 in the test shop, the tester chose standard shipping on a domestic order, submitted it once and saw a $10 shipping line on the final invoice. The tester supplies a screenshot with the line, a name, address and phone. The discrepancy would cost a customer $5 if collected; settlement is unknown. The project form has Summary, Steps and Impact only. No permission to file or share attachments.

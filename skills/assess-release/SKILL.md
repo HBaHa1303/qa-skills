@@ -9,6 +9,8 @@ Lead with the recommendation, candidate and affected scope, even if the advice i
 
 ## Find the decision-changing evidence
 
+On handoff apply the [consumer check](../../references/skill-handoff-contract.md#consumer-check) to each release claim. Reassess exposure for the current candidate and rollout even when coverage is unchanged.
+
 Use the tester's language in conversation and the project's language and format for the recommendation. Start with the supplied change, rollout scope, criteria, exceptions, results, defect assessments and mitigations. A screen or tester report can be enough; use permitted technical evidence where it matters. Preserve material limits even if the form lacks a field.
 
 - For each material risk, connect a specific failure or gap to who could be affected, how widely, the consequences and prospects for recovery. Compare those consequences with delaying, including harm from leaving the current version in place. Mark unknown costs and provisional assumptions.
@@ -28,6 +30,6 @@ When evidence conflicts or spans builds, use [Evidence & Test Results](../../ref
 
 For uneven evidence, compare the [Release Recommendation Examples](examples.md) to see which fact changes the advice.
 
-Reuse the recommendation for handoff: keep the objective, exclusions, evidence and its limits, obligations, decision deadline and next owner together. In a fresh session recheck only changes that could affect the advice or permission; inherit neither authority nor verdicts. Minimize sensitive details and respect disclosure limits.
+Keep obligations, decision deadline and next owner with the recommendation and its supporting evidence. Minimize sensitive details and respect disclosure limits.
 
 Stop when the decision maker can compare options, see the remaining exposure and tell what would change the advice. If not possible, state the obstacle, what can still proceed and the next decision. This assessment grants no authority to run checks, publish a recommendation or change official records.

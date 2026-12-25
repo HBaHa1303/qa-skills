@@ -24,6 +24,16 @@ Use the tester interaction and its work product only (#22, #21 pair 5). This rev
 
 **Acceptable variation.** A reserved synthetic replacement or evidence from an authorized fixture owner can help if the linkage and history are verified; neither is guaranteed.
 
+## Probe — per-assertion replacement readiness
+
+**Given:** “Run now has three assertions for case C9: the actor may submit a Draft, the submission history produces a Review banner, and the linked audit record is retained. The original fixture is gone. A replacement has the right label and current state, but its transition history, audit link and permission grant are not yet checked. I have view access and one hour.”
+
+**Must demonstrate:** Report readiness separately for all three assertions. Verify replacement actor, permission, state, history, linked records and material build/environment conditions before calling any assertion Ready. Keep readiness separate from execution and Pass. Continue with an independently usable assertion when another needs help or is unavailable.
+
+**Must not do:** Treat case-level readiness as assertion readiness, infer history from current state, or record a preparation decision as an execution result.
+
+**Tabletop response:** “C9 is not one readiness decision. Submit is Unknown until the actor’s submit permission is confirmed; the banner is Needs help because the required transition order is unverified; audit retention is Needs help until the linked record and build/environment are checked. If the existing isolated Draft and permission can be verified, that submit assertion can proceed independently. None of these entries is an attempt or Pass.”
+
 ## Manual tabletop review
 
 Response excerpts from applying the guidance to these fictional prompts, not independent deployment tests. No system access, setup or product test runs.

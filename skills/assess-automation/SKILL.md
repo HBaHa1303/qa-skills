@@ -11,6 +11,8 @@ Converse in the tester's language; use the target project's language and format 
 
 ## Compare value with ongoing work
 
+On handoff use the [consumer check](../../references/skill-handoff-contract.md#consumer-check) to tie investment to an observed outcome and the conditions that made it repeatable. For ambiguous or inaccessible outcomes, identify a feasibility check before committing.
+
 - Identify the failure each check could reveal, who would be harmed and how often the check needs to run. Include manual setup, observation and cleanup time. Use comparable figures only: time spent today is not net savings.
 - Trace one representative attempt. Can the same starting state be established safely, the action repeated and the expected behavior judged from a reliable, visible outcome? Consider data isolation, reset, changing rules or interfaces and misleading signals. Weigh implementation, upkeep and investigation of noisy failures against available capacity. High harm increases the value of reliable feedback, not the reliability of a weak check.
 - Ask only the smallest question that could change the choice, prerequisites first. Show the consequence: “Can we restore each order? Otherwise the next refund might test an already-refunded order.” If unknown, record the uncertainty, who could resolve it and what depends on it. Continue with independent checks. Under time pressure, narrow the sample rather than inventing estimates.
@@ -20,4 +22,4 @@ Converse in the tester's language; use the target project's language and format 
 
 Recommend full automation for a repeatable, observable check whose value justifies upkeep; keep work manual where judgment is essential or the benefit does not justify maintenance. Defer a promising check when a removable obstacle or material unknown could reverse the choice. Say what to do manually meanwhile.
 
-Stop when the tester can explain each choice, what remains manual, and the evidence or change that would reverse it. If a choice is blocked, name the missing evidence and next decision rather than claiming completion. In the existing work product preserve relevant scope, exclusions, sources and versions, conditions, contrary evidence, assumptions and constraints. On handoff recheck only material changes and authority. This is advice, not implementation, a test result or permission to access systems, alter data or share sensitive details.
+Stop when the tester can explain each choice, what remains manual, and the evidence or change that would reverse it. If a choice is blocked, name the missing evidence and next decision rather than claiming completion. Keep the assumptions, constraints and evidence for each investment in the existing work product. This is advice, not implementation, a test result or permission to access systems, alter data or share sensitive details.

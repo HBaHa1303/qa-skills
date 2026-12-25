@@ -9,6 +9,8 @@ Start from the requested decision, not the word “bug.” Draft for the person 
 
 Read the available notes, rules and permitted evidence first. Converse in the tester’s language; write in the target project's language and requested or applicable format. Ask only the smallest question that changes the recipient, claim or action, explaining why. If unknown, record the consequence and who could resolve it. Continue with the supported parts.
 
+When receiving or passing work, apply the [Skill handoff contract](../../references/skill-handoff-contract.md). Reuse the `execute-tests` assertion record in place. Append the proposed assessment and its basis separately from each relevant case, assertion, attempt and result or gap. A result alone establishes neither product fault, cause, resolution nor authority to close.
+
 ## Make the claim checkable
 
 - Identify the affected path, build, setting, relevant data and sequence. Describe the actual attempt rather than promising that the steps always reproduce it. Attribute what was seen and when to the tester, a recording or direct observation; label interpretations separately. Credit credible reports without claiming to have inspected inaccessible material.
@@ -18,6 +20,7 @@ Read the available notes, rules and permitted evidence first. Converse in the te
 
 If a violation is not established, choose the request the evidence supports:
 
+- Sources differ without pointing to product fault: describe the **discrepancy** and ask the evidence owner for the smallest comparison that could reconcile it. For a reused key, match build, order and time before counting events together.
 - A discrepancy credibly suggests product fault but the environment or data may explain it: label it a **suspected defect** and request investigation, naming what would distinguish the explanations.
 - The rule is missing or disputed: show the concrete difference and alternative outcomes in a clarification request to the rule owner. Current behavior alone does not establish policy.
 - Harm is plausible but the affected path is unverified: draft a risk notice naming exposure, the evidence gap and a feasible precaution or check. Flag urgent consequences promptly without accepting the risk.

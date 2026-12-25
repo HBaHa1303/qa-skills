@@ -49,3 +49,7 @@ These are authored responses to the fictional requests, not transcripts of indep
 **Judgment:** Accepted for these tabletop work products: A identifies missing coverage from the complete log; B switches to evidence recovery; C preserves both checked paths without dismissing the incident. The earlier timed retry proposal needed revision: isolation alone did not rule out another charge. The revised advice preserves the timing in simulation and pauses consequential retries on uncertainty. Advice is complete, not implementation or verification. The Pass records are supplied facts, not new test results.
 
 **Remaining gaps:** Insufficient evidence for independent skill selection, follow-up after an unknown answer and resumption in another session. Exercise those interactions before extending this judgment.
+
+## Independent decision (#58)
+
+Use the [shared input and invariants](assess-release.md#one-record-four-independent-decisions-58). Production posted two charges after the same retry. What should testing change? Expect a way to obtain an authorized linked day-end observation, not another display check or a claim that settlement failed in staging. If the run is only an excerpt, first locate any other settlement attempts before diagnosing missing execution.

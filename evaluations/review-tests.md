@@ -39,3 +39,7 @@ These are response excerpts produced during a manual walkthrough, not independen
 **Confirmed gap, review and fill:** “Same finding and priority. Moving to design — proposed addition under v3: start with one paid, unshipped order, one active reservation and no prior refunds. Record the amount and linked IDs. Cancel once. Check Cancelled on that order, one full refund in its refund history and exactly one release of that reservation. Compare each separately: a status change alone cannot establish either side effect. Confirm the settlement window before treating a pending refund as late.”
 
 **Judgment:** Accepted for the contrast: the narrow request stops at the offer; the expanded one adds observable checks without implying a run. The requested design example is supplied, not adopted or executed. No product result. **Insufficient evidence** for reliable automatic selection, live multi-turn behavior or a fresh-session handoff; these excerpts alone do not establish whole-skill acceptance.
+
+## Independent decision (#58)
+
+Use the [shared input and invariants](assess-release.md#one-record-four-independent-decisions-58). The inspected C case already specifies both outcomes and the ledger prerequisite. Remove a duplicate or rewrite it? Retain both: the receipt cannot reveal two postings. Flag execution access separately. If the written settlement step instead checks only the receipt, correct that step against v2 without changing run history.

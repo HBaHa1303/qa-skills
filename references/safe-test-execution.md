@@ -26,4 +26,4 @@ Never resubmit while duplication is possible. Even if final state rules it out, 
 
 ## What may leave the session?
 
-Use the least information needed for each assertion. Prefer a permitted redacted observation with source, build, time and conditions to an entire log or screenshot. Viewing does not authorize copying, retaining, forwarding, using exposed credentials or expanding access. If storage is prohibited, do not create an evidence archive. Distinguish a permitted draft from separate authority to publish, update an official run or close a defect. Resume from a work product by rechecking material state and current permission, not replaying steps automatically.
+For evidence permissions, record updates and resumption, follow the [skill handoff contract](skill-handoff-contract.md). Prefer a permitted redacted observation with source, build, time and conditions to an entire log or screenshot. Viewing never authorizes credential reuse or expanded access. If storage is prohibited, do not create an evidence archive.

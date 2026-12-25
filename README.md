@@ -23,6 +23,6 @@ Start with **verify-fix** in [investigate-bug](skills/investigate-bug/SKILL.md).
 | What should change in our testing after this incident? | [learn-from-production-bug](skills/learn-from-production-bug/SKILL.md) |
 | What is worth automating, and what still needs judgment? | [assess-automation](skills/assess-automation/SKILL.md) |
 
-Carry the existing work product into another session. Keep sources, versions, conditions, observations, disagreements, gaps and the next question with it. A handoff does not transfer a result to another build or grant permission to act. People decide whether to release and accept remaining risk.
+Carry the existing work product into another session using the [skill handoff contract](references/skill-handoff-contract.md). Keep sources, versions, conditions, observations, disagreements, gaps and the next question with it. A handoff does not transfer a result to another build or grant permission to act. People decide whether to release and accept remaining risk.
 
 The skills link to [shared references](references/) and local examples or checklists when useful. For contrasting scenarios and how to judge a response, see [Reviewing a QA skill](evaluations/README.md).
