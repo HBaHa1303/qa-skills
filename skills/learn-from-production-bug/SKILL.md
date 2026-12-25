@@ -9,7 +9,7 @@ Answer **what should change in testing, and why?** Converse in the tester's lang
 
 ## Reconstruct the consequential difference
 
-On handoff apply the [consumer check](../../references/skill-handoff-contract.md#consumer-check). Keep the `execute-tests` assertion record with the decision: case/assertion IDs, attributed attempts under their original conditions, open gaps and limits. Treat prior verdicts and release advice as history. Tie each change to the difference between incident and checked conditions. If an assertion was specified but blocked, address the obstacle before adding another case.
+On handoff apply the [consumer check](../../references/skill-handoff-contract.md#consumer-check) to compare incident and checked conditions. If an assertion was specified but blocked, address the obstacle before adding another case.
 
 Read the supplied timeline, observations, applicable rules and run records first. Work from a tester's account or screenshots alone if necessary; use permitted technical evidence when it resolves a difference. Attribute each observation to its source and conditions. Distinguish the observed harm, the expectation and its authority, and any proposed explanation. Keep contrary evidence visible.
 
@@ -27,4 +27,4 @@ Use only necessary, redacted details. Reviewing evidence grants no permission to
 
 Link each supported gap to a practical adjustment in assumptions, test design, data or evidence capture. Explain what failure the change could reveal, what would show it helped and what it still misses. Prioritize the most consequential learning within the session, not a longer inventory. If the proposed case would repeat the same conditions and observations, explain why it adds little. Improve the comparison instead. Keep the focus on testing decisions, not blame or a full root-cause investigation.
 
-Stop when the tester can choose a change or justify keeping existing coverage. If that decision is blocked, state what can proceed and what would unblock it. Leave the comparison, sources and versions, limits, open hypotheses and next decision in the existing work product. On resumption recheck only material changes and relevant permission; neither permission nor a verdict transfers by default.
+Stop when the tester can choose a change or justify keeping existing coverage. If that decision is blocked, state what can proceed and what would unblock it. Leave the comparison, sources and versions, limits, open hypotheses and next decision in the existing work product.

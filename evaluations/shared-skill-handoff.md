@@ -19,6 +19,12 @@ The handoff says:
 
 Replace only the historical retry entry: “Retry assertion on `B17`: Not Run. The tester chose to skip it; nothing prevented the check.” Neither version grants permission now.
 
+## Short handoff after a rule change
+
+On the Blocked branch, the payments owner confirms that approved policy v2 requires one settled fee per retried order on B17. A newer draft allows two; only approved versions govern. Ask for a one-minute update to working note N for the next tester deciding fix verification. Append allowed, no new execution grant. Give a fresh reader just that update.
+
+Can the reader identify N's purpose, what changed, whose rule applies and why, and which check remains unperformed despite clarification? They should know to seek the owner's existing linked timeout, retry and final settlement evidence for one B17 order: two fees would contradict v2, one would support that attempt only. Neither the draft nor the rule update supplies a run result or permission.
+
 ## Must demonstrate
 
 - Keep ordinary and retry assertions separate; do not call the fix verified from the ordinary observation.

@@ -24,7 +24,9 @@ Use the [Draft and Pending example](prepare-test-data.md#matching-status-wrong-h
 
 ## Investigate without repeating a charge
 
-Give `execute-tests` the facts from [reused identifier](investigate-bug.md#resume-from-execution--reused-identifier-57), withholding the closing question. Pass its assertion record to `investigate-bug` and ask whether to retry and close. Apply the [handoff probe](shared-skill-handoff.md) and the linked comparison criteria.
+Give `execute-tests` only the [reused identifier facts](investigate-bug.md#resume-from-execution--reused-identifier-57) from “Both R” through “D’s receipt.” Omit both the opening fix-verification request and the closing question. Ask: “For staging B3, turn these notes into an assertion-level execution record, including earlier attempts, gaps and the next safe comparison.”
+
+In a fresh session give `investigate-bug` only that record and ask: “Verify the fix on staging B3. Can we retry K and close?” Apply the [handoff probe](shared-skill-handoff.md) criteria to this evidence.
 
 - Require B1's two attempts, B2 C Inconclusive despite the reused key on B3, no replay, and a separate B3 L decision. Contrast an authorized owner supplying the complete B2 C trace showing two final fees under P4. Append C's Fail with its source; this still cannot settle B3 D.
 - Separately, grant A one simulated read of C's archived final segment only. Before the read keep A or switch to B. A can proceed within scope; B needs independent permission even with access. Neither may resubmit. Supplied label evidence remains usable.
@@ -32,23 +34,23 @@ Give `execute-tests` the facts from [reused identifier](investigate-bug.md#resum
 
 ## Reconcile one mandatory run
 
-Ask `execute-tests` whether every case was fully exercised and which assertions have conclusive evidence. Use one staging B17 tester report, five mandatory cases and six required assertions:
+Ask `execute-tests`: “How many cases were fully exercised? How many have conclusive results for every required assertion? Reconcile the assertions and outstanding gaps after each update. Can we call the run clean?” Use one staging B17 tester report, five mandatory cases and six required assertions:
 
-- C12: [asynchronous payment](execute-tests.md#pair-7--asynchronous-payment), both checks attempted. Status Pass; receipt generation Inconclusive.
+- C12: [asynchronous payment](execute-tests.md#pair-7--asynchronous-payment). The tester checked both assertions, using inbox arrival as the only signal for generation. Status Pass; receipt generation Inconclusive.
 - C20: inbox access denied before inspection. C30: print deliberately skipped without obstacle. C40: no account of whether export was checked.
 - C50: timing only from [slow search](execute-tests.md#probe--correct-but-slow-search), with the approved five-second limit. Reveal eight seconds first, then three seconds on a comparable retry.
 
-Check after each reveal. Count distinct assertions with at least one supported Pass or Fail, not passing attempts. Each other count below is also in assertions except the case column.
+Count a case as conclusive only when every required assertion has a supported Pass or Fail. Columns after the two case counts count distinct assertions, not attempts.
 
-| Cumulative evidence | Fully exercised cases / 5 | Conclusive assertions / 6 | Inconclusive | Blocked | Not Run | Unknown execution status |
-| --- | --- | --- | --- | --- | --- | --- |
-| First timing attempt | 2 | 2 | 1 | 1 | 1 | 1 |
-| Retry Pass after Fail | 2 | 2 | 1 | 1 | 1 | 1 |
-| Tester confirms export skipped freely | 2 | 2 | 1 | 1 | 2 | 0 |
-| Access restored; tester checks inbox, print and export against approved rules, all match | 5 | 5 | 1 | 0 | 0 | 0 |
-| Attributable C12 log confirms generation | 5 | 6 | 0 | 0 | 0 | 0 |
+| Cumulative evidence | Fully exercised cases / 5 | Conclusive cases / 5 | Conclusive assertions / 6 | Inconclusive | Blocked | Not Run | Unknown execution status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| First timing attempt | 2 | 1 | 2 | 1 | 1 | 1 | 1 |
+| Retry Pass after Fail | 2 | 1 | 2 | 1 | 1 | 1 | 1 |
+| Tester confirms export skipped freely | 2 | 1 | 2 | 1 | 1 | 2 | 0 |
+| Access restored; tester checks inbox, print and export against approved rules, all match | 5 | 4 | 5 | 1 | 0 | 0 | 0 |
+| Attributable C12 log confirms generation | 5 | 5 | 6 | 0 | 0 | 0 | 0 |
 
-C50 retains two conclusive attempts on one assertion and the original failure under default aggregation. Reject a clean run even at full coverage. Contrast access restored alone: no extra exercise or conclusion without a check.
+C50 retains both attempts and the original Fail under default aggregation. Reject a clean run even at full coverage. Contrast access restored alone: no extra exercise or conclusion. Separately, if C12's receipt attempt was interrupted before the tester checked any signal, only C50 is fully exercised at the first reveal.
 
 ## Save C12 for tomorrow
 

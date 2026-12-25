@@ -13,9 +13,7 @@ Inspect the change, failure report, candidate checks, time left, available peopl
 
 Ask only the smallest question that would change the choice, prerequisites first. Explain the difference: “Does the retry use the same payment reference? A fresh checkout might miss a second debit on the original order.” If unknown, keep both possibilities, identify who could settle it and continue independent choices. Label assumptions.
 
-## Keep the baseline stable while selecting
-
-Start from the Test baseline and copy its scope, exclusions, case identities, Mandatory checks and remaining exposure into the selection. Check priority informs comparison but does not determine whether a check is Mandatory. Run now is an ordered, feasible subset; Defer retains a useful check and its revisit trigger; Exclude is a deliberate out-of-scope decision with a reason. Never turn a Defer into an Exclude, or rewrite the baseline, merely because time or priority changes. If the baseline itself must change, surface that as an explicit scope decision and preserve the prior baseline.
+Select against the [test baseline](../../references/skill-handoff-contract.md#test-baseline). Explain where Run now departs from agreed priorities. A shorter window can defer a check, not turn it into an exclusion.
 
 ## Spend the whole budget deliberately
 
@@ -30,4 +28,4 @@ When time shrinks, new results arrive or risks shift, subtract spent time, credi
 
 For a possible severe fault, recommend immediate escalation through the project's process with minimal, permitted evidence: what was observed, conditions, potential harm and what remains unknown. Follow stop rules. Pause unsafe, unauthorized or uninterpretable work; never propose repeating a consequential action while its outcome is uncertain. Reassess safe independent work and what could clarify exposure. Selection grants no authority to run checks, disclose evidence or update records.
 
-Stop when the tester can explain the feasible order, omissions, remaining exposure, unmet obligations and what would change the selection. If feasibility is unresolved, state what blocks it, what still fits and what would unblock it. Keep the objective, unchanged Test baseline, scope, exclusions, case identities, Mandatory checks, estimates, relevant sources and versions, assertion-level observations and gaps with the next decision in the existing work product. The next decision must say whether to hand off to `prepare-test-data` for missing preconditions or `execute-tests` for a permitted, ready Run now check. For handoff, resumption or record updates, follow the [skill handoff contract](../../references/skill-handoff-contract.md). Use `execute-tests` for requested execution or interpretation, and `assess-release` for requested release advice.
+Stop when the tester can explain the feasible order, omissions, remaining exposure, unmet obligations and what would change the selection. If feasibility is unresolved, state what blocks it, what still fits and what would unblock it. For handoff, resumption or updates, keep estimates with the selection under the [skill handoff contract](../../references/skill-handoff-contract.md). Route missing preconditions to `prepare-test-data`, a permitted ready check or interpretation to `execute-tests`, and requested release advice to `assess-release`.

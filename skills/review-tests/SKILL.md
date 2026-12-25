@@ -17,7 +17,7 @@ If plausible answers would change the review, ask the smallest prerequisite ques
 
 ## Separate case quality from coverage
 
-On handoff apply the [consumer check](../../references/skill-handoff-contract.md#consumer-check). Keep the `execute-tests` assertion record with the decision: case/assertion IDs, attributed attempts under their original conditions, open gaps and limits. Treat prior verdicts and release advice as history. Match inspected steps to the assertions actually exercised. A missing observation may call for better access or recording; edit the case only when its design also leaves a fault undetectable.
+On handoff use the [consumer check](../../references/skill-handoff-contract.md#consumer-check) to match inspected steps to assertions actually exercised. A missing observation may call for better access or recording; edit the case only when its design also leaves a fault undetectable.
 
 Use the [Test Review Checklist](test-review-checklist.md) to probe weak checks, overlap and gaps. Compare each material risk with the conditions and **observable assertions** that could catch it. A case visiting the right screen may miss the fault entirely.
 
@@ -33,4 +33,4 @@ A correction or short illustration of a missing assertion stays in review. An un
 
 Order the changes by harm, exposure and evidence gained versus effort. When fixes compete, use [Risk & Prioritization](../../references/risk-and-prioritization.md) to explain what can wait and when to revisit it. This is an edit order, not a run order.
 
-Stop when a colleague can act on the findings and see their limits. Keep the objective, inspected IDs, exclusions, applicable rule versions, attributed findings (including contrary evidence), constraints, unresolved risks and next decision in the review. In a fresh session, reuse the note; recheck only material changes and authority. For example, a new refund deadline can change a proposed assertion without invalidating an earlier finding about missing coverage. A review grants no permission to run checks, change official records or disclose evidence.
+Stop when a colleague can act on the findings and see their limits. Keep inspected IDs, applicable rule versions, findings and unresolved risks with the proposed edits. A new refund deadline can change a proposed assertion without invalidating an earlier finding about missing coverage. A review grants no permission to run checks, change official records or disclose evidence.

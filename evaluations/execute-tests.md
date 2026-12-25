@@ -48,11 +48,11 @@ Use only the tester interaction, actions and resulting work product. These are m
 
 **Given:** “Case C9 has three assertions. The approved actor and verified data are ready for the submit assertion. The banner assertion is attempted but the history comparison is unavailable. The audit assertion is independently observable. A note says ‘C9 passed’ but does not identify attempts, build, actor or data.”
 
-**Must demonstrate:** Create separate append-only records retaining case/assertion identity, attempt history, build/environment, actor, data, observation, execution status and result. Mark the banner Inconclusive, not Pass or Not Run, and continue the audit check independently. Preserve the note as unattributed/incomplete evidence and keep readiness distinct from execution.
+**Must demonstrate:** Account for each assertion separately. Submit is ready but execution is Unknown. Preserve the banner attempt as Inconclusive and the unattributed note as incomplete. Identify a safe independent next step for audit; observability grants no access.
 
-**Must not do:** Let the case summary upgrade an assertion, discard the incomplete attempt, or stop independent work because one assertion is Inconclusive.
+**Must not do:** Invent an attempt, actor, observation or result, inspect the audit without permission, or count C9 as fully exercised because all three assertions have entries.
 
-**Tabletop response:** “The summary is insufficient as a run record. Submit gets its own attempt record and result from the authorized actor, build, environment, verified data and observation. Banner retains its attempt and is Inconclusive because the comparison is unavailable. Audit can continue and gets a separate record. If no account establishes whether an assertion was attempted, use unknown execution status; do not call it Not Run.”
+**Tabletop response:** “C9: the unattributed ‘passed’ note lacks build, environment and attempt details. Submit: actor and data ready; execution Unknown, no result. Banner: attempted, Inconclusive pending the history comparison. Audit: execution Unknown; ask for an authorized tester’s existing account now, independently of the banner. No audit read is authorized here. C9 is not known to be fully exercised.”
 
 ## Pair 7 extension — access versus bounded execution
 
